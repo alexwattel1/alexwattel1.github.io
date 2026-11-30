@@ -58,7 +58,7 @@ document.documentElement.classList.add('js');
   .fcard .ok svg { width: 12px; height: 12px; }
 
   /* 2. Bras droit, une page pleine */
-  #bras-droit { height: 300vh; }
+  #bras-droit { height: 200vh; }
   .arm { text-align: center; overflow: hidden; padding: 80px 0 30px; display: flex; flex-direction: column; justify-content: center; }
   .arm h2 { font-size: clamp(40px, 7vw, 92px); line-height: 1.03; letter-spacing: -.045em; position: relative; }
   .roller { display: grid; justify-items: center; margin-top: .04em; }
@@ -380,7 +380,7 @@ document.documentElement.classList.add('js');
   function startFeed(){ addCard(); if (!reduce) setInterval(function(){ if (!document.hidden && heroVisible) addCard(); }, 2600); else { addCard(); addCard(); } }
   new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; }).observe(document.querySelector('.hero'));
 
-  // 2. Mot qui défile : piloté par le défilement pendant que la page est bloquée
+  // 2. Mot qui défile automatiquement
   var items = document.querySelectorAll('.roller span'), ri = 0, roller = document.querySelector('.roller');
   function show(k){
     if (k === ri) return; var cur = items[ri], nxt = items[k]; ri = k;
@@ -388,9 +388,10 @@ document.documentElement.classList.add('js');
     roller.setAttribute('aria-label', nxt.textContent);
     setTimeout(function(){ cur.classList.remove('out'); }, 500);
   }
-  HailpScenes.on(document.getElementById('bras-droit'), function(p){
-    if (!reduce) show(Math.min(items.length - 1, Math.floor(p * items.length * 0.999)));
-  });
+  // défilement automatique, en pause quand la page 2 n'est pas à l'écran
+  var armOn = false;
+  new IntersectionObserver(function(es){ armOn = es[0].isIntersecting; }).observe(document.getElementById('bras-droit'));
+  if (!reduce) setInterval(function(){ if (armOn && !document.hidden) show((ri + 1) % items.length); }, 2200);
 
   // 3. Graphe de la mémoire
   HailpGraphScene(document.getElementById('sait'));
