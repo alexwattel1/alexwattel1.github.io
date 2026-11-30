@@ -303,3 +303,6 @@ section.stack { padding: 0; }
   .fiche .log p { font-size: 13.5px; }
   .fiche .by { font-size: 12px; }
 }
+
+/* L'illustration et le texte des cartes de cas prennent toute la largeur */
+.case > .illu, .case > .case-body { align-self: stretch; width: 100%; }
