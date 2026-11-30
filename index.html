@@ -97,9 +97,20 @@ document.documentElement.classList.add('js');
   .pchip.done svg { color: #6a4cff; }
   .pchip.pop { transform: scale(1.06); }
   @media (max-width: 900px) {
-    #bras-droit { height: auto; } #bras-droit .pin { position: static; height: auto; padding: 100px 0 70px; }
-    .arm-grid { grid-template-columns: 1fr; gap: 34px; }
-    .pstage { height: auto; display: grid; gap: 14px; } .pslide { position: static; opacity: 1; transform: none; } .pviz { height: 200px; } .pchips { display: none; }
+    #bras-droit { height: 520vh; } #bras-droit .pin { padding: 76px 0 16px; }
+    .arm-grid { display: block; position: relative; height: 100%; width: 100%; }
+    .arm-txt { position: absolute; left: 18px; right: 18px; top: 50%; transform: translateY(-50%); text-align: center; will-change: transform, opacity; }
+    .arm .arm-grid h2 { font-size: clamp(34px, 10vw, 46px); }
+    .arm .arm-grid .lead { font-size: 17px; margin: 16px auto 0; }
+    .arm .arm-grid .engines, .arm .arm-grid .cta { justify-content: center; }
+    .engines span { font-size: 15px; padding: 7px 14px 7px 10px; } .engines svg { width: 22px; height: 22px; }
+    .benefit { font-size: 16px; margin: 16px auto 0; }
+    .arm-list { position: absolute; left: 18px; right: 18px; top: 0; bottom: 0; pointer-events: none; }
+    .pstage { position: absolute; left: 0; right: 0; top: 50%; height: min(440px, 64vh); transform: translateY(-50%); }
+    .pslide { transform: translateY(95vh); opacity: 1; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+    .pslide.on { transform: none; } .pslide.gone { transform: translateY(-75vh); opacity: 0; }
+    .pviz { min-height: 180px; } .ptxt { padding: 4px 22px 22px; } .ptxt h3 { font-size: 22px; } .ptxt p { font-size: 16px; }
+    .pchips { display: none; }
   }
   .arm { text-align: center; overflow: hidden; padding: 80px 0 30px; display: flex; flex-direction: column; justify-content: center; }
   .arm h2 { font-size: clamp(40px, 7vw, 92px); line-height: 1.03; letter-spacing: -.045em; position: relative; }
@@ -181,21 +192,30 @@ document.documentElement.classList.add('js');
           background: #15151f; color: #fff; border-radius: 999px; padding: 14px 26px 14px 16px; box-shadow: 0 0 0 6px rgba(122,92,255,.12), 0 20px 50px rgba(60,40,160,.3); }
   .core svg { width: 30px; height: 30px; }
   .core b { font-size: 22px; letter-spacing: -.02em; }
-  @media (max-width: 860px) {
-    #voit { height: auto; } #voit .pin { position: static; height: auto; padding: 80px 0 0; overflow: visible; }
-    .voit-content { padding: 0 16px 80px; }
-    .sait-layer { position: relative; display: block; padding: 80px 0; pointer-events: auto; }
-    .mem { transform: none !important; opacity: 1 !important; }
-    .sait-bg { opacity: 1; } .sait-viz { opacity: 1; } .st { opacity: 1; transform: none; }
-    .hub { aspect-ratio: auto; max-height: none; display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
-    .hub svg.wires { display: none; }
-    .core { position: static; transform: none; justify-self: center; margin-bottom: 8px; }
-    .srcb { position: static; width: auto; transform: none; opacity: 1; }
+  @media (max-width: 900px) {
+    #voit { height: 560vh; } #voit .pin { padding: 70px 14px 10px; }
+    #voit .big { font-size: clamp(36px, 11vw, 48px); } #voit .sub { font-size: 18px; } #voit .lead { display: none; }
+    .hub { aspect-ratio: auto; max-height: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 10px; margin-top: 22px; }
+    .hub svg.wires { display: block; }
+    .core { position: static; transform: none; grid-column: 1 / -1; grid-row: 3; justify-self: center; margin: 14px 0; padding: 10px 20px 10px 12px; }
+    .core b { font-size: 18px; } .core svg { width: 24px; height: 24px; }
+    .srcb { position: static; width: auto; transform: none; padding: 8px 10px; border-radius: 14px; gap: 8px; }
+    .srcb small { display: none; } .srcb b { font-size: 14px; } .srcb .logos svg { width: 20px; height: 20px; }
+    .hub > .srcb:nth-child(3) { grid-row: 1; grid-column: 1; } .hub > .srcb:nth-child(4) { grid-row: 2; grid-column: 1; }
+    .hub > .srcb:nth-child(5) { grid-row: 4; grid-column: 1; } .hub > .srcb:nth-child(6) { grid-row: 5; grid-column: 1; }
+    .hub > .srcb:nth-child(7) { grid-row: 1; grid-column: 2; } .hub > .srcb:nth-child(8) { grid-row: 2; grid-column: 2; }
+    .hub > .srcb:nth-child(9) { grid-row: 4; grid-column: 2; } .hub > .srcb:nth-child(10) { grid-row: 5; grid-column: 2; }
+    .sait-layer { flex-direction: column; justify-content: center; padding: 70px 0 10px; }
+    .sait-layer .sait-grid { display: flex; flex-direction: column; gap: 14px; }
+    .sait-viz { aspect-ratio: auto; height: 26vh; width: 100%; }
+    .sait-layer .big { font-size: clamp(32px, 9vw, 40px); } .sait-layer .sub { font-size: 16px; margin: 6px 0 10px; }
+    .sait-layer .sait-pts { gap: 8px; margin-bottom: 14px; } .sait-layer .sait-pts li { font-size: 14px; padding-left: 12px; } .sait-layer .sait-pts b { font-size: 15px; }
   }
 
   /* 5. Second fait */
   #fait { text-align: center; height: 320vh; }
   .fait-pin { display: flex; flex-direction: column; justify-content: center; padding: 80px 0 20px; }
+  .fait-pin > .wrap { width: 100%; }
   #fait .big { font-size: clamp(40px, 6vw, 84px); }
   #fait .sub { font-size: clamp(20px, 2.4vw, 30px); }
   #fait .lead { margin: 10px auto 0; }
@@ -209,7 +229,16 @@ document.documentElement.classList.add('js');
     #fait .cases > .case { flex: 0 0 330px; }
     #fait .case.rv { opacity: 1; transform: none; }
   }
-  @media (max-width: 900px) { #fait { height: auto; } #fait .pin { position: static; height: auto; padding: 90px 0; } }
+  @media (max-width: 900px) {
+    #fait { height: 420vh; } .fait-pin { padding: 70px 0 10px; }
+    #fait .big { font-size: clamp(36px, 11vw, 48px); } #fait .sub { font-size: 18px; } #fait .lead { font-size: 15px; }
+    .cases-vp { margin: 18px -18px 0; padding: 0 18px; }
+    #fait .cases { flex-wrap: nowrap; justify-content: flex-start; gap: 14px; will-change: transform; padding: 6px 0 10px; }
+    #fait .cases > .case { flex: 0 0 78vw; min-width: 0; }
+    #fait .case.rv { opacity: 1; transform: none; }
+    #fait .illu { min-height: 170px; } #fait .case-body p { font-size: 14px; }
+    #fait .after .btn { min-height: 44px; font-size: 15px; }
+  }
   .after { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
 
   /* 6. Rendez-vous */
@@ -517,8 +546,7 @@ document.documentElement.classList.add('js');
   (function(){
     var track = document.getElementById('ftrack'), vp = track.parentNode;
     HailpScenes.on(document.getElementById('fait'), function(p){
-      if (innerWidth <= 900) { track.style.transform = ''; return; }
-      var max = Math.max(0, track.scrollWidth - vp.clientWidth + 56);
+      var max = Math.max(0, track.scrollWidth - vp.clientWidth + (innerWidth <= 900 ? 18 : 56));
       var t = Math.max(0, Math.min(1, (p - 0.08) / 0.84));
       track.style.transform = 'translateX(' + (-max * t).toFixed(1) + 'px)';
     });
@@ -527,9 +555,18 @@ document.documentElement.classList.add('js');
   // 2bis. Ce que l'on personnalise : une grande carte à la fois, qui part se ranger dans sa pastille
   (function(){
     var slides = document.querySelectorAll('.pslide'), chips = document.querySelectorAll('.pchip'), N = slides.length, cur = 0;
+    var txt = document.querySelector('.arm-txt');
     HailpScenes.on(document.getElementById('bras-droit'), function(p){
-      if (innerWidth <= 900) return;
-      var k = Math.max(0, Math.min(N, Math.floor((p - 0.04) / 0.14)));
+      var mob = innerWidth <= 900, k;
+      if (mob) {
+        var f = Math.max(0, Math.min(1, (p - 0.08) / 0.08));
+        txt.style.opacity = (1 - f).toFixed(3); txt.style.transform = 'translateY(calc(-50% - ' + (f * 120).toFixed(1) + 'px))';
+        k = p < 0.16 ? -1 : Math.min(N, Math.floor((p - 0.16) / 0.13));
+        slides.forEach(function(sl, i){ sl.classList.toggle('on', i === k); sl.classList.toggle('gone', i < k); });
+        return;
+      }
+      txt.style.opacity = ''; txt.style.transform = '';
+      k = Math.max(0, Math.min(N, Math.floor((p - 0.04) / 0.14)));
       if (p < 0.04) k = 0;
       slides.forEach(function(sl, i){ sl.classList.toggle('on', i === Math.min(k, N - 1) && k < N); sl.classList.toggle('gone', i < k); });
       chips.forEach(function(c, i){
@@ -559,15 +596,31 @@ document.documentElement.classList.add('js');
 
   // 4. Fils vers les outils
   var hub = document.getElementById('hub'), wires = document.getElementById('wires');
-  var srcs = hub.querySelectorAll('.srcb'), paths = [], Y = [40, 163, 286, 410];
-  srcs.forEach(function(s, i){
-    var left = s.classList.contains('l'), y = Y[i % 4], x0 = left ? 290 : 710, x1 = left ? 420 : 580;
-    var d = 'M' + x1 + ' 225 C ' + (left ? 350 : 650) + ' 225, ' + (left ? 350 : 650) + ' ' + y + ', ' + x0 + ' ' + y;
-    var g = document.createElementNS('http://www.w3.org/2000/svg', 'path'); g.setAttribute('d', d); g.setAttribute('class', 'wire');
-    var u = document.createElementNS('http://www.w3.org/2000/svg', 'path'); u.setAttribute('d', d); u.setAttribute('class', 'pulse'); u.style.animationDelay = (-i * 0.3) + 's';
-    wires.appendChild(g); wires.appendChild(u);
-    var L = g.getTotalLength(); g.style.strokeDasharray = L; g.style.strokeDashoffset = L; paths.push([g, L]);
-  });
+  var srcs = hub.querySelectorAll('.srcb'), paths = [], Y = [40, 163, 286, 410], svgW = wires.parentNode, wireMode = '';
+  function buildWires(){
+    var mob = innerWidth <= 900, mode = mob ? 'm' + hub.offsetWidth + 'x' + hub.offsetHeight : 'd';
+    if (mode === wireMode) return; wireMode = mode;
+    wires.innerHTML = ''; paths = [];
+    var h = hub.getBoundingClientRect(), c = hub.querySelector('.core').getBoundingClientRect();
+    if (mob) { svgW.setAttribute('viewBox', '0 0 ' + h.width + ' ' + h.height); svgW.setAttribute('preserveAspectRatio', 'none'); }
+    else svgW.setAttribute('viewBox', '0 0 1000 450');
+    srcs.forEach(function(s, i){
+      var left = s.classList.contains('l'), d;
+      if (mob) {
+        var r = s.getBoundingClientRect(), ex = (left ? r.right : r.left) - h.left, ey = r.top + r.height / 2 - h.top;
+        var sx = c.left + c.width / 2 - h.left, above = ey < c.top - h.top, sy = (above ? c.top : c.bottom) - h.top;
+        d = 'M' + sx + ' ' + sy + ' C ' + sx + ' ' + (sy + (ey - sy) * 0.75) + ', ' + ((sx + ex) / 2) + ' ' + ey + ', ' + ex + ' ' + ey;
+      } else {
+        var y = Y[i % 4], x0 = left ? 290 : 710, x1 = left ? 420 : 580;
+        d = 'M' + x1 + ' 225 C ' + (left ? 350 : 650) + ' 225, ' + (left ? 350 : 650) + ' ' + y + ', ' + x0 + ' ' + y;
+      }
+      var g = document.createElementNS('http://www.w3.org/2000/svg', 'path'); g.setAttribute('d', d); g.setAttribute('class', 'wire');
+      var u = document.createElementNS('http://www.w3.org/2000/svg', 'path'); u.setAttribute('d', d); u.setAttribute('class', 'pulse'); u.style.animationDelay = (-i * 0.3) + 's';
+      wires.appendChild(g); wires.appendChild(u);
+      var L = g.getTotalLength(); g.style.strokeDasharray = L; g.style.strokeDashoffset = L; paths.push([g, L]);
+    });
+  }
+  buildWires(); addEventListener('resize', function(){ buildWires(); HailpScenes.kick(); });
   var order = [0, 4, 1, 5, 2, 6, 3, 7];
   var saitOn = false;
   var vc = document.getElementById('voitContent'), layer = document.getElementById('saitLayer'), bg = layer.querySelector('.sait-bg'),
@@ -575,7 +628,7 @@ document.documentElement.classList.add('js');
   function ease(t){ return t * t * (3 - 2 * t); }
   function seg(p, a, b){ return clamp((p - a) / (b - a), 0, 1); }
   HailpScenes.on(document.getElementById('voit'), function(p){
-    if (innerWidth <= 900) { srcs.forEach(function(s){ s.classList.add('lit'); }); return; }
+    buildWires(); var mob = innerWidth <= 900;
     order.forEach(function(idx, k){
       var w = clamp((p - (0.03 + k * 0.045)) / 0.07, 0, 1);
       paths[idx][0].style.strokeDashoffset = (paths[idx][1] * (1 - w)).toFixed(1);
@@ -585,8 +638,8 @@ document.documentElement.classList.add('js');
     // la carte Mémoire part vers la gauche, l'écran passe au noir
     var t = ease(seg(p, 0.5, 0.68)), dark = ease(seg(p, 0.5, 0.62)), vz = ease(seg(p, 0.62, 0.7));
     if (t === 0 || !memBase) { mem.style.transform = ''; var r = mem.getBoundingClientRect(); memBase = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; }
-    var vr = viz.getBoundingClientRect(), dx = (vr.left + vr.width / 2) - memBase.x, dy = (vr.top + vr.height / 2) - memBase.y, sc = 1 + (vr.width / memBase.w - 1) * t * 0.35;
-    mem.style.transform = t > 0 ? 'translate(' + (dx * t).toFixed(1) + 'px,' + (dy * t - (mem.offsetHeight / 2) * 0).toFixed(1) + 'px) translateY(-50%) scale(' + sc.toFixed(3) + ')' : '';
+    var vr = viz.getBoundingClientRect(), dx = (vr.left + vr.width / 2) - memBase.x, dy = (vr.top + vr.height / 2) - memBase.y, sc = 1 + (vr.width / memBase.w - 1) * t * (mob ? 0.15 : 0.35);
+    mem.style.transform = t > 0 ? 'translate(' + (dx * t).toFixed(1) + 'px,' + (dy * t).toFixed(1) + 'px)' + (mob ? '' : ' translateY(-50%)') + ' scale(' + sc.toFixed(3) + ')' : '';
     mem.style.opacity = (1 - vz).toFixed(3);
     mem.style.zIndex = t > 0 ? 3 : '';
     Array.prototype.forEach.call(vc.children, function(el){ if (el !== hub) el.style.opacity = (1 - dark).toFixed(3); });

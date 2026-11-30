@@ -16,7 +16,16 @@
   .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
   @media (max-width: 900px) { .grid6 { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .grid6 { grid-template-columns: 1fr; } }
-  @media (max-width: 900px) { #contient { height: auto; } #contient .pin { position: static; height: auto; padding: 80px 0; } #contient .tile.fade { opacity: 1; transform: none; } }
+  @media (max-width: 900px) {
+    #contient { height: 560vh; } #contient .pinwrap { padding: 76px 0 16px; }
+    #contient .big { font-size: clamp(36px, 11vw, 48px); } #contient .sub { font-size: 17px; }
+    #contient .grid6 { display: block; position: relative; height: 46vh; margin-top: 24px; }
+    #contient .tile { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px;
+                      opacity: 0; transform: translateY(60vh); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+    #contient .tile.cur { opacity: 1; transform: none; }
+    #contient .tile.past { opacity: 0; transform: translateY(-40vh) scale(.92); }
+    #contient .tile h3 { font-size: 24px; } #contient .tile p { font-size: 17px; }
+  }
   .tile.fade[data-a] { transform: translateY(24px) scale(.97); }
   .tile.fade[data-a].on { transform: none; }
   .tile { background: #fff; border-radius: 24px; padding: 26px; box-shadow: var(--shadow); }
@@ -39,7 +48,7 @@
   .stp.on::before { border-color: #7a5cff; background: #7a5cff; }
   .stp b { display: block; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6a3fe0; }
   .stp p { font-size: clamp(19px, 2.2vw, 26px); line-height: 1.3; color: var(--ink); font-weight: 600; letter-spacing: -.015em; margin-top: 4px; }
-  @media (max-width: 860px) { #grandit .pin { grid-template-columns: 1fr; gap: 24px; padding-top: 90px; } }
+  @media (max-width: 860px) { #grandit .pin { grid-template-columns: 1fr; gap: 20px; padding: 76px 22px 10px; } #grandit .big { font-size: clamp(36px, 11vw, 48px); } .stp { padding: 8px 0; } .stp p { font-size: 17px; } }
 
   /* Ce que ça change */
   #change { height: 420vh; }
@@ -58,10 +67,14 @@
   .illus .f2 { animation-duration: 5s; animation-delay: -1s; } .illus .f3 { animation-duration: 7s; animation-delay: -2.5s; } .illus .f4 { animation-duration: 5.5s; animation-delay: -3.5s; }
   @keyframes flt { 50% { transform: translateY(-6px); } }
   @media (max-width: 900px) {
-    #change { height: auto; } #change .pin { position: static; height: auto; padding: 90px 18px; }
-    .msgs { height: auto; display: grid; gap: 40px; }
-    .bigmsg, .bigmsg.rev { position: static; opacity: 1; transform: none; grid-template-columns: 1fr; }
-    .bigmsg.rev .bm-txt { order: 0; } .bm-viz { height: 240px; }
+    #change .pin { padding: 70px 18px 10px; }
+    #change > .pin > .big { font-size: clamp(34px, 10vw, 46px); }
+    .msgs { height: 68vh; margin-top: 2vh; }
+    .bigmsg, .bigmsg.rev { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 18px; align-content: center; text-align: center; transform: translateY(40px); }
+    .bigmsg.on { transform: none; }
+    .bigmsg .bm-txt, .bigmsg.rev .bm-txt { order: 2; }
+    .bm-viz { height: 30vh; max-height: 260px; border-radius: 24px; padding: 8px; }
+    .bigmsg h3 { font-size: clamp(28px, 8vw, 36px); } .bigmsg p { font-size: 16px; margin: 10px auto 0; }
   }
   #rdv { padding: 100px 0; text-align: center; }
 </style>
@@ -131,7 +144,7 @@
     <div class="pin">
       <h2 class="big">Ce que ça <span class="ai">change.</span></h2>
       <div class="msgs">
-        <div class="bigmsg" data-a="-1" data-b="0.25"><div class="bm-txt"><h3>Vous n'avez plus de <span class="ai">contexte à donner</span> à l'IA.</h3><p>Elle connaît déjà vos clients, vos dossiers et votre façon de faire.</p></div><div class="bm-viz"><svg class="illus" viewBox="0 0 320 220" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/><g class="fl f1" filter="url(#fS)"><rect x="132" y="30" width="150" height="42" rx="21" fill="url(#gB)"/><text x="207" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">« Prépare le devis Fabre »</text></g>
+        <div class="bigmsg" data-a="-1" data-b="0.25"><div class="bm-txt"><h3>Vous n'avez plus de <span class="ai">contexte à donner</span> à l'IA.</h3><p>Elle connaît déjà vos clients, vos dossiers et votre façon de faire.</p></div><div class="bm-viz"><svg class="illus" viewBox="0 0 320 220" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/><g class="fl f1" filter="url(#fS)"><rect x="96" y="30" width="200" height="42" rx="21" fill="url(#gB)"/><text x="196" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">« Prépare le devis Fabre »</text></g>
 <g class="fl f2" filter="url(#fS)"><rect x="40" y="92" width="190" height="74" rx="20" fill="#fff"/><circle cx="64" cy="116" r="12" fill="#15151f"/><use href="#logo" x="55" y="107" width="18" height="18"/><rect x="84" y="108" width="122" height="8" rx="4" fill="#dcdcea"/><rect x="84" y="124" width="96" height="8" rx="4" fill="#dcdcea"/><circle cx="96" cy="148" r="8" fill="#d9f5e6"/><path d="m92 148 3 3 5-6" stroke="#1a9b55" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="110" y="144" width="80" height="8" rx="4" fill="#e6e6f2"/></g>
 <g class="fl f3" filter="url(#fS)"><circle cx="262" cy="150" r="24" fill="url(#gP)"/><ellipse cx="254" cy="141" rx="9" ry="5" fill="#fff" opacity=".38"/><path d="M252 150h20M262 140v20" stroke="#fff" stroke-width="0" /></g>
 <g class="fl f4"><path d="M238 150h-8" stroke="#b7a8ff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/></g></svg></div></div>
@@ -169,6 +182,16 @@
 <script src="/graph-data.js"></script>
 <script src="/graph.js"></script>
 <script src="/scenes.js"></script>
-<script>HailpGraphScene(document.getElementById('m-graph'));</script>
+<script>
+HailpGraphScene(document.getElementById('m-graph'));
+(function(){
+  var sec = document.getElementById('contient'), tiles = sec.querySelectorAll('.tile'), N = tiles.length;
+  HailpScenes.on(sec, function(p){
+    if (innerWidth > 900) { tiles.forEach(function(t){ t.classList.remove('cur', 'past'); }); return; }
+    var k = Math.min(N - 1, Math.floor(Math.max(0, p - 0.08) / 0.15));
+    tiles.forEach(function(t, i){ t.classList.toggle('cur', i === k); t.classList.toggle('past', i < k); });
+  });
+})();
+</script>
 </body>
 </html>

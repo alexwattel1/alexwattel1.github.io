@@ -291,3 +291,15 @@ section.stack { padding: 0; }
 @media (max-width: 600px) { .cases > .case { flex-basis: 100%; } }
 .cases-all { gap: 20px; }
 @media (min-width: 901px) { .cases-all > .case { flex-basis: calc((100% - 40px) / 3); } }
+
+/* Fiche Fabre sur téléphone : plus compacte, les dernières entrées restent visibles */
+@media (max-width: 640px) {
+  .cap { top: 11vh; } .cap h2 { font-size: 26px; }
+  .fiche { top: 57%; max-height: none; padding: 16px 18px; border-radius: 20px; }
+  .fiche h3 { font-size: 19px; margin: 4px 0 8px; }
+  .fiche dl { font-size: 13.5px; }
+  .fiche dt:nth-of-type(2), .fiche dd:nth-of-type(2), .fiche dt:nth-of-type(6), .fiche dd:nth-of-type(6) { display: none; }
+  .fiche .log { margin-top: 10px; padding-top: 8px; }
+  .fiche .log p { font-size: 13.5px; }
+  .fiche .by { font-size: 12px; }
+}
