@@ -283,3 +283,11 @@ section.stack { padding: 0; }
 
 /* Filtres : l'attribut hidden doit gagner sur display:flex */
 [hidden] { display: none !important; }
+
+/* Grille des cas : la dernière ligne reste centrée */
+.cases { display: flex; flex-wrap: wrap; justify-content: center; }
+.cases > .case { flex: 0 1 calc((100% - 32px) / 3); min-width: 250px; }
+@media (max-width: 900px) { .cases > .case { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 600px) { .cases > .case { flex-basis: 100%; } }
+.cases-all { gap: 20px; }
+@media (min-width: 901px) { .cases-all > .case { flex-basis: calc((100% - 40px) / 3); } }

@@ -24,12 +24,20 @@
   .full { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 
   /* 1. Second et la définition du Larousse */
-  .hero { align-items: center; text-align: center; padding: 20px 0 40px; margin-top: -64px; padding-top: 84px; }
+  #ouverture { height: 240vh; margin-top: -64px; }
+  .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 70px 18px 20px; }
+  #h1 { will-change: transform; }
+  .feed { opacity: 0; transition: opacity .6s; } .feed.on { opacity: 1; }
+  .cue { position: absolute; bottom: 26px; left: 50%; width: 22px; height: 36px; margin-left: -11px; border: 2px solid #c7c7cf; border-radius: 12px; transition: opacity .4s; }
+  .cue i { position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #a1a1aa; animation: wheel 1.6s ease-in-out infinite; }
+  @keyframes wheel { 50% { transform: translateY(8px); opacity: .3; } }
   .hero h1 { font-size: clamp(80px, 23vw, 300px); line-height: .95; font-weight: 800; letter-spacing: -.055em; padding-bottom: .06em; }
   .def { margin-top: 10px; width: 100%; max-width: 860px; min-height: 5.6em; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.32; color: var(--ink); }
   .def .gram { display: block; color: var(--muted); font-size: .72em; margin-bottom: 12px; font-weight: 500; }
   .def .q { display: block; font-weight: 600; letter-spacing: -.015em; }
   .def .src { display: block; font-size: .62em; color: var(--muted); margin-top: 14px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .def { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+  .def.in { opacity: 1; transform: none; }
   .caret { display: inline-block; width: 2px; height: 1em; background: #7a5cff; vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .feed { position: relative; width: min(460px, 92vw); height: 216px; margin-top: 26px; }
@@ -43,7 +51,41 @@
   .fcard .ok svg { width: 12px; height: 12px; }
 
   /* 2. Bras droit, une page pleine */
-  #bras-droit { height: 200vh; }
+  .arm-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; text-align: left; position: relative; }
+  .arm .arm-grid h2 { font-size: clamp(36px, 5vw, 66px); }
+  .arm .arm-grid .roller { justify-items: start; }
+  .arm .arm-grid .lead { margin: 22px 0 0; font-size: 20px; }
+  .arm .arm-grid .engines { justify-content: flex-start; }
+  .arm .arm-grid .cta { justify-content: flex-start; }
+  .benefit { margin-top: 20px; font-size: 18px; font-weight: 600; color: var(--ink); max-width: 520px; }
+  #bras-droit { height: 420vh; }
+  .arm-list { position: relative; }
+  .pstage { position: relative; height: min(430px, 52vh); }
+  .pslide { position: absolute; inset: 0; display: flex; flex-direction: column; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.95);
+            border-radius: 28px; box-shadow: 0 24px 60px rgba(60,50,160,.12); overflow: hidden; opacity: 0; transform: translateY(24px) scale(.97);
+            transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .pslide.on { opacity: 1; transform: none; }
+  .pslide.gone { opacity: 0; transform: translateY(-60px) scale(.6); }
+  .pviz { flex: 1; min-height: 0; display: grid; place-items: center; padding: 10px 10px 0; }
+  .illus { width: 100%; height: 100%; max-height: 260px; overflow: visible; }
+  .illus .fl { animation: flt 6s ease-in-out infinite; transform-box: fill-box; }
+  .illus .f2 { animation-duration: 5s; animation-delay: -1s; } .illus .f3 { animation-duration: 7s; animation-delay: -2.5s; } .illus .f4 { animation-duration: 5.5s; animation-delay: -3.5s; }
+  @keyframes flt { 50% { transform: translateY(-6px); } }
+  .ptxt { padding: 4px 28px 26px; }
+  .ptxt h3 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  .ptxt p { font-size: 17px; line-height: 1.5; margin-top: 6px; letter-spacing: normal; }
+  .pchips { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .pchip { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #a1a1b2; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8);
+           border-radius: 14px; padding: 8px 10px; letter-spacing: normal; transition: color .4s, background .4s, transform .4s, box-shadow .4s; }
+  .pchip svg { flex: none; width: 18px; height: 18px; }
+  .pchip.done { color: var(--ink); background: #fff; box-shadow: 0 6px 16px rgba(40,40,90,.08); }
+  .pchip.done svg { color: #6a4cff; }
+  .pchip.pop { transform: scale(1.06); }
+  @media (max-width: 900px) {
+    #bras-droit { height: auto; } #bras-droit .pin { position: static; height: auto; padding: 100px 0 70px; }
+    .arm-grid { grid-template-columns: 1fr; gap: 34px; }
+    .pstage { height: auto; display: grid; gap: 14px; } .pslide { position: static; opacity: 1; transform: none; } .pviz { height: 200px; } .pchips { display: none; }
+  }
   .arm { text-align: center; overflow: hidden; padding: 80px 0 30px; display: flex; flex-direction: column; justify-content: center; }
   .arm h2 { font-size: clamp(40px, 7vw, 92px); line-height: 1.03; letter-spacing: -.045em; position: relative; }
   .roller { display: grid; justify-items: center; margin-top: .04em; }
@@ -77,9 +119,34 @@
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* 3. Second sait (nuit) */
-  #sait { height: 560vh; }
+  .sait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .sait-viz { position: relative; aspect-ratio: 1; border-radius: 32px; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #1b1b33 0%, var(--night) 70%); box-shadow: 0 30px 80px rgba(20,20,60,.25); }
+  .sait-txt .big { font-size: clamp(40px, 4.8vw, 70px); }
+  .sait-txt .sub { margin-bottom: 22px; font-size: clamp(20px, 2.2vw, 28px); }
+  .sait-pts { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 16px; }
+  .sait-pts li { font-size: 18px; color: var(--body); line-height: 1.45; padding-left: 18px; border-left: 3px solid #d9d2ff; }
+  .sait-pts b { display: block; color: var(--ink); font-size: 20px; letter-spacing: -.015em; }
+  @media (max-width: 900px) { .sait-grid { grid-template-columns: 1fr; gap: 32px; } .sait-viz { aspect-ratio: 4 / 3; } }
   /* 4. Second voit */
-  #voit { height: 360vh; padding: 0; }
+  #voit { height: 520vh; padding: 0; }
+  .voit-content { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .voit-content > :not(.hub), .hub > :not(.mem) { transition: none; }
+  .sait-layer { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; }
+  .sait-layer.live { pointer-events: auto; }
+  .sait-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 30% 50%, #17172a 0%, var(--night) 60%); opacity: 0; }
+  .sait-layer .sait-grid { position: relative; z-index: 2; width: 100%; }
+  .sait-viz { position: relative; aspect-ratio: 1; border-radius: 32px; overflow: hidden; opacity: 0; background: radial-gradient(ellipse at 50% 50%, #1b1b33 0%, #0e0e18 70%); box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px rgba(0,0,0,.45); }
+  .sait-layer .sait-txt { text-align: left; }
+  .sait-layer .big { color: #fff; font-size: clamp(38px, 4.2vw, 62px); }
+  .sait-layer .sait-pts { gap: 12px; margin-bottom: 22px; }
+  .sait-layer .sait-pts li { font-size: 17px; }
+  .sait-layer .sait-pts b { font-size: 19px; }
+  .sait-layer .sub { color: #c9c9da; margin-bottom: 22px; font-size: clamp(20px, 2.2vw, 28px); }
+  .sait-layer .sait-pts li { color: #a9a9bf; border-left-color: rgba(155,123,255,.55); }
+  .sait-layer .sait-pts b { color: #fff; }
+  .st { opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .5s; }
+  .st.on { opacity: 1; transform: none; }
+  .mem { will-change: transform, opacity; }
   #voit .pin { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 16px 24px; text-align: center; }
   #voit .lead { margin: 12px auto 0; }
   .hub { position: relative; width: min(1060px, 100%); aspect-ratio: 1000 / 450; margin-top: 3vh; max-height: 52vh; }
@@ -100,7 +167,11 @@
   .core svg { width: 30px; height: 30px; }
   .core b { font-size: 22px; letter-spacing: -.02em; }
   @media (max-width: 860px) {
-    #voit { height: auto; } #voit .pin { position: static; height: auto; padding: 80px 16px; }
+    #voit { height: auto; } #voit .pin { position: static; height: auto; padding: 80px 0 0; overflow: visible; }
+    .voit-content { padding: 0 16px 80px; }
+    .sait-layer { position: relative; display: block; padding: 80px 0; pointer-events: auto; }
+    .mem { transform: none !important; opacity: 1 !important; }
+    .sait-bg { opacity: 1; } .sait-viz { opacity: 1; } .st { opacity: 1; transform: none; }
     .hub { aspect-ratio: auto; max-height: none; display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
     .hub svg.wires { display: none; }
     .core { position: static; transform: none; justify-self: center; margin-bottom: 8px; }
@@ -108,9 +179,22 @@
   }
 
   /* 5. Second fait */
-  #fait { text-align: center; padding: 100px 0; }
-  #fait .lead { margin: 16px auto 0; }
-  #fait .cases { text-align: left; margin-top: 40px; }
+  #fait { text-align: center; height: 320vh; }
+  .fait-pin { display: flex; flex-direction: column; justify-content: center; padding: 80px 0 20px; }
+  #fait .big { font-size: clamp(40px, 6vw, 84px); }
+  #fait .sub { font-size: clamp(20px, 2.4vw, 30px); }
+  #fait .lead { margin: 10px auto 0; }
+  .cases-vp { margin-top: 28px; }
+  #fait .cases { text-align: left; margin-top: 0; }
+  #fait .fict { margin-top: 12px; }
+  #fait .after { margin-top: 16px; }
+  @media (min-width: 901px) {
+    .cases-vp { overflow: visible; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 0 max(28px, calc(50vw - 532px)); }
+    #fait .cases { flex-wrap: nowrap; justify-content: flex-start; gap: 18px; will-change: transform; padding: 8px 0 14px; }
+    #fait .cases > .case { flex: 0 0 330px; }
+    #fait .case.rv { opacity: 1; transform: none; }
+  }
+  @media (max-width: 900px) { #fait { height: auto; } #fait .pin { position: static; height: auto; padding: 90px 0; } }
   .after { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
 
   /* 6. Rendez-vous */
@@ -119,67 +203,111 @@
 </head>
 <body>
 {partials_sprite}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7b8ff"/><stop offset="1" stop-color="#6a4cff"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#0a7cff"/></linearGradient>
+<linearGradient id="gK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0ea"/><stop offset="1" stop-color="#ec5fa8"/></linearGradient>
+<linearGradient id="gY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe8b0"/><stop offset="1" stop-color="#f6a623"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0fb"/></linearGradient>
+<radialGradient id="gGlow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#d9ceff" stop-opacity=".9"/><stop offset=".6" stop-color="#dbe9ff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="fS" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3b2a9a" flood-opacity=".22"/></filter>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="p-proc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="p-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="p-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l2.5 2"/></symbol><symbol id="p-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></symbol><symbol id="p-mem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 8l3 8M16 8l-3 8M8.2 7h7.6"/></symbol><symbol id="p-ton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="p-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></symbol></svg>
 {nav}
 
 <main id="top">
 
-  <!-- 1. Second et sa définition -->
-  <section class="hero full wrap" aria-label="Second">
-    <h1 class="ai">Second</h1>
-    <p class="def" id="def">
-      <span class="gram" data-t="Définition · nom masculin"></span>
-      <span class="q" data-t="« Collaborateur qui aide un responsable dans ses fonctions et le remplace éventuellement. »"></span>
-      <span class="src" data-t="Larousse"></span>
-    </p>
-    <div class="feed" id="feed" aria-hidden="true"></div>
+  <!-- 1. Second, puis la définition et les cartes au défilement -->
+  <section class="stack" id="ouverture" data-scene aria-label="Second">
+    <div class="pin hero">
+      <h1 class="ai" id="h1">Second</h1>
+      <p class="def" id="def">
+        <span class="gram">Définition · nom masculin</span>
+        <span class="q">« Collaborateur qui aide un responsable dans ses fonctions et le remplace éventuellement. »</span>
+        <span class="src">Larousse</span>
+      </p>
+      <div class="feed" id="feed" aria-hidden="true"></div>
+      <div class="cue" id="cue" aria-hidden="true"><i></i></div>
+    </div>
   </section>
 
-  <!-- 2. Votre bras droit -->
+  <!-- 2. La personnalisation de votre IA -->
   <section class="stack" id="bras-droit" data-scene>
    <div class="pin arm">
     <div class="mesh" aria-hidden="true"></div>
-    <div class="wrap">
-      <h2>Le paramétrage de votre IA pour
-        <span class="roller" aria-label="votre PME">
-          <span class="on">votre PME</span><span>votre cabinet</span><span>le recrutement</span><span>le conseil</span><span>le négoce</span><span>le bâtiment</span><span>l'industrie</span><span>le courtage</span><span>l'immobilier</span><span>le transport</span><span>la distribution</span><span>l'artisanat</span><span>la comptabilité</span><span>la formation</span>
-        </span>
-      </h2>
-      <p class="lead"><b>Second n'est pas un logiciel de plus.</b> C'est le paramétrage avancé de l'IA que vous utilisez déjà, comme Claude, ChatGPT ou Mistral.</p>
-      <div class="engines" aria-label="Fonctionne avec Claude, ChatGPT et Mistral">
-        <span><svg><use href="#b-claude"/></svg>Claude</span>
-        <span><svg><use href="#b-openai"/></svg>ChatGPT</span>
-        <span><svg><use href="#b-mistral"/></svg>Mistral</span>
+    <div class="wrap arm-grid">
+      <div class="arm-txt">
+        <h2>Personnalisons l'IA pour <span class="ai">votre entreprise.</span></h2>
+        <p class="lead"><b>Second n'est pas un logiciel de plus.</b> C'est le paramétrage avancé de l'IA que vous utilisez déjà.</p>
+        <div class="engines" aria-label="Fonctionne avec Claude, ChatGPT et Mistral">
+          <span><svg><use href="#b-claude"/></svg>Claude</span>
+          <span><svg><use href="#b-openai"/></svg>ChatGPT</span>
+          <span><svg><use href="#b-mistral"/></svg>Mistral</span>
+        </div>
+        <p class="benefit">Les tâches pénibles s'automatisent. Vous vous recentrez sur ce qui fait votre différence.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#rdv">Échanger 30 min <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+          <a class="btn btn-ghost" href="#fait">Voir des cas concrets <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+        </div>
       </div>
-      <div class="cta">
-        <a class="btn btn-primary" href="#rdv">Échanger 30 min <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
-        <a class="btn btn-ghost" href="#fait">Voir des cas concrets <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
-      </div>
-    </div>
-    <div class="marquee" aria-label="Métiers accompagnés">
-      <div class="track">
-        <span>Cabinet de recrutement</span><span>Négoce de matériaux</span><span>Menuiserie et agencement</span><span>Courtage en assurance</span><span>Cabinet de conseil</span><span>Bureau d'études</span><span>Rénovation</span><span>Expertise comptable</span><span>Industrie</span><span>Agence immobilière</span><span>Transport et logistique</span><span>Distribution</span><span>Formation</span><span>Maintenance</span><span>Architecture</span><span>Services aux entreprises</span>
-        <span aria-hidden="true">Cabinet de recrutement</span><span aria-hidden="true">Négoce de matériaux</span><span aria-hidden="true">Menuiserie et agencement</span><span aria-hidden="true">Courtage en assurance</span><span aria-hidden="true">Cabinet de conseil</span><span aria-hidden="true">Bureau d'études</span><span aria-hidden="true">Rénovation</span><span aria-hidden="true">Expertise comptable</span><span aria-hidden="true">Industrie</span><span aria-hidden="true">Agence immobilière</span><span aria-hidden="true">Transport et logistique</span><span aria-hidden="true">Distribution</span><span aria-hidden="true">Formation</span><span aria-hidden="true">Maintenance</span><span aria-hidden="true">Architecture</span><span aria-hidden="true">Services aux entreprises</span>
+      <div class="arm-list" id="plist">
+        <div class="pstage">
+          <div class="pslide on" data-i="0"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="108" y="26" width="112" height="146" rx="16" fill="url(#gW)"/><rect x="108" y="26" width="112" height="30" rx="16" fill="url(#gP)"/><rect x="108" y="44" width="112" height="12" fill="url(#gP)"/>
+<g><circle cx="130" cy="80" r="9" fill="url(#gB)"/><path d="m126 80 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="145" y="76" width="58" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="130" cy="108" r="9" fill="url(#gB)"/><path d="m126 108 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="145" y="104" width="48" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="130" cy="136" r="9" fill="#e6e6f2"/><rect x="145" y="132" width="54" height="8" rx="4" fill="#e6e6f2"/></g></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="242" cy="52" r="20" fill="url(#gK)"/><path d="m233 52 6 6 11-12" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="236" cy="44" rx="8" ry="4" fill="#fff" opacity=".38"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="70" y="128" width="30" height="30" rx="9" fill="url(#gY)" transform="rotate(-12 85 143)"/><ellipse cx="80" cy="136" rx="7" ry="3" fill="#fff" opacity=".38"/></g></svg></div><div class="ptxt"><h3>Vos procédures</h3><p>Comment on fait un devis, un compte rendu ou une relance chez vous. Second les suit à la lettre.</p></div></div>
+          <div class="pslide" data-i="1"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><path d="M92 50h136a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22h-80l-24 20v-20h-32a22 22 0 0 1-22-22V72a22 22 0 0 1 22-22z" fill="url(#gB)"/><ellipse cx="112" cy="62" rx="26" ry="7" fill="#fff" opacity=".38"/>
+<text x="160" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">« Rendez-vous terminé »</text></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="246" cy="44" r="19" fill="url(#gY)"/><path d="M249 31l-11 15h8l-4 12 12-16h-8z" fill="#fff"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="196" y="140" width="92" height="26" rx="13" fill="#fff"/><circle cx="210" cy="153" r="7" fill="#d9f5e6"/><path d="m207 153 2 2 4-4" stroke="#1a9b55" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="222" y="149" width="54" height="7" rx="3.5" fill="#dcdcea"/></g>
+<g class="fl f4" filter="url(#fS)"><rect x="40" y="150" width="78" height="24" rx="12" fill="#fff"/><circle cx="53" cy="162" r="6.5" fill="#d9f5e6"/><path d="m50 162 2 2 4-4" stroke="#1a9b55" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="64" y="158" width="44" height="7" rx="3.5" fill="#dcdcea"/></g></svg></div><div class="ptxt"><h3>Les actions</h3><p>Un mot de vous suffit. Vous dites « Rendez-vous terminé » et il prépare le compte rendu, le mail de suite et la fiche client.</p></div></div>
+          <div class="pslide" data-i="2"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><line x1="160" y1="44" x2="160" y2="28" stroke="#9b86ff" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="24" r="9" fill="url(#gK)"/>
+<rect x="100" y="44" width="120" height="104" rx="34" fill="url(#gP)"/><ellipse cx="128" cy="60" rx="22" ry="7" fill="#fff" opacity=".38"/><rect x="118" y="72" width="84" height="44" rx="22" fill="#1b1640"/><circle cx="143" cy="94" r="8" fill="#8fd0ff"/><circle cx="177" cy="94" r="8" fill="#8fd0ff"/>
+<rect x="142" y="126" width="36" height="7" rx="3.5" fill="#fff" opacity=".7"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="252" cy="70" r="22" fill="url(#gW)"/><circle cx="252" cy="70" r="16" fill="none" stroke="#6a4cff" stroke-width="2.4"/><path d="M252 60v10l7 5" stroke="#6a4cff" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="52" y="112" width="40" height="40" rx="10" fill="url(#gW)"/><rect x="52" y="112" width="40" height="12" rx="6" fill="url(#gB)"/><text x="72" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a7cff">7 h</text></g></svg></div><div class="ptxt"><h3>Les agents</h3><p>Ils travaillent seuls, à l'heure dite. Le point du matin, les relances du vendredi ou la veille.</p></div></div>
+          <div class="pslide" data-i="3"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1"><path d="M108 70 160 120 222 66M160 120l-6 46M108 70l114-4" stroke="#b7a8ff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<g class="fl f1" filter="url(#fS)"><circle cx="160" cy="120" r="30" fill="url(#gP)"/><ellipse cx="150" cy="108" rx="11" ry="6" fill="#fff" opacity=".38"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="108" cy="70" r="20" fill="url(#gB)"/><ellipse cx="101" cy="62" rx="7" ry="4" fill="#fff" opacity=".38"/></g>
+<g class="fl f3" filter="url(#fS)"><circle cx="222" cy="66" r="22" fill="url(#gK)"/><ellipse cx="214" cy="58" rx="8" ry="4" fill="#fff" opacity=".38"/></g>
+<g class="fl f4" filter="url(#fS)"><circle cx="154" cy="168" r="15" fill="url(#gY)"/><ellipse cx="149" cy="162" rx="5" ry="3" fill="#fff" opacity=".38"/></g></svg></div><div class="ptxt"><h3>La mémoire</h3><p>Vos clients, vos dossiers et vos décisions. Elle se met à jour toute seule.</p></div></div>
+          <div class="pslide" data-i="4"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="92" y="38" width="120" height="136" rx="14" fill="url(#gW)" transform="rotate(-6 152 106)"/>
+<g transform="rotate(-6 152 106)"><rect x="110" y="62" width="70" height="8" rx="4" fill="#dcdcea"/><rect x="110" y="82" width="84" height="8" rx="4" fill="#dcdcea"/><rect x="110" y="102" width="60" height="8" rx="4" fill="#dcdcea"/>
+<path d="M112 136c10-10 18 8 28-2s16 6 26-4" stroke="#6a4cff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
+<g class="fl f2" filter="url(#fS)"><g transform="rotate(38 220 100)"><rect x="210" y="40" width="22" height="104" rx="11" fill="url(#gP)"/><path d="M210 140h22l-11 24z" fill="#ffd7a8"/><path d="M217 154h8l-4 10z" fill="#3b2a9a"/><ellipse cx="216" cy="60" rx="4" ry="14" fill="#fff" opacity=".38"/></g></g>
+<g class="fl f3" filter="url(#fS)"><path d="M48 52h46a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H70l-12 10V92H48a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="url(#gK)"/><circle cx="58" cy="72" r="3.5" fill="#fff"/><circle cx="71" cy="72" r="3.5" fill="#fff"/><circle cx="84" cy="72" r="3.5" fill="#fff"/></g></svg></div><div class="ptxt"><h3>Votre ton</h3><p>Il écrit comme vous, avec vos modèles de mail, de devis et de compte rendu.</p></div></div>
+          <div class="pslide" data-i="5"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1"><path d="M160 104 84 58M160 104 248 56M160 104 70 152M160 104 252 150" stroke="#b7a8ff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/></g>
+<g class="fl f1" filter="url(#fS)"><circle cx="160" cy="104" r="36" fill="#fff"/><use href="#logo" x="136" y="80" width="48" height="48"/></g>
+<g class="fl f2" filter="url(#fS)"><rect x="62" y="36" width="44" height="44" rx="13" fill="#fff"/><use href="#b-outlook" x="70" y="44" width="28" height="28"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="226" y="34" width="44" height="44" rx="13" fill="#fff"/><use href="#b-gmail" x="234" y="42" width="28" height="28"/></g>
+<g class="fl f4" filter="url(#fS)"><rect x="48" y="130" width="44" height="44" rx="13" fill="#fff"/><use href="#b-hubspot" x="56" y="138" width="28" height="28"/></g>
+<g class="fl f2" filter="url(#fS)"><rect x="230" y="128" width="44" height="44" rx="13" fill="#fff"/><use href="#b-excel" x="238" y="136" width="28" height="28"/></g></svg></div><div class="ptxt"><h3>Les branchements</h3><p>Vos mails, votre agenda, votre CRM et vos logiciels.</p></div></div>
+        </div>
+        <div class="pchips">
+          <span class="pchip" data-i="0"><svg><use href="#p-proc"/></svg>Vos procédures</span>
+          <span class="pchip" data-i="1"><svg><use href="#p-act"/></svg>Les actions</span>
+          <span class="pchip" data-i="2"><svg><use href="#p-agent"/></svg>Les agents</span>
+          <span class="pchip" data-i="3"><svg><use href="#p-mem"/></svg>La mémoire</span>
+          <span class="pchip" data-i="4"><svg><use href="#p-ton"/></svg>Votre ton</span>
+          <span class="pchip" data-i="5"><svg><use href="#p-plug"/></svg>Les branchements</span>
+        </div>
       </div>
     </div>
    </div>
   </section>
 
-  <!-- 3. Votre Second sait -->
-  <section class="stack night" id="sait" data-scene aria-label="Votre Second sait">
-    <div class="pin">
-      <canvas class="gcanvas" aria-hidden="true"></canvas>
-      <div class="scrim" aria-hidden="true"></div>
-      <div class="cap fade" data-a="-1" data-b="0.2"><h2 class="big">Votre Second sait.</h2><p class="sub">Donnons à l'IA tout le contexte. Sans effort.</p></div>
-      <div class="cap fade" data-a="0.2" data-b="0.46"><h2>Chaque réunion, chaque mail et chaque dossier rejoint sa mémoire.</h2></div>
-      <div class="cap fade" data-a="0.46" data-b="0.72"><h2>Tout est relié.</h2><p>Il retrouve le bon dossier, la bonne décision et la bonne personne.</p></div>
-      <div class="cap fade" data-a="0.72" data-b="2" style="top:9vh"><h2>Le Wikipédia de votre entreprise. Il s'écrit tout seul.</h2></div>
-{partials_fiche}
-    </div>
-  </section>
-
-  <!-- 4. Votre Second voit -->
+  <!-- 3. Votre Second voit, puis la mémoire sur fond noir -->
   <section class="stack" id="voit" data-scene aria-label="Votre Second voit">
     <div class="pin">
+      <div class="voit-content" id="voitContent">
       <h2 class="big">Votre Second voit.</h2>
       <p class="sub">Branché sur vos outils. <span class="ai">Vous gardez vos habitudes.</span></p>
       <p class="lead">Il va chercher l'information là où elle est déjà. Rien à transférer, rien à copier-coller.</p>
@@ -196,26 +324,46 @@
         <div class="srcb r" style="top:9%"><span class="logos"><svg><use href="#b-onedrive"/></svg><svg><use href="#b-dropbox"/></svg><svg><use href="#b-excel"/></svg><svg><use href="#b-pdf"/></svg></span><span><b>Fichiers</b><small>OneDrive, Dropbox, Excel, PDF</small></span></div>
         <div class="srcb r" style="top:36.3%"><span class="logos"><svg><use href="#b-erp"/></svg></span><span><b>Logiciel métier</b><small>Gestion, devis, compta, ERP</small></span></div>
         <div class="srcb r" style="top:63.6%"><span class="logos"><svg><use href="#b-chrome"/></svg><svg><use href="#b-safari"/></svg></span><span><b>Web</b><small>Recherches et veille</small></span></div>
-        <div class="srcb r" style="top:91%"><span class="logos"><svg><use href="#b-memoire"/></svg></span><span><b>Mémoire</b><small>Vos dossiers reliés</small></span></div>
+        <div class="srcb r mem" style="top:91%"><span class="logos"><svg><use href="#b-memoire"/></svg></span><span><b>Mémoire</b><small>Vos dossiers reliés</small></span></div>
+      </div>
+      </div>
+      <div class="sait-layer" id="saitLayer" aria-label="Votre Second sait">
+        <div class="sait-bg"></div>
+        <div class="wrap sait-grid">
+          <div class="sait-viz" id="saitViz" aria-hidden="true"><canvas class="gcanvas"></canvas></div>
+          <div class="sait-txt">
+            <h2 class="big st" data-i="0">Votre Second sait.</h2>
+            <p class="sub st" data-i="0">En plus de vos outils, il s'appuie sur une mémoire.</p>
+            <ul class="sait-pts">
+              <li class="st" data-i="1"><b>Elle donne tout le contexte nécessaire à l'IA.</b> Vous n'avez plus à tout lui réexpliquer.</li>
+              <li class="st" data-i="2"><b>Elle connaît votre entreprise.</b> Vos clients, vos dossiers, vos décisions et vos procédures.</li>
+              <li class="st" data-i="3"><b>Elle se met à jour toute seule.</b> Après chaque réunion, chaque mail et chaque dossier.</li>
+              <li class="st" data-i="4"><b>Tout est relié.</b> Il retrouve le bon dossier, la bonne décision et la bonne personne.</li>
+            </ul>
+            <a class="btn btn-ghost st" data-i="5" href="/memoire.html">Comprendre la mémoire <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 5. Votre Second fait -->
-  <section id="fait" class="full">
+  <section id="fait" class="stack" data-scene>
+   <div class="pin fait-pin">
     <div class="wrap">
       <h2 class="big">Votre Second fait.</h2>
       <p class="sub">Vous le demandez. <span class="ai">Ou il s'en charge à l'heure dite.</span></p>
       <p class="lead">Cliquez sur un cas pour le voir en situation.</p>
-      <div class="cases">
+      <div class="cases-vp"><div class="cases" id="ftrack">
 {cards_home}
-      </div>
+      </div></div>
       <p class="fict">Exemples fictifs, construits à partir de cas réels.</p>
       <div class="after">
         <a class="btn btn-ghost" href="/cas-usage.html">Voir les {cas_count} cas d'usage <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
         <a class="btn btn-primary" href="#rdv">Échanger 30 min <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
+   </div>
   </section>
 
   <!-- 6. Rendez-vous -->
@@ -242,16 +390,20 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
 
-  // 1. Définition tapée, puis cartes qui arrivent
-  var parts = document.querySelectorAll('#def [data-t]'), caret = document.createElement('span'); caret.className = 'caret';
-  function type(i){
-    if (reduce) { parts.forEach(function(p){ p.textContent = p.getAttribute('data-t'); }); startFeed(); return; }
-    if (i >= parts.length) { setTimeout(function(){ caret.remove(); startFeed(); }, 600); return; }
-    var el = parts[i], t = el.getAttribute('data-t'), k = 0;
-    (function step(){ k++; el.textContent = t.slice(0, k); el.appendChild(caret);
-      if (k < t.length) setTimeout(step, i === 1 ? 30 : 45); else setTimeout(function(){ type(i + 1); }, 420); })();
+  // 1. Au début « Second » seul. Au défilement : la définition, puis les cartes.
+  var h1 = document.getElementById('h1'), def = document.getElementById('def'), feedEl = document.getElementById('feed'), cue = document.getElementById('cue'), feedStarted = false;
+  function shiftH1(p){
+    var k = (def.offsetHeight + feedEl.offsetHeight + 40) / 2, e = clamp(p / 0.14, 0, 1);
+    h1.style.transform = 'translateY(' + (k * (1 - e * e * (3 - 2 * e))).toFixed(1) + 'px)';
   }
-  setTimeout(function(){ type(0); }, 450);
+  HailpScenes.on(document.getElementById('ouverture'), function(p){
+    shiftH1(p);
+    def.classList.toggle('in', p > 0.1);
+    feedEl.classList.toggle('on', p > 0.42);
+    cue.style.opacity = p > 0.05 ? 0 : 1;
+    if (p > 0.42 && !feedStarted) { feedStarted = true; startFeed(); }
+  });
+  addEventListener('resize', function(){ HailpScenes.kick(); });
 
   var FEED = [
     ['b-teams', 'Compte rendu du rendez-vous Brunet prêt', 'À relire'],
@@ -274,23 +426,51 @@
     if (live.length > 3) { var old = live.pop(); old.style.opacity = 0; old.style.transform = 'translateY(216px) scale(.94)'; setTimeout(function(){ old.remove(); }, 650); }
   }
   function startFeed(){ addCard(); if (!reduce) setInterval(function(){ if (!document.hidden && heroVisible) addCard(); }, 2600); else { addCard(); addCard(); } }
-  new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; }).observe(document.querySelector('.hero'));
+  new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; }).observe(document.getElementById('ouverture'));
 
-  // 2. Mot qui défile automatiquement
-  var items = document.querySelectorAll('.roller span'), ri = 0, roller = document.querySelector('.roller');
-  function show(k){
-    if (k === ri) return; var cur = items[ri], nxt = items[k]; ri = k;
-    cur.classList.remove('on'); cur.classList.add('out'); nxt.classList.remove('out'); nxt.classList.add('on');
-    roller.setAttribute('aria-label', nxt.textContent);
-    setTimeout(function(){ cur.classList.remove('out'); }, 500);
-  }
-  // défilement automatique, en pause quand la page 2 n'est pas à l'écran
-  var armOn = false;
-  new IntersectionObserver(function(es){ armOn = es[0].isIntersecting; }).observe(document.getElementById('bras-droit'));
-  if (!reduce) setInterval(function(){ if (armOn && !document.hidden) show((ri + 1) % items.length); }, 2200);
+  // 5. Les cartes défilent à l'horizontale pendant que la section reste bloquée
+  (function(){
+    var track = document.getElementById('ftrack'), vp = track.parentNode;
+    HailpScenes.on(document.getElementById('fait'), function(p){
+      if (innerWidth <= 900) { track.style.transform = ''; return; }
+      var max = Math.max(0, track.scrollWidth - vp.clientWidth + 56);
+      var t = Math.max(0, Math.min(1, (p - 0.08) / 0.84));
+      track.style.transform = 'translateX(' + (-max * t).toFixed(1) + 'px)';
+    });
+  })();
+
+  // 2bis. Ce que l'on personnalise : une grande carte à la fois, qui part se ranger dans sa pastille
+  (function(){
+    var slides = document.querySelectorAll('.pslide'), chips = document.querySelectorAll('.pchip'), N = slides.length, cur = 0;
+    HailpScenes.on(document.getElementById('bras-droit'), function(p){
+      if (innerWidth <= 900) return;
+      var k = Math.max(0, Math.min(N, Math.floor((p - 0.04) / 0.14)));
+      if (p < 0.04) k = 0;
+      slides.forEach(function(sl, i){ sl.classList.toggle('on', i === Math.min(k, N - 1) && k < N); sl.classList.toggle('gone', i < k); });
+      chips.forEach(function(c, i){
+        var done = i < k;
+        if (done && !c.classList.contains('done')) { c.classList.add('pop'); setTimeout(function(){ c.classList.remove('pop'); }, 400); }
+        c.classList.toggle('done', done);
+      });
+      if (k >= N) slides[N - 1].classList.add('on'), slides[N - 1].classList.remove('gone');
+    });
+  })();
 
   // 3. Graphe de la mémoire
-  HailpGraphScene(document.getElementById('sait'));
+  (function(){
+    var box = document.getElementById('saitViz'), g = HailpGraph(box.querySelector('canvas')), on = false, t0 = 0, spin = 0, last = 0;
+    function frame(t){
+      if (!on) return;
+      if (!(saitOn || innerWidth <= 900)) { requestAnimationFrame(frame); return; }
+      if (!t0) t0 = t;
+      var dt = Math.min(50, t - (last || t)); last = t; if (!reduce) spin += dt * 0.00005;
+      var c = ((t - t0) / 1000) % 12, foc = c < 5 ? 0 : c < 6.5 ? (c - 5) / 1.5 : c < 10 ? 1 : 1 - (c - 10) / 2;
+      foc = foc * foc * (3 - 2 * foc);
+      g.draw({ scale: 1.05 + foc * 0.55, cy: 0.5, pan: foc, focus: foc, labels: foc, dim: 0, spin: spin });
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if (v && !on) { on = true; g.size(); last = 0; requestAnimationFrame(frame); } on = v; }).observe(box);
+  })();
 
   // 4. Fils vers les outils
   var hub = document.getElementById('hub'), wires = document.getElementById('wires');
@@ -304,14 +484,34 @@
     var L = g.getTotalLength(); g.style.strokeDasharray = L; g.style.strokeDashoffset = L; paths.push([g, L]);
   });
   var order = [0, 4, 1, 5, 2, 6, 3, 7];
+  var saitOn = false;
+  var vc = document.getElementById('voitContent'), layer = document.getElementById('saitLayer'), bg = layer.querySelector('.sait-bg'),
+      viz = document.getElementById('saitViz'), mem = hub.querySelector('.mem'), sts = layer.querySelectorAll('.st'), memBase = null;
+  function ease(t){ return t * t * (3 - 2 * t); }
+  function seg(p, a, b){ return clamp((p - a) / (b - a), 0, 1); }
   HailpScenes.on(document.getElementById('voit'), function(p){
-    if (innerWidth <= 860) { srcs.forEach(function(s){ s.classList.add('lit'); }); return; }
+    if (innerWidth <= 900) { srcs.forEach(function(s){ s.classList.add('lit'); }); return; }
     order.forEach(function(idx, k){
-      var w = clamp((p - (0.05 + k * 0.085)) / 0.11, 0, 1);
+      var w = clamp((p - (0.03 + k * 0.045)) / 0.07, 0, 1);
       paths[idx][0].style.strokeDashoffset = (paths[idx][1] * (1 - w)).toFixed(1);
       srcs[idx].classList.toggle('lit', w >= 1);
     });
-    hub.classList.toggle('live', p > 0.8);
+    hub.classList.toggle('live', p > 0.42 && p < 0.56);
+    // la carte Mémoire part vers la gauche, l'écran passe au noir
+    var t = ease(seg(p, 0.5, 0.68)), dark = ease(seg(p, 0.5, 0.62)), vz = ease(seg(p, 0.62, 0.7));
+    if (t === 0 || !memBase) { mem.style.transform = ''; var r = mem.getBoundingClientRect(); memBase = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; }
+    var vr = viz.getBoundingClientRect(), dx = (vr.left + vr.width / 2) - memBase.x, dy = (vr.top + vr.height / 2) - memBase.y, sc = 1 + (vr.width / memBase.w - 1) * t * 0.35;
+    mem.style.transform = t > 0 ? 'translate(' + (dx * t).toFixed(1) + 'px,' + (dy * t - (mem.offsetHeight / 2) * 0).toFixed(1) + 'px) translateY(-50%) scale(' + sc.toFixed(3) + ')' : '';
+    mem.style.opacity = (1 - vz).toFixed(3);
+    mem.style.zIndex = t > 0 ? 3 : '';
+    Array.prototype.forEach.call(vc.children, function(el){ if (el !== hub) el.style.opacity = (1 - dark).toFixed(3); });
+    Array.prototype.forEach.call(hub.children, function(el){ if (el !== mem) el.style.opacity = (1 - dark).toFixed(3); });
+    bg.style.opacity = dark.toFixed(3);
+    viz.style.opacity = vz.toFixed(3);
+    viz.style.transform = 'scale(' + (0.9 + 0.1 * vz).toFixed(3) + ')';
+    layer.classList.toggle('live', p > 0.66);
+    saitOn = p > 0.55;
+    sts.forEach(function(el){ var i = +el.getAttribute('data-i'); el.classList.toggle('on', p > 0.7 + i * 0.045); });
   });
 })();
 </script>
