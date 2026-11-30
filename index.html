@@ -203,7 +203,10 @@ document.documentElement.classList.add('js');
     .core { position: static; transform: none; grid-column: 1 / -1; grid-row: 3; justify-self: center; margin: 14px 0; padding: 10px 20px 10px 12px; }
     .core b { font-size: 18px; } .core svg { width: 24px; height: 24px; }
     .srcb { position: static; width: auto; transform: none; padding: 8px 10px; border-radius: 14px; gap: 8px; }
-    .srcb small { display: none; } .srcb b { font-size: 14px; } .srcb .logos svg { width: 20px; height: 20px; }
+    .srcb small { display: none; } .srcb b { font-size: 13.5px; white-space: nowrap; } .srcb .logos svg { width: 18px; height: 18px; }
+    .srcb .logos svg:nth-child(n+3) { display: none; }
+    .srcb { min-width: 0; overflow: hidden; padding: 7px 9px; gap: 6px; }
+    .hub { column-gap: 30px; }
     .hub > .srcb:nth-child(3) { grid-row: 1; grid-column: 1; } .hub > .srcb:nth-child(4) { grid-row: 2; grid-column: 1; }
     .hub > .srcb:nth-child(5) { grid-row: 4; grid-column: 1; } .hub > .srcb:nth-child(6) { grid-row: 5; grid-column: 1; }
     .hub > .srcb:nth-child(7) { grid-row: 1; grid-column: 2; } .hub > .srcb:nth-child(8) { grid-row: 2; grid-column: 2; }

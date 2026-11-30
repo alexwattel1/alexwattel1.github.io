@@ -60,8 +60,7 @@ ILLUS.update({
 "m-clients": G + '''
 <g class="fl f2" filter="url(#fS)"><path d="M70 66h52l12 12h96a12 12 0 0 1 12 12v66a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12z" fill="url(#gB)"/>''' + gloss(100, 80, 24, 6) + '''</g>
 <g class="fl f1" filter="url(#fS)"><rect x="104" y="40" width="150" height="96" rx="16" fill="url(#gW)"/><circle cx="134" cy="76" r="18" fill="url(#gP)"/><circle cx="134" cy="70" r="6.5" fill="#fff"/><path d="M122 86a12 12 0 0 1 24 0" fill="#fff"/>
-<rect x="162" y="64" width="72" height="9" rx="4.5" fill="#1d1d1f" opacity=".75"/><rect x="162" y="81" width="54" height="7" rx="3.5" fill="#dcdcea"/><rect x="122" y="108" width="112" height="7" rx="3.5" fill="#e6e6f2"/></g>
-<g class="fl f3" filter="url(#fS)"><rect x="214" y="146" width="86" height="28" rx="14" fill="#fff"/><text x="257" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#6a4cff">3 dossiers</text></g>''',
+<rect x="162" y="64" width="72" height="9" rx="4.5" fill="#1d1d1f" opacity=".75"/><rect x="162" y="81" width="54" height="7" rx="3.5" fill="#dcdcea"/><rect x="122" y="108" width="112" height="7" rx="3.5" fill="#e6e6f2"/></g>''',
 "m-dec": G + '''
 <g class="fl f1" filter="url(#fS)"><rect x="96" y="30" width="128" height="150" rx="16" fill="url(#gW)"/><rect x="114" y="54" width="80" height="8" rx="4" fill="#1d1d1f" opacity=".7"/><rect x="114" y="74" width="92" height="7" rx="3.5" fill="#dcdcea"/><rect x="114" y="90" width="70" height="7" rx="3.5" fill="#dcdcea"/><rect x="114" y="106" width="84" height="7" rx="3.5" fill="#dcdcea"/></g>
 <g class="fl f2" filter="url(#fS)"><circle cx="214" cy="140" r="28" fill="url(#gK)"/>''' + gloss(204, 128, 10, 5) + '''<path d="m200 140 10 10 18-20" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>

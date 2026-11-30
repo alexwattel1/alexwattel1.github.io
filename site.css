@@ -306,3 +306,41 @@ section.stack { padding: 0; }
 
 /* L'illustration et le texte des cartes de cas prennent toute la largeur */
 .case > .illu, .case > .case-body { align-self: stretch; width: 100%; }
+
+/* ===== Téléphone : version allégée ===== */
+@media (max-width: 900px) {
+  /* Page 2 : plus de phrase de bénéfice ni de boutons */
+  #bras-droit .benefit, #bras-droit .arm .cta { display: none; }
+  /* Grandes cartes : hauteur naturelle, une seule visible, plus compactes */
+  .pstage { height: auto !important; }
+  .pslide { position: static !important; display: none !important; opacity: 1 !important; transform: none !important; }
+  .pslide.on { display: flex !important; }
+  .pviz { flex: none !important; height: 170px; min-height: 0 !important; padding: 6px 6px 0 !important; }
+  .pviz .illus { max-height: 170px; }
+  .ptxt { padding: 2px 20px 18px !important; }
+  .ptxt h3 { font-size: 20px !important; }
+  .ptxt p { font-size: 15px !important; line-height: 1.45; }
+  /* Pastilles : toutes de la même taille */
+  .pchips { display: grid !important; grid-template-columns: 1fr 1fr !important; grid-auto-rows: 1fr; gap: 8px; }
+  .pchip { min-height: 52px; font-size: 13.5px !important; padding: 8px 10px !important; line-height: 1.2; }
+  .phint { font-size: 12px; }
+  /* Ce que ça change : les cartes suivent le contenu */
+  .msgs { height: auto !important; }
+  .bigmsg, .bigmsg.rev { position: static !important; display: none !important; }
+  .bigmsg.on { display: grid !important; }
+  .bm-viz { height: 210px !important; }
+  .chg-tabs { margin-top: 22px !important; grid-auto-rows: 1fr; }
+}
+@media (max-width: 360px) {
+  .srcb b { font-size: 12px !important; } .srcb .logos svg { width: 16px !important; height: 16px !important; } .srcb { gap: 5px !important; padding: 7px 7px !important; }
+}
+/* Cartes illustrées sur téléphone : l'image reste au-dessus du texte */
+@media (max-width: 900px) {
+  .pviz { height: 168px !important; padding: 14px 24px 6px !important; overflow: hidden; }
+  .pviz .illus { max-height: 148px !important; }
+  .ptxt { padding-top: 10px !important; }
+}
+/* Partout : l'illustration ne déborde jamais sur le titre */
+.pviz { overflow: hidden; padding-bottom: 8px; }
+.pstage { min-height: 400px; }
+.pslide .ptxt { padding-top: 14px; }
