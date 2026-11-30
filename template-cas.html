@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+{partials_head}
+<title>Exemples de cas d'usage de l'IA en PME avec Second | {name}</title>
+<meta name="description" content="Compte rendu de réunion, devis, CRM, relances, tri des mails, factures fournisseurs, stocks, recrutement : {cas_count} cas d'usage concrets d'un assistant IA en PME, avec simulation.">
+<link rel="canonical" href="{url}/cas-usage.html">
+<meta property="og:title" content="{cas_count} cas d'usage de Second, votre bras droit IA">
+<meta property="og:description" content="Ce que Second fait chez vous, cas par cas, avec une simulation.">
+<meta property="og:url" content="{url}/cas-usage.html">
+<style>
+  .page-head { padding: 90px 0 30px; text-align: center; }
+  .page-head h1 { font-size: clamp(40px, 7vw, 84px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; }
+  .page-head .filters { justify-content: center; }
+  .cases-all { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .ucs { display: grid; gap: 18px; padding-bottom: 40px; }
+  .uc { background: #fff; border-radius: 28px; box-shadow: var(--shadow); padding: 32px; scroll-margin-top: 90px; }
+  .uc-head { display: flex; gap: 10px; align-items: center; }
+  .uc .cat { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .uc h2 { font-size: clamp(26px, 3.4vw, 36px); margin-top: 12px; }
+  .uc-short { font-size: 18px; margin-top: 8px; color: var(--ink); }
+  .uc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+  .uc-grid h3 { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .uc-grid p { font-size: 16px; line-height: 1.55; }
+  .uc-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .uc-foot .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 760px) { .uc { padding: 24px; } .uc-grid { grid-template-columns: 1fr; gap: 14px; } }
+  .end { text-align: center; padding: 40px 0 100px; }
+</style>
+</head>
+<body>
+{partials_sprite}
+{nav}
+<main>
+  <header class="page-head wrap">
+    <h1>Exemples de <span class="ai">cas d'usage.</span></h1>
+    <p class="sub">Et si le vôtre était le prochain ?</p>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Cliquez sur un cas pour le voir en situation.</p>
+    <div class="filters" role="group" aria-label="Filtrer les cas">
+      <button type="button" class="on" data-f="tous">Tous</button><button type="button" data-f="commercial">Commercial</button><button type="button" data-f="admin">Administratif</button><button type="button" data-f="pilotage">Pilotage</button><button type="button" data-f="equipe">Équipe</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="cases cases-all">
+{cards_all}
+    </div>
+    <p class="fict center">Exemples fictifs, construits à partir de cas réels.</p>
+  </div>
+  <section class="end wrap">
+    <h2 class="big" style="font-size:clamp(40px,6vw,76px)">Un cas vous parle ? <span class="ai">Parlons-en.</span></h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">30 minutes en visio. Vous me décrivez votre semaine type. Je vous dis ce que Second en ferait.</p>
+{partials_calendly}
+  </section>
+</main>
+{partials_footer}
+<script type="application/json" id="cas-data">{cas_json}</script>
+<script>{tools_js}</script>
+<script src="/cas.js" defer></script>
+</body>
+</html>

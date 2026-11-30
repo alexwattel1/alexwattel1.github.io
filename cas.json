@@ -1,0 +1,565 @@
+[
+ {
+  "id": "compte-rendu",
+  "cat": "commercial",
+  "home": true,
+  "title": "Compte rendu de réunion",
+  "short": "Vous sortez de réunion. Le compte rendu est prêt à votre format et chacun connaît ses actions.",
+  "mode": "ask",
+  "tools": [
+   "reunions",
+   "memoire",
+   "agenda",
+   "mails"
+  ],
+  "pb": "Une réunion d'une heure demande souvent une demi-heure de rédaction. Le compte rendu part tard ou ne part pas.",
+  "how": "Second récupère l'enregistrement de la réunion. Il rédige le compte rendu à votre format. Il range les décisions dans le dossier du client et prépare le mail de suite.",
+  "valid": "Vous relisez le compte rendu et le mail avant l'envoi.",
+  "ctx": "Vous sortez d'une réunion de chantier enregistrée sur votre téléphone.",
+  "steps": [
+   {
+    "t": "you",
+    "voice": "0:06",
+    "text": "Réunion terminée avec la famille Fabre. Fais le compte rendu."
+   },
+   {
+    "t": "work",
+    "text": "Transcription et rattachement au dossier Fabre"
+   },
+   {
+    "t": "sec",
+    "text": "Le compte rendu est prêt à votre format. J'ai attribué trois actions. Le client a parlé d'un avenant sur la cuisine. Je l'ajoute au dossier ?"
+   },
+   {
+    "t": "you",
+    "voice": "0:02",
+    "text": "Oui, ajoute-le."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Compte rendu rangé dans le dossier Fabre",
+     "Mail de suite au client prêt à relire",
+     "Avenant cuisine noté dans le suivi du chantier"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "preparer-rendez-vous",
+  "cat": "commercial",
+  "home": true,
+  "title": "Préparation de rendez-vous",
+  "short": "La veille du rendez-vous, vous avez une fiche d'une page avec l'historique et les questions à poser.",
+  "mode": "ask",
+  "tools": [
+   "agenda",
+   "crm",
+   "mails",
+   "memoire",
+   "web"
+  ],
+  "pb": "Avant un rendez-vous, l'historique est éparpillé entre les mails, le CRM et la mémoire de chacun.",
+  "how": "Second rassemble les derniers échanges, l'état de l'affaire et l'actualité du client. Il en tire une fiche d'une page avec les questions à poser.",
+  "valid": "Vous lisez la fiche avant de partir. Rien n'est envoyé.",
+  "ctx": "Veille d'un rendez-vous commercial.",
+  "steps": [
+   {
+    "t": "you",
+    "text": "Prépare mon rendez-vous de demain avec Dumas-Ricci."
+   },
+   {
+    "t": "work",
+    "text": "Lecture de l'agenda, du CRM, des mails et du web"
+   },
+   {
+    "t": "sec",
+    "text": "Votre fiche est prête. Le dernier échange date de trois semaines. Ils attendaient une date de démarrage. Leur site annonce aussi une nouvelle agence à Villeurbanne."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Fiche d'une page avec l'historique",
+     "Trois questions de découverte",
+     "La demande à faire en fin de rendez-vous"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "devis",
+  "cat": "commercial",
+  "home": true,
+  "title": "Devis sur votre modèle",
+  "short": "Vous dictez le besoin en sortant du rendez-vous. Le devis vous attend en brouillon sur votre modèle.",
+  "mode": "ask",
+  "tools": [
+   "memoire",
+   "fichiers",
+   "logiciel",
+   "agenda"
+  ],
+  "pb": "Le devis attend le soir ou le week-end. Chaque jour de retard laisse de la place à un concurrent.",
+  "how": "Second part de votre modèle et de votre grille tarifaire. Quand une information manque, il la demande au lieu de l'inventer.",
+  "valid": "Vous vérifiez le devis et vous l'envoyez vous-même.",
+  "ctx": "Le commercial quitte le parking du client et s'enregistre avant de démarrer.",
+  "steps": [
+   {
+    "t": "you",
+    "voice": "0:24",
+    "text": "Je sors de chez Brunet. Ils veulent la salle de bain complète en gamme moyenne. Démarrage souhaité en mars."
+   },
+   {
+    "t": "work",
+    "text": "Rattachement au compte Brunet et lecture de la grille tarifaire 2026"
+   },
+   {
+    "t": "sec",
+    "text": "Le devis est en brouillon sur votre modèle. Il manque la surface à carreler. Vous l'avez ?"
+   },
+   {
+    "t": "you",
+    "voice": "0:03",
+    "text": "Environ dix-huit mètres carrés."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Devis en brouillon dans votre logiciel",
+     "Mail d'envoi prêt à relire",
+     "Relance prévue dans sept jours dans l'agenda"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crm-relances",
+  "cat": "commercial",
+  "home": true,
+  "title": "CRM à jour et relances",
+  "short": "Chaque vendredi, Second met le CRM à jour depuis vos mails et prépare les relances.",
+  "mode": "auto",
+  "tools": [
+   "mails",
+   "crm",
+   "agenda"
+  ],
+  "pb": "Le CRM n'est jamais à jour. Les devis sans réponse s'oublient.",
+  "how": "Second lit les échanges de la semaine, met à jour les fiches et repère les devis restés sans réponse. Il prépare une relance pour chacun.",
+  "valid": "Vous relisez les relances. Aucune ne part sans vous.",
+  "ctx": "Vendredi 16 h. Personne n'a rien demandé.",
+  "steps": [
+   {
+    "t": "auto",
+    "text": "Tâche de la semaine : CRM et relances."
+   },
+   {
+    "t": "work",
+    "text": "Lecture des mails de la semaine et des devis en cours"
+   },
+   {
+    "t": "sec",
+    "text": "Quatre devis sont sans réponse depuis dix jours. Les relances sont prêtes. Le client Lambert a répondu mardi par mail et sa fiche est à jour."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Fiches clients mises à jour depuis vos mails",
+     "Quatre relances prêtes à relire",
+     "Rien n'est parti sans vous"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tri-mails",
+  "cat": "admin",
+  "home": false,
+  "title": "Tri de la boîte mail",
+  "short": "Plusieurs fois par jour, Second trie vos mails. Il prépare les réponses et range la publicité.",
+  "mode": "auto",
+  "tools": [
+   "mails",
+   "memoire",
+   "fichiers"
+  ],
+  "pb": "La boîte mail dicte la journée. Les vrais sujets se noient dans le reste.",
+  "how": "Second trie les mails, prépare des brouillons de réponse avec le contexte du dossier et range les pièces jointes au bon endroit.",
+  "valid": "Vous relisez les brouillons. Second n'envoie rien.",
+  "ctx": "11 h. Sans demande.",
+  "steps": [
+   {
+    "t": "auto",
+    "text": "Relève de la boîte mail."
+   },
+   {
+    "t": "work",
+    "text": "Lecture des nouveaux mails"
+   },
+   {
+    "t": "sec",
+    "text": "Vous avez reçu douze mails depuis ce matin. Trois demandent votre réponse et les brouillons sont prêts. J'ai rangé cinq publicités."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Brouillons de réponse dans votre boîte",
+     "Urgence signalée sur votre téléphone",
+     "Pièces jointes rangées dans les dossiers"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "point-du-matin",
+  "cat": "pilotage",
+  "home": true,
+  "title": "Point du matin",
+  "short": "À 7 h, votre journée tient sur une page avec les rendez-vous, les priorités et ce qui bloque.",
+  "mode": "auto",
+  "tools": [
+   "agenda",
+   "mails",
+   "crm",
+   "memoire"
+  ],
+  "pb": "La journée commence dans la boîte mail au lieu de commencer par les priorités.",
+  "how": "Second croise l'agenda, les mails de la nuit et les dossiers en cours. Il sort les trois priorités et les points qui bloquent.",
+  "valid": "Vous lisez la page. Vous décidez de l'ordre.",
+  "ctx": "Lundi, 7 h.",
+  "steps": [
+   {
+    "t": "auto",
+    "text": "Point du matin."
+   },
+   {
+    "t": "work",
+    "text": "Lecture de l'agenda, des mails et des dossiers"
+   },
+   {
+    "t": "sec",
+    "text": "Vous avez trois rendez-vous aujourd'hui. Le fournisseur Duval n'a pas confirmé la livraison de jeudi. La facture Moreau a dix-huit jours de retard."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Votre journée sur une page",
+     "Les trois priorités",
+     "Les points qui bloquent, avec le bon interlocuteur"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "recherche-documentaire",
+  "cat": "admin",
+  "home": true,
+  "title": "Recherche dans vos documents",
+  "short": "Vous posez une question. Second retrouve la décision, le mail ou la clause et vous donne la source.",
+  "mode": "ask",
+  "tools": [
+   "memoire",
+   "fichiers",
+   "mails"
+  ],
+  "pb": "Retrouver ce qui a été décidé il y a six mois prend une heure, ou dépend d'une seule personne.",
+  "how": "Second cherche dans la mémoire, vos fichiers et vos mails. Il répond avec ses sources. S'il ne trouve pas, il le dit.",
+  "valid": "Vous ouvrez les sources si vous voulez vérifier.",
+  "ctx": "Un client conteste une pénalité de retard.",
+  "steps": [
+   {
+    "t": "you",
+    "text": "Qu'est-ce qu'on avait décidé avec Pierre-Scize sur les pénalités de retard ?"
+   },
+   {
+    "t": "work",
+    "text": "Recherche dans la mémoire, les fichiers et les mails"
+   },
+   {
+    "t": "sec",
+    "text": "Le compte rendu de réception du 29 juillet plafonne la pénalité à 2 % du marché. Le mail du gérant du 2 août le confirme."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Réponse avec ses sources",
+     "Liens vers le compte rendu et le mail",
+     "Sans source, il le dit au lieu d'inventer"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "appel-d-offres",
+  "cat": "admin",
+  "home": false,
+  "title": "Lecture d'un appel d'offres",
+  "short": "Second lit le dossier et sort les points de vigilance. Vous décidez plus vite d'y aller ou non.",
+  "mode": "ask",
+  "tools": [
+   "fichiers",
+   "memoire",
+   "web"
+  ],
+  "pb": "Un dossier de consultation fait 80 pages. Le lire pour décider d'y aller coûte une demi-journée.",
+  "how": "Second lit les pièces, résume les exigences et les dates. Il compare avec vos chantiers passés pour argumenter le choix.",
+  "valid": "Vous décidez d'y aller ou non.",
+  "ctx": "Un appel d'offres arrive par mail.",
+  "steps": [
+   {
+    "t": "you",
+    "text": "Lis l'appel d'offres de l'hôtel Les Tilleuls. On y va ?"
+   },
+   {
+    "t": "work",
+    "text": "Lecture des pièces du dossier et de vos références"
+   },
+   {
+    "t": "sec",
+    "text": "C'est le lot menuiserie intérieure. Les offres sont à remettre le 12. Deux points demandent de la vigilance : des pénalités élevées et une visite obligatoire le 4. Vous avez réalisé deux chantiers comparables en 2025."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Synthèse en une page",
+     "Avis argumenté pour y aller ou non",
+     "Liste des pièces à fournir"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "factures-fournisseurs",
+  "cat": "admin",
+  "home": true,
+  "title": "Pointage des factures fournisseurs",
+  "short": "En fin de mois, Second compare chaque facture à la commande et signale les écarts.",
+  "mode": "auto",
+  "tools": [
+   "mails",
+   "fichiers",
+   "logiciel"
+  ],
+  "pb": "Pointer les factures à la main prend des heures. Les écarts passent souvent.",
+  "how": "Second rapproche chaque facture reçue de la commande et du bon de livraison. Il signale les écarts avec la preuve.",
+  "valid": "Vous validez les écarts et le mail au fournisseur.",
+  "ctx": "Dernier jour du mois.",
+  "steps": [
+   {
+    "t": "auto",
+    "text": "Pointage mensuel des factures."
+   },
+   {
+    "t": "work",
+    "text": "Rapprochement des factures, commandes et bons de livraison"
+   },
+   {
+    "t": "sec",
+    "text": "Vous avez reçu trente-deux factures ce mois. Trente correspondent aux commandes. Céramiques du Lyonnais facture 40 m² alors que 36 m² ont été livrés."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Tableau de pointage",
+     "Écarts signalés avec la preuve",
+     "Mail au fournisseur prêt à relire"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "relance-impayes",
+  "cat": "admin",
+  "home": false,
+  "title": "Relance des impayés",
+  "short": "Chaque lundi, Second liste les factures en retard et prépare les relances au bon ton.",
+  "mode": "auto",
+  "tools": [
+   "logiciel",
+   "mails",
+   "crm"
+  ],
+  "pb": "Relancer un client est désagréable. On repousse et la trésorerie trinque.",
+  "how": "Second liste les factures échues. Il prépare une relance adaptée à l'historique du client. La première est courtoise et la suivante plus ferme.",
+  "valid": "Vous relisez et vous envoyez.",
+  "ctx": "Lundi, 8 h.",
+  "steps": [
+   {
+    "t": "auto",
+    "text": "Relances de la semaine."
+   },
+   {
+    "t": "work",
+    "text": "Lecture des factures échues et de l'historique client"
+   },
+   {
+    "t": "sec",
+    "text": "Cinq factures sont en retard. Trois premières relances et deux relances fermes sont prêtes."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Liste des retards avec les montants",
+     "Relances au ton adapté",
+     "Suivi noté dans la fiche client"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pilotage-production",
+  "cat": "pilotage",
+  "home": true,
+  "title": "Suivi de la production",
+  "short": "Second fait le point sur vos chantiers ou vos commandes. Il remonte les retards et leurs causes.",
+  "mode": "ask",
+  "tools": [
+   "agenda",
+   "memoire",
+   "logiciel",
+   "reunions"
+  ],
+  "pb": "L'état des chantiers est dans la tête de chacun. Les retards se découvrent trop tard.",
+  "how": "Second croise le planning, les comptes rendus et votre logiciel métier. Il sort l'état de chaque affaire et ce qui bloque.",
+  "valid": "Vous arbitrez les décisions qu'il remonte.",
+  "ctx": "Lundi, réunion de production.",
+  "steps": [
+   {
+    "t": "you",
+    "text": "Où en sont les chantiers cette semaine ?"
+   },
+   {
+    "t": "work",
+    "text": "Lecture du planning, des comptes rendus et du logiciel"
+   },
+   {
+    "t": "sec",
+    "text": "Six chantiers sont en cours. Moreau-Vial a quatre jours de retard sur la pose à cause d'une livraison décalée. Lambert est en avance."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Tableau de bord par chantier",
+     "Retards et leurs causes",
+     "Décisions à arbitrer"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stocks",
+  "cat": "pilotage",
+  "home": false,
+  "title": "Stocks et réassort",
+  "short": "Second voit venir la rupture et prépare la commande à temps.",
+  "mode": "auto",
+  "tools": [
+   "logiciel",
+   "fichiers",
+   "mails"
+  ],
+  "pb": "La rupture se découvre le jour où on en a besoin.",
+  "how": "Second suit les sorties de stock et les délais fournisseurs. Il alerte avant la rupture et prépare le bon de commande.",
+  "valid": "Vous validez la commande. Rien n'est commandé sans vous.",
+  "ctx": "Mardi, 7 h.",
+  "steps": [
+   {
+    "t": "auto",
+    "text": "Contrôle hebdomadaire des stocks."
+   },
+   {
+    "t": "work",
+    "text": "Lecture des sorties de stock et des délais fournisseurs"
+   },
+   {
+    "t": "sec",
+    "text": "Au rythme des quatre dernières semaines, le stock de panneaux chêne sera vide dans neuf jours. Le fournisseur livre en douze jours. Je vous propose de commander quarante panneaux."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Alerte de rupture",
+     "Bon de commande en brouillon",
+     "Rien n'est commandé sans vous"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "recrutement",
+  "cat": "equipe",
+  "home": false,
+  "title": "Tri des candidatures",
+  "short": "Second trie les candidatures selon vos critères et prépare les réponses.",
+  "mode": "ask",
+  "tools": [
+   "mails",
+   "fichiers",
+   "memoire"
+  ],
+  "pb": "Trier les candidatures prend du temps et les réponses aux candidats ne partent jamais.",
+  "how": "Second lit les CV selon vos critères, propose une courte liste argumentée et prépare les réponses.",
+  "valid": "Vous choisissez qui rencontrer.",
+  "ctx": "Une offre d'emploi est en ligne depuis deux semaines.",
+  "steps": [
+   {
+    "t": "you",
+    "text": "Trie les candidatures pour le poste de poseur."
+   },
+   {
+    "t": "work",
+    "text": "Lecture des candidatures et de la fiche de poste"
+   },
+   {
+    "t": "sec",
+    "text": "Vous avez reçu quatorze candidatures. Quatre correspondent à vos critères et deux ont le permis exigé. Les réponses aux autres sont prêtes."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Courte liste argumentée",
+     "Questions d'entretien",
+     "Réponses aux candidats en brouillon"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "procedures-equipe",
+  "cat": "equipe",
+  "home": false,
+  "title": "Les réponses pour toute l'équipe",
+  "short": "Un collaborateur pose une question. Second lui répond avec votre façon de faire.",
+  "mode": "ask",
+  "tools": [
+   "memoire",
+   "fichiers"
+  ],
+  "pb": "Les mêmes questions reviennent toujours vers vous. Un nouvel arrivant met des mois à trouver ses repères.",
+  "how": "Second répond à partir de vos procédures, de vos modèles et des décisions passées.",
+  "valid": "Vous corrigez une procédure une fois et toute l'équipe en profite.",
+  "ctx": "Un nouveau conducteur de travaux prépare sa première réception.",
+  "steps": [
+   {
+    "t": "you",
+    "text": "Comment on fait la réception d'un chantier chez nous ?"
+   },
+   {
+    "t": "work",
+    "text": "Recherche dans les procédures et les modèles"
+   },
+   {
+    "t": "sec",
+    "text": "Voici la procédure en sept étapes. La checklist de visite technique et le modèle de procès-verbal sont joints."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Votre procédure, pas une réponse générique",
+     "Checklist et modèle joints",
+     "La même réponse pour toute l'équipe"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+<footer>
+  <div class="wrap">
+    <span>© 2026 {name} · {city}</span>
+    <a href="/cas-usage.html">Cas d'usage</a>
+    <a href="/memoire.html">La mémoire</a>
+    <a href="{aimpct}">AI-MPCT, l'agent de prospection</a>
+    <a href="{linkedin}" target="_blank" rel="noopener">LinkedIn</a>
+    <details><summary>Mentions légales</summary><p>Éditeur : {person}, {city}. Contact : {email} · {phone}. Activité en cours d'immatriculation. Hébergement : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Ce site ne dépose lui-même aucun cookie et ne collecte aucune donnée personnelle. L'agenda de prise de rendez-vous est fourni par Calendly, qui applique sa propre politique de confidentialité.</p></details>
+  </div>
+</footer>
+<script>
+(function(){
+  var b = document.querySelector('.burger'), m = document.getElementById('menu');
+  if (!b) return;
+  b.addEventListener('click', function(){ var o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  m.addEventListener('click', function(e){ if (e.target.tagName === 'A') { m.classList.remove('open'); b.setAttribute('aria-expanded', false); } });
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function(el, k){ el.style.transitionDelay = (k % 3) * 80 + 'ms'; io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
+})();
+</script>
