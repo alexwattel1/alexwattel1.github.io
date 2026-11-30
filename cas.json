@@ -1,92 +1,5 @@
 [
  {
-  "id": "compte-rendu",
-  "cat": "commercial",
-  "home": true,
-  "title": "Compte rendu de réunion",
-  "short": "Vous sortez de réunion. Le compte rendu est prêt à votre format et chacun connaît ses actions.",
-  "mode": "ask",
-  "tools": [
-   "reunions",
-   "memoire",
-   "agenda",
-   "mails"
-  ],
-  "pb": "Une réunion d'une heure demande souvent une demi-heure de rédaction. Le compte rendu part tard ou ne part pas.",
-  "how": "Second récupère l'enregistrement de la réunion. Il rédige le compte rendu à votre format. Il range les décisions dans le dossier du client et prépare le mail de suite.",
-  "valid": "Vous relisez le compte rendu et le mail avant l'envoi.",
-  "ctx": "Vous sortez d'une réunion de chantier enregistrée sur votre téléphone.",
-  "steps": [
-   {
-    "t": "you",
-    "voice": "0:06",
-    "text": "Réunion terminée avec la famille Fabre. Fais le compte rendu."
-   },
-   {
-    "t": "work",
-    "text": "Transcription et rattachement au dossier Fabre"
-   },
-   {
-    "t": "sec",
-    "text": "Le compte rendu est prêt à votre format. J'ai attribué trois actions. Le client a parlé d'un avenant sur la cuisine. Je l'ajoute au dossier ?"
-   },
-   {
-    "t": "you",
-    "voice": "0:02",
-    "text": "Oui, ajoute-le."
-   },
-   {
-    "t": "res",
-    "items": [
-     "Compte rendu rangé dans le dossier Fabre",
-     "Mail de suite au client prêt à relire",
-     "Avenant cuisine noté dans le suivi du chantier"
-    ]
-   }
-  ]
- },
- {
-  "id": "preparer-rendez-vous",
-  "cat": "commercial",
-  "home": true,
-  "title": "Préparation de rendez-vous",
-  "short": "La veille du rendez-vous, vous avez une fiche d'une page avec l'historique et les questions à poser.",
-  "mode": "ask",
-  "tools": [
-   "agenda",
-   "crm",
-   "mails",
-   "memoire",
-   "web"
-  ],
-  "pb": "Avant un rendez-vous, l'historique est éparpillé entre les mails, le CRM et la mémoire de chacun.",
-  "how": "Second rassemble les derniers échanges, l'état de l'affaire et l'actualité du client. Il en tire une fiche d'une page avec les questions à poser.",
-  "valid": "Vous lisez la fiche avant de partir. Rien n'est envoyé.",
-  "ctx": "Veille d'un rendez-vous commercial.",
-  "steps": [
-   {
-    "t": "you",
-    "text": "Prépare mon rendez-vous de demain avec Dumas-Ricci."
-   },
-   {
-    "t": "work",
-    "text": "Lecture de l'agenda, du CRM, des mails et du web"
-   },
-   {
-    "t": "sec",
-    "text": "Votre fiche est prête. Le dernier échange date de trois semaines. Ils attendaient une date de démarrage. Leur site annonce aussi une nouvelle agence à Villeurbanne."
-   },
-   {
-    "t": "res",
-    "items": [
-     "Fiche d'une page avec l'historique",
-     "Trois questions de découverte",
-     "La demande à faire en fin de rendez-vous"
-    ]
-   }
-  ]
- },
- {
   "id": "devis",
   "cat": "commercial",
   "home": true,
@@ -133,40 +46,47 @@
   ]
  },
  {
-  "id": "crm-relances",
+  "id": "compte-rendu",
   "cat": "commercial",
   "home": true,
-  "title": "CRM à jour et relances",
-  "short": "Chaque vendredi, Second met le CRM à jour depuis vos mails et prépare les relances.",
-  "mode": "auto",
+  "title": "Compte rendu de réunion",
+  "short": "Vous sortez de réunion. Le compte rendu est prêt à votre format et chacun connaît ses actions.",
+  "mode": "ask",
   "tools": [
-   "mails",
-   "crm",
-   "agenda"
+   "reunions",
+   "memoire",
+   "agenda",
+   "mails"
   ],
-  "pb": "Le CRM n'est jamais à jour. Les devis sans réponse s'oublient.",
-  "how": "Second lit les échanges de la semaine, met à jour les fiches et repère les devis restés sans réponse. Il prépare une relance pour chacun.",
-  "valid": "Vous relisez les relances. Aucune ne part sans vous.",
-  "ctx": "Vendredi 16 h. Personne n'a rien demandé.",
+  "pb": "Une réunion d'une heure demande souvent une demi-heure de rédaction. Le compte rendu part tard ou ne part pas.",
+  "how": "Second récupère l'enregistrement de la réunion. Il rédige le compte rendu à votre format. Il range les décisions dans le dossier du client et prépare le mail de suite.",
+  "valid": "Vous relisez le compte rendu et le mail avant l'envoi.",
+  "ctx": "Vous sortez d'une réunion de chantier enregistrée sur votre téléphone.",
   "steps": [
    {
-    "t": "auto",
-    "text": "Tâche de la semaine : CRM et relances."
+    "t": "you",
+    "voice": "0:06",
+    "text": "Réunion terminée avec la famille Fabre. Fais le compte rendu."
    },
    {
     "t": "work",
-    "text": "Lecture des mails de la semaine et des devis en cours"
+    "text": "Transcription et rattachement au dossier Fabre"
    },
    {
     "t": "sec",
-    "text": "Quatre devis sont sans réponse depuis dix jours. Les relances sont prêtes. Le client Lambert a répondu mardi par mail et sa fiche est à jour."
+    "text": "Le compte rendu est prêt à votre format. J'ai attribué trois actions. Le client a parlé d'un avenant sur la cuisine. Je l'ajoute au dossier ?"
+   },
+   {
+    "t": "you",
+    "voice": "0:02",
+    "text": "Oui, ajoute-le."
    },
    {
     "t": "res",
     "items": [
-     "Fiches clients mises à jour depuis vos mails",
-     "Quatre relances prêtes à relire",
-     "Rien n'est parti sans vous"
+     "Compte rendu rangé dans le dossier Fabre",
+     "Mail de suite au client prêt à relire",
+     "Avenant cuisine noté dans le suivi du chantier"
     ]
    }
   ]
@@ -174,9 +94,9 @@
  {
   "id": "tri-mails",
   "cat": "admin",
-  "home": false,
+  "home": true,
   "title": "Tri de la boîte mail",
-  "short": "Plusieurs fois par jour, Second trie vos mails. Il prépare les réponses et range la publicité.",
+  "short": "Plusieurs fois par jour, Second trie vos mails. Il prépare les réponses et met à jour la mémoire.",
   "mode": "auto",
   "tools": [
    "mails",
@@ -184,7 +104,7 @@
    "fichiers"
   ],
   "pb": "La boîte mail dicte la journée. Les vrais sujets se noient dans le reste.",
-  "how": "Second trie les mails, prépare des brouillons de réponse avec le contexte du dossier et range les pièces jointes au bon endroit.",
+  "how": "Second trie les mails et prépare des brouillons de réponse avec le contexte du dossier. Il range les pièces jointes et met à jour la mémoire avec ce qui compte.",
   "valid": "Vous relisez les brouillons. Second n'envoie rien.",
   "ctx": "11 h. Sans demande.",
   "steps": [
@@ -198,13 +118,13 @@
    },
    {
     "t": "sec",
-    "text": "Vous avez reçu douze mails depuis ce matin. Trois demandent votre réponse et les brouillons sont prêts. J'ai rangé cinq publicités."
+    "text": "Vous avez reçu douze mails depuis ce matin. Trois demandent votre réponse et les brouillons sont prêts. J'ai rangé cinq publicités et mis à jour la mémoire avec ce qui comptait."
    },
    {
     "t": "res",
     "items": [
      "Brouillons de réponse dans votre boîte",
-     "Urgence signalée sur votre téléphone",
+     "Mémoire à jour : nouveau contact chez Lambert",
      "Pièces jointes rangées dans les dossiers"
     ]
    }
@@ -251,9 +171,89 @@
   ]
  },
  {
+  "id": "preparer-rendez-vous",
+  "cat": "commercial",
+  "home": false,
+  "title": "Préparation de rendez-vous",
+  "short": "La veille du rendez-vous, vous avez une fiche d'une page avec l'historique et les questions à poser.",
+  "mode": "ask",
+  "tools": [
+   "agenda",
+   "crm",
+   "mails",
+   "memoire",
+   "web"
+  ],
+  "pb": "Avant un rendez-vous, l'historique est éparpillé entre les mails, le CRM et la mémoire de chacun.",
+  "how": "Second rassemble les derniers échanges, l'état de l'affaire et l'actualité du client. Il en tire une fiche d'une page avec les questions à poser.",
+  "valid": "Vous lisez la fiche avant de partir. Rien n'est envoyé.",
+  "ctx": "Veille d'un rendez-vous commercial.",
+  "steps": [
+   {
+    "t": "you",
+    "text": "Prépare mon rendez-vous de demain avec Dumas-Ricci."
+   },
+   {
+    "t": "work",
+    "text": "Lecture de l'agenda, du CRM, des mails et du web"
+   },
+   {
+    "t": "sec",
+    "text": "Votre fiche est prête. Le dernier échange date de trois semaines. Ils attendaient une date de démarrage. Leur site annonce aussi une nouvelle agence à Villeurbanne."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Fiche d'une page avec l'historique",
+     "Trois questions de découverte",
+     "La demande à faire en fin de rendez-vous"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crm-relances",
+  "cat": "commercial",
+  "home": false,
+  "title": "CRM à jour et relances",
+  "short": "Chaque vendredi, Second met le CRM à jour depuis vos mails et prépare les relances.",
+  "mode": "auto",
+  "tools": [
+   "mails",
+   "crm",
+   "agenda"
+  ],
+  "pb": "Le CRM n'est jamais à jour. Les devis sans réponse s'oublient.",
+  "how": "Second lit les échanges de la semaine, met à jour les fiches et repère les devis restés sans réponse. Il prépare une relance pour chacun.",
+  "valid": "Vous relisez les relances. Aucune ne part sans vous.",
+  "ctx": "Vendredi 16 h. Personne n'a rien demandé.",
+  "steps": [
+   {
+    "t": "auto",
+    "text": "Tâche de la semaine : CRM et relances."
+   },
+   {
+    "t": "work",
+    "text": "Lecture des mails de la semaine et des devis en cours"
+   },
+   {
+    "t": "sec",
+    "text": "Quatre devis sont sans réponse depuis dix jours. Les relances sont prêtes. Le client Lambert a répondu mardi par mail et sa fiche est à jour."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Fiches clients mises à jour depuis vos mails",
+     "Quatre relances prêtes à relire",
+     "Rien n'est parti sans vous"
+    ]
+   }
+  ]
+ },
+ {
   "id": "recherche-documentaire",
   "cat": "admin",
-  "home": true,
+  "home": false,
   "title": "Recherche dans vos documents",
   "short": "Vous posez une question. Second retrouve la décision, le mail ou la clause et vous donne la source.",
   "mode": "ask",
@@ -331,7 +331,7 @@
  {
   "id": "factures-fournisseurs",
   "cat": "admin",
-  "home": true,
+  "home": false,
   "title": "Pointage des factures fournisseurs",
   "short": "En fin de mois, Second compare chaque facture à la commande et signale les écarts.",
   "mode": "auto",
@@ -409,7 +409,7 @@
  {
   "id": "pilotage-production",
   "cat": "pilotage",
-  "home": true,
+  "home": false,
   "title": "Suivi de la production",
   "short": "Second fait le point sur vos chantiers ou vos commandes. Il remonte les retards et leurs causes.",
   "mode": "ask",

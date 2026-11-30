@@ -26,21 +26,10 @@ document.documentElement.classList.add('js');
 <style>
   #m-graph { height: 520vh; margin-top: -64px; }
   .full { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 100px 0; }
-  #contient { height: 340vh; }
   .pinwrap { display: flex; flex-direction: column; justify-content: center; padding: 80px 0 30px; }
   .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
   @media (max-width: 900px) { .grid6 { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .grid6 { grid-template-columns: 1fr; } }
-  @media (max-width: 900px) {
-    #contient { height: 560vh; } #contient .pinwrap { padding: 76px 0 16px; }
-    #contient .big { font-size: clamp(36px, 11vw, 48px); } #contient .sub { font-size: 17px; }
-    #contient .grid6 { display: block; position: relative; height: 46vh; margin-top: 24px; }
-    #contient .tile { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px;
-                      opacity: 0; transform: translateY(60vh); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s; }
-    #contient .tile.cur { opacity: 1; transform: none; }
-    #contient .tile.past { opacity: 0; transform: translateY(-40vh) scale(.92); }
-    #contient .tile h3 { font-size: 24px; } #contient .tile p { font-size: 17px; }
-  }
   .tile.fade[data-a] { transform: translateY(24px) scale(.97); }
   .tile.fade[data-a].on { transform: none; }
   .tile { background: #fff; border-radius: 24px; padding: 26px; box-shadow: var(--shadow); }
@@ -49,6 +38,27 @@ document.documentElement.classList.add('js');
   .tile h3 { font-size: 21px; }
   .tile p { font-size: 16px; margin-top: 6px; }
 
+  /* Ce qu'elle contient : panneau + pastilles cliquables */
+  .ct { padding: 110px 0; }
+  .ct-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .pstage { position: relative; height: min(440px, 56vh); }
+  .pslide { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid #fff; border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(60,50,160,.12); overflow: hidden; opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .45s, transform .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .pslide.on { opacity: 1; transform: none; }
+  .pviz { flex: 1; min-height: 0; display: grid; place-items: center; padding: 10px 10px 0; }
+  .pviz .illus { width: 100%; height: 100%; max-height: 260px; }
+  .ptxt { padding: 4px 28px 26px; }
+  .ptxt h3 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  .ptxt p { font-size: 17px; line-height: 1.5; margin-top: 6px; }
+  .phint { font-size: 13px; color: var(--muted); margin: 14px 2px 0; }
+  .pchips { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .pchip { font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px; color: var(--body);
+           background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; transition: transform .3s, box-shadow .3s, background .3s; }
+  .pchip svg { flex: none; width: 18px; height: 18px; color: #6a4cff; }
+  .pchip:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(40,40,90,.10); }
+  .pchip.done { color: #fff; background: var(--grad); border-color: transparent; box-shadow: 0 8px 22px rgba(80,90,255,.28); }
+  .pchip.done svg { color: #fff; }
+  @media (max-width: 900px) { .ct { padding: 80px 0; } .ct-grid { grid-template-columns: 1fr; gap: 28px; } .pstage { height: 400px; } .pchips { grid-template-columns: 1fr 1fr; } }
   /* Comment elle grandit */
   #grandit { height: 380vh; }
   #grandit .pin { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; width: 100%; max-width: 1180px; margin: 0 auto; padding: 80px 40px 30px; }
@@ -148,10 +158,10 @@ document.documentElement.classList.add('js');
     <div class="pin">
       <canvas class="gcanvas" aria-hidden="true"></canvas>
       <div class="scrim" aria-hidden="true"></div>
-      <div class="cap fade" data-a="-1" data-b="0.22"><h1 class="big" style="color:#fff">La mémoire de <span class="ai">votre entreprise.</span></h1><p class="sub">Nous la créons avec vous.</p></div>
-      <div class="cap fade" data-a="0.22" data-b="0.46"><h2>Votre Second la tient à jour. Chaque réunion, chaque mail et chaque dossier l'enrichit.</h2></div>
-      <div class="cap fade" data-a="0.46" data-b="0.72"><h2>Tout est relié.</h2><p>Un client, ses chantiers, ses devis, ses échanges et les décisions prises.</p></div>
-      <div class="cap fade" data-a="0.72" data-b="2" style="top:9vh"><h2>Lisible comme un document. Elle reste chez vous.</h2></div>
+      <div class="cap fade" data-a="-1" data-b="0.22"><h1 class="big" style="color:#fff">La mémoire de <span class="ai">votre entreprise.</span></h1><p class="sub">Créons-la ensemble.</p></div>
+      <div class="cap fade" data-a="0.22" data-b="0.46"><h2>Votre <span style="color:#8ec5ff">Second</span> la tient à jour.</h2><p>Chaque réunion, chaque mail, chaque fichier et chaque dossier l'enrichit.</p></div>
+      <div class="cap fade" data-a="0.46" data-b="0.72"><h2>Tout est lié.</h2><p>Un client, ses chantiers, ses devis, ses échanges et les décisions prises.</p></div>
+      <div class="cap fade" data-a="0.72" data-b="2" style="top:9vh"><h2>Tout ce qui la compose est lisible comme un document.</h2><p>Cette mémoire est stockée sur votre poste et consultable à votre convenance.</p></div>
       <div class="fiche" data-a="0.76" data-b="2" aria-hidden="true">
         <div class="top"><span class="path">Projets › Chantiers en cours</span><span class="st">En cours</span></div>
         <h3>Chantier Maison Fabre</h3>
@@ -176,18 +186,57 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- Ce qu'elle contient -->
-  <section class="stack" id="contient" data-scene aria-label="Ce qu'elle contient">
-    <div class="pin pinwrap">
-      <div class="wrap">
-        <h2 class="big">Ce qu'elle <span class="ai">contient.</span></h2>
-        <p class="sub">Tout ce qu'un bon bras droit finit par savoir après des années dans la maison.</p>
-        <div class="grid6">
-        <div class="tile fade" data-a="0.04" data-b="2"><div class="ic"><svg><use href="#t-crm"/></svg></div><h3>Vos clients et vos dossiers</h3><p>L'historique, les interlocuteurs, les enjeux et ce qui reste à faire.</p></div>
-        <div class="tile fade" data-a="0.17" data-b="2"><div class="ic"><svg><use href="#t-reunions"/></svg></div><h3>Vos décisions</h3><p>Qui a décidé quoi, quand et pourquoi. Avec la source.</p></div>
-        <div class="tile fade" data-a="0.30" data-b="2"><div class="ic"><svg><use href="#t-fichiers"/></svg></div><h3>Vos procédures</h3><p>Comment on fait un devis, une réception de chantier ou une relance chez vous.</p></div>
-        <div class="tile fade" data-a="0.43" data-b="2"><div class="ic"><svg><use href="#t-logiciel"/></svg></div><h3>Votre fonctionnement</h3><p>Qui fait quoi, qui valide quoi, quels outils pour quelle tâche.</p></div>
-        <div class="tile fade" data-a="0.56" data-b="2"><div class="ic"><svg><use href="#i-pencil"/></svg></div><h3>Votre façon d'écrire</h3><p>Votre ton, vos modèles de mail, de devis et de compte rendu.</p></div>
-        <div class="tile fade" data-a="0.69" data-b="2"><div class="ic"><svg><use href="#t-agenda"/></svg></div><h3>Votre actualité</h3><p>Les réunions, les mails et les rendez-vous de la semaine.</p></div>
+  <section id="contient" class="ct">
+    <div class="wrap ct-grid">
+      <div>
+        <h2 class="big rv">Ce qu'elle <span class="ai">contient.</span></h2>
+        <p class="sub rv">Tout ce qu'un bon bras droit finit par savoir après des années dans la maison.</p>
+      </div>
+      <div class="plist">
+        <div class="pstage">
+          <div class="pslide on" data-i="0"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f2" filter="url(#fS)"><path d="M70 66h52l12 12h96a12 12 0 0 1 12 12v66a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12z" fill="url(#gB)"/><ellipse cx="100" cy="80" rx="24" ry="6" fill="#fff" opacity=".38"/></g>
+<g class="fl f1" filter="url(#fS)"><rect x="104" y="40" width="150" height="96" rx="16" fill="url(#gW)"/><circle cx="134" cy="76" r="18" fill="url(#gP)"/><circle cx="134" cy="70" r="6.5" fill="#fff"/><path d="M122 86a12 12 0 0 1 24 0" fill="#fff"/>
+<rect x="162" y="64" width="72" height="9" rx="4.5" fill="#1d1d1f" opacity=".75"/><rect x="162" y="81" width="54" height="7" rx="3.5" fill="#dcdcea"/><rect x="122" y="108" width="112" height="7" rx="3.5" fill="#e6e6f2"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="214" y="146" width="86" height="28" rx="14" fill="#fff"/><text x="257" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#6a4cff">3 dossiers</text></g></svg></div><div class="ptxt"><h3>Vos clients et vos dossiers</h3><p>L'historique de chaque client, ses interlocuteurs, les enjeux du dossier et ce qui reste à faire.</p></div></div>
+          <div class="pslide" data-i="1"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="96" y="30" width="128" height="150" rx="16" fill="url(#gW)"/><rect x="114" y="54" width="80" height="8" rx="4" fill="#1d1d1f" opacity=".7"/><rect x="114" y="74" width="92" height="7" rx="3.5" fill="#dcdcea"/><rect x="114" y="90" width="70" height="7" rx="3.5" fill="#dcdcea"/><rect x="114" y="106" width="84" height="7" rx="3.5" fill="#dcdcea"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="214" cy="140" r="28" fill="url(#gK)"/><ellipse cx="204" cy="128" rx="10" ry="5" fill="#fff" opacity=".38"/><path d="m200 140 10 10 18-20" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="30" y="56" width="92" height="28" rx="14" fill="#fff"/><text x="76" y="75" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0a7cff">Décidé le 12/10</text></g>
+<g class="fl f4" filter="url(#fS)"><rect x="40" y="132" width="40" height="40" rx="12" fill="#fff"/><use href="#b-teams" x="48" y="140" width="24" height="24"/></g></svg></div><div class="ptxt"><h3>Vos décisions</h3><p>Qui a décidé quoi, quand et pourquoi. Chaque décision garde sa source : le compte rendu ou le mail.</p></div></div>
+          <div class="pslide" data-i="2"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="108" y="26" width="112" height="146" rx="16" fill="url(#gW)"/><rect x="108" y="26" width="112" height="30" rx="16" fill="url(#gP)"/><rect x="108" y="44" width="112" height="12" fill="url(#gP)"/>
+<g><circle cx="130" cy="80" r="9" fill="url(#gB)"/><path d="m126 80 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="145" y="76" width="58" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="130" cy="108" r="9" fill="url(#gB)"/><path d="m126 108 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="145" y="104" width="48" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="130" cy="136" r="9" fill="#e6e6f2"/><rect x="145" y="132" width="54" height="8" rx="4" fill="#e6e6f2"/></g></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="242" cy="52" r="20" fill="url(#gK)"/><path d="m233 52 6 6 11-12" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="236" cy="44" rx="8" ry="4" fill="#fff" opacity=".38"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="70" y="128" width="30" height="30" rx="9" fill="url(#gY)" transform="rotate(-12 85 143)"/><ellipse cx="80" cy="136" rx="7" ry="3" fill="#fff" opacity=".38"/></g></svg></div><div class="ptxt"><h3>Vos procédures</h3><p>Comment on fait un devis, une réception de chantier ou une relance chez vous. Étape par étape.</p></div></div>
+          <div class="pslide" data-i="3"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1"><path d="M160 74v26M160 100H96v22M160 100h64v22" stroke="#b7a8ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="fl f1" filter="url(#fS)"><circle cx="160" cy="50" r="26" fill="url(#gP)"/><ellipse cx="151" cy="39" rx="9" ry="5" fill="#fff" opacity=".38"/><circle cx="160" cy="44" r="8" fill="#fff"/><path d="M146 64a14 14 0 0 1 28 0" fill="#fff"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="96" cy="146" r="24" fill="url(#gB)"/><ellipse cx="88" cy="136" rx="8" ry="4" fill="#fff" opacity=".38"/><circle cx="96" cy="140" r="7.5" fill="#fff"/><path d="M83 159a13 13 0 0 1 26 0" fill="#fff"/></g>
+<g class="fl f3" filter="url(#fS)"><circle cx="224" cy="146" r="24" fill="url(#gK)"/><ellipse cx="216" cy="136" rx="8" ry="4" fill="#fff" opacity=".38"/><circle cx="224" cy="140" r="7.5" fill="#fff"/><path d="M211 159a13 13 0 0 1 26 0" fill="#fff"/></g>
+<g class="fl f4" filter="url(#fS)"><rect x="236" y="54" width="70" height="26" rx="13" fill="#fff"/><text x="271" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a9b55">Valide</text></g></svg></div><div class="ptxt"><h3>Votre fonctionnement</h3><p>Qui fait quoi, qui valide quoi et quel outil sert à quelle tâche.</p></div></div>
+          <div class="pslide" data-i="4"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="92" y="38" width="120" height="136" rx="14" fill="url(#gW)" transform="rotate(-6 152 106)"/>
+<g transform="rotate(-6 152 106)"><rect x="110" y="62" width="70" height="8" rx="4" fill="#dcdcea"/><rect x="110" y="82" width="84" height="8" rx="4" fill="#dcdcea"/><rect x="110" y="102" width="60" height="8" rx="4" fill="#dcdcea"/>
+<path d="M112 136c10-10 18 8 28-2s16 6 26-4" stroke="#6a4cff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
+<g class="fl f2" filter="url(#fS)"><g transform="rotate(38 220 100)"><rect x="210" y="40" width="22" height="104" rx="11" fill="url(#gP)"/><path d="M210 140h22l-11 24z" fill="#ffd7a8"/><path d="M217 154h8l-4 10z" fill="#3b2a9a"/><ellipse cx="216" cy="60" rx="4" ry="14" fill="#fff" opacity=".38"/></g></g>
+<g class="fl f3" filter="url(#fS)"><path d="M48 52h46a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H70l-12 10V92H48a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="url(#gK)"/><circle cx="58" cy="72" r="3.5" fill="#fff"/><circle cx="71" cy="72" r="3.5" fill="#fff"/><circle cx="84" cy="72" r="3.5" fill="#fff"/></g></svg></div><div class="ptxt"><h3>Votre façon d'écrire</h3><p>Votre ton et vos modèles de mail, de devis et de compte rendu.</p></div></div>
+          <div class="pslide" data-i="5"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="92" y="34" width="136" height="140" rx="18" fill="url(#gW)"/><rect x="92" y="34" width="136" height="34" rx="18" fill="url(#gB)"/><rect x="92" y="52" width="136" height="16" fill="url(#gB)"/>
+<rect x="110" y="84" width="100" height="18" rx="6" fill="#eaf3fe"/><rect x="110" y="110" width="76" height="18" rx="6" fill="#f1ecff"/><rect x="110" y="136" width="90" height="18" rx="6" fill="#ffe8f3"/></g>
+<g class="fl f2" filter="url(#fS)"><rect x="232" y="70" width="44" height="44" rx="13" fill="#fff"/><use href="#b-outlook" x="240" y="78" width="28" height="28"/></g>
+<g class="fl f3" filter="url(#fS)"><circle cx="70" cy="132" r="20" fill="url(#gY)"/><path d="M62 136h16l-2-3v-6a6 6 0 0 0-12 0v6z" fill="#fff"/><circle cx="70" cy="140" r="2.5" fill="#fff"/></g></svg></div><div class="ptxt"><h3>Votre actualité</h3><p>Les réunions, les mails et les rendez-vous de la semaine. Ce qui bouge en ce moment.</p></div></div>
+        </div>
+        <p class="phint">Cliquez sur une pastille pour découvrir ce qu'elle contient.</p>
+        <div class="pchips" role="group" aria-label="Ce qu'elle contient">
+          <button type="button" class="pchip done" data-i="0" aria-pressed="true"><svg><use href="#t-crm"/></svg>Vos clients et vos dossiers</button>
+          <button type="button" class="pchip" data-i="1" aria-pressed="false"><svg><use href="#t-reunions"/></svg>Vos décisions</button>
+          <button type="button" class="pchip" data-i="2" aria-pressed="false"><svg><use href="#t-fichiers"/></svg>Vos procédures</button>
+          <button type="button" class="pchip" data-i="3" aria-pressed="false"><svg><use href="#t-logiciel"/></svg>Votre fonctionnement</button>
+          <button type="button" class="pchip" data-i="4" aria-pressed="false"><svg><use href="#i-pencil"/></svg>Votre façon d'écrire</button>
+          <button type="button" class="pchip" data-i="5" aria-pressed="false"><svg><use href="#t-agenda"/></svg>Votre actualité</button>
         </div>
       </div>
     </div>
@@ -218,18 +267,18 @@ document.documentElement.classList.add('js');
 <g class="fl f2" filter="url(#fS)"><rect x="40" y="92" width="190" height="74" rx="20" fill="#fff"/><circle cx="64" cy="116" r="12" fill="#15151f"/><use href="#logo" x="55" y="107" width="18" height="18"/><rect x="84" y="108" width="122" height="8" rx="4" fill="#dcdcea"/><rect x="84" y="124" width="96" height="8" rx="4" fill="#dcdcea"/><circle cx="96" cy="148" r="8" fill="#d9f5e6"/><path d="m92 148 3 3 5-6" stroke="#1a9b55" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="110" y="144" width="80" height="8" rx="4" fill="#e6e6f2"/></g>
 <g class="fl f3" filter="url(#fS)"><circle cx="262" cy="150" r="24" fill="url(#gP)"/><ellipse cx="254" cy="141" rx="9" ry="5" fill="#fff" opacity=".38"/><path d="M252 150h20M262 140v20" stroke="#fff" stroke-width="0" /></g>
 <g class="fl f4"><path d="M238 150h-8" stroke="#b7a8ff" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/></g></svg></div></div>
-        <div class="bigmsg rev" data-a="0.25" data-b="0.5"><div class="bm-txt"><h3>Un nouvel arrivant <span class="ai">trouve ses repères.</span></h3><p>Les réponses sont là, avec votre façon de faire.</p></div><div class="bm-viz"><svg class="illus" viewBox="0 0 320 220" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/><g class="fl f1" filter="url(#fS)"><rect x="150" y="34" width="120" height="150" rx="16" fill="url(#gW)"/><rect x="150" y="34" width="120" height="30" rx="16" fill="url(#gP)"/><rect x="150" y="52" width="120" height="12" fill="url(#gP)"/>
-<g><circle cx="172" cy="88" r="8" fill="url(#gB)"/><path d="m168 88 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="186" y="84" width="64" height="8" rx="4" fill="#dcdcea"/></g>
-<g><circle cx="172" cy="114" r="8" fill="url(#gB)"/><path d="m168 114 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="186" y="110" width="52" height="8" rx="4" fill="#dcdcea"/></g>
-<g><circle cx="172" cy="140" r="8" fill="url(#gB)"/><path d="m168 140 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="186" y="136" width="58" height="8" rx="4" fill="#dcdcea"/></g></g>
-<g class="fl f2" filter="url(#fS)"><circle cx="92" cy="96" r="34" fill="url(#gY)"/><ellipse cx="82" cy="82" rx="12" ry="6" fill="#fff" opacity=".38"/><circle cx="92" cy="88" r="11" fill="#fff"/><path d="M72 120a20 20 0 0 1 40 0" fill="#fff"/></g>
-<g class="fl f3" filter="url(#fS)"><rect x="56" y="150" width="86" height="28" rx="14" fill="#fff"/><text x="99" y="169" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#6a4cff">Bienvenue</text></g></svg></div></div>
-        <div class="bigmsg" data-a="0.5" data-b="0.75"><div class="bm-txt"><h3>Un départ n'emporte <span class="ai">plus le savoir.</span></h3><p>Ce qui était dans une tête est désormais écrit.</p></div><div class="bm-viz"><svg class="illus" viewBox="0 0 320 220" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/><g class="fl f1" filter="url(#fS)"><rect x="88" y="70" width="150" height="110" rx="18" fill="url(#gP)"/><ellipse cx="122" cy="84" rx="26" ry="7" fill="#fff" opacity=".38"/><rect x="88" y="104" width="150" height="10" fill="#5a3ff0" opacity=".35"/>
+        <div class="bigmsg rev" data-a="0.25" data-b="0.5"><div class="bm-txt"><h3>Un départ n'emporte <span class="ai">plus le savoir.</span></h3><p>Ce qui était dans une tête est désormais écrit.</p></div><div class="bm-viz"><svg class="illus" viewBox="0 0 320 220" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/><g class="fl f1" filter="url(#fS)"><rect x="88" y="70" width="150" height="110" rx="18" fill="url(#gP)"/><ellipse cx="122" cy="84" rx="26" ry="7" fill="#fff" opacity=".38"/><rect x="88" y="104" width="150" height="10" fill="#5a3ff0" opacity=".35"/>
 <rect x="148" y="92" width="30" height="12" rx="6" fill="#fff" opacity=".9"/></g>
 <g class="fl f2" filter="url(#fS)"><rect x="104" y="30" width="58" height="72" rx="10" fill="url(#gW)" transform="rotate(-10 133 66)"/><rect x="158" y="24" width="58" height="72" rx="10" fill="url(#gW)" transform="rotate(8 187 60)"/>
 <rect x="166" y="40" width="36" height="6" rx="3" fill="#dcdcea" transform="rotate(8 187 60)"/><rect x="166" y="54" width="30" height="6" rx="3" fill="#dcdcea" transform="rotate(8 187 60)"/></g>
 <g class="fl f3" opacity=".55"><circle cx="270" cy="88" r="20" fill="url(#gB)"/><circle cx="270" cy="82" r="7" fill="#fff"/><path d="M258 102a12 12 0 0 1 24 0" fill="#fff"/><path d="M292 88h18m-6-6 6 6-6 6" stroke="#9fb3d8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g class="fl f4" filter="url(#fS)"><circle cx="62" cy="150" r="20" fill="url(#gK)"/><path d="M55 150h14M62 143v14" stroke="#fff" stroke-width="0"/><path d="m54 150 6 6 10-12" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></div>
+        <div class="bigmsg" data-a="0.5" data-b="0.75"><div class="bm-txt"><h3>Un nouvel arrivant <span class="ai">trouve ses repères.</span></h3><p>Les réponses sont là, avec votre façon de faire.</p></div><div class="bm-viz"><svg class="illus" viewBox="0 0 320 220" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/><g class="fl f1" filter="url(#fS)"><rect x="150" y="34" width="120" height="150" rx="16" fill="url(#gW)"/><rect x="150" y="34" width="120" height="30" rx="16" fill="url(#gP)"/><rect x="150" y="52" width="120" height="12" fill="url(#gP)"/>
+<g><circle cx="172" cy="88" r="8" fill="url(#gB)"/><path d="m168 88 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="186" y="84" width="64" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="172" cy="114" r="8" fill="url(#gB)"/><path d="m168 114 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="186" y="110" width="52" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="172" cy="140" r="8" fill="url(#gB)"/><path d="m168 140 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="186" y="136" width="58" height="8" rx="4" fill="#dcdcea"/></g></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="92" cy="96" r="34" fill="url(#gY)"/><ellipse cx="82" cy="82" rx="12" ry="6" fill="#fff" opacity=".38"/><circle cx="92" cy="88" r="11" fill="#fff"/><path d="M72 120a20 20 0 0 1 40 0" fill="#fff"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="56" y="150" width="86" height="28" rx="14" fill="#fff"/><text x="99" y="169" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#6a4cff">Bienvenue</text></g></svg></div></div>
         <div class="bigmsg rev" data-a="0.75" data-b="2"><div class="bm-txt"><h3>Votre mémoire <span class="ai">reste chez vous.</span></h3><p>Elle vit chez vous, dans des fichiers lisibles. Elle n'est liée à aucun fournisseur d'IA. Si vous changez d'outil, vous la gardez.</p></div><div class="bm-viz"><svg class="illus" viewBox="0 0 320 220" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/><g class="fl f1" filter="url(#fS)"><path d="M160 34 236 92v82a12 12 0 0 1-12 12H96a12 12 0 0 1-12-12V92z" fill="url(#gW)"/><path d="M160 34 236 92h-24l-52-40-52 40H84z" fill="url(#gP)"/>
 <path d="M130 124 160 150 192 120M130 124h62" stroke="#b7a8ff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="130" cy="124" r="9" fill="url(#gB)"/><circle cx="192" cy="120" r="10" fill="url(#gK)"/><circle cx="160" cy="152" r="11" fill="url(#gP)"/></g>
 <g class="fl f2" filter="url(#fS)"><rect x="244" y="42" width="40" height="40" rx="12" fill="#fff"/><use href="#b-claude" x="252" y="50" width="24" height="24"/></g>
@@ -282,12 +331,12 @@ document.documentElement.classList.add('js');
 <script>
 HailpGraphScene(document.getElementById('m-graph'));
 (function(){
-  var sec = document.getElementById('contient'), tiles = sec.querySelectorAll('.tile'), N = tiles.length;
-  HailpScenes.on(sec, function(p){
-    if (innerWidth > 900) { tiles.forEach(function(t){ t.classList.remove('cur', 'past'); }); return; }
-    var k = Math.min(N - 1, Math.floor(Math.max(0, p - 0.08) / 0.15));
-    tiles.forEach(function(t, i){ t.classList.toggle('cur', i === k); t.classList.toggle('past', i < k); });
-  });
+  var sl = document.querySelectorAll('#contient .pslide'), ch = document.querySelectorAll('#contient .pchip');
+  ch.forEach(function(c){ c.addEventListener('click', function(){
+    var k = +c.getAttribute('data-i');
+    sl.forEach(function(x, i){ x.classList.toggle('on', i === k); });
+    ch.forEach(function(x, i){ x.classList.toggle('done', i === k); x.setAttribute('aria-pressed', i === k); });
+  }); });
 })();
 </script>
 </body>

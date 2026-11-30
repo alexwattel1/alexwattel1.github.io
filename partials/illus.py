@@ -55,3 +55,27 @@ ILLUS = {
 
 def svg(k):
     return f'<svg class="illus" viewBox="0 0 320 200" aria-hidden="true">{ILLUS[k]}</svg>'
+
+ILLUS.update({
+"m-clients": G + '''
+<g class="fl f2" filter="url(#fS)"><path d="M70 66h52l12 12h96a12 12 0 0 1 12 12v66a12 12 0 0 1-12 12H70a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12z" fill="url(#gB)"/>''' + gloss(100, 80, 24, 6) + '''</g>
+<g class="fl f1" filter="url(#fS)"><rect x="104" y="40" width="150" height="96" rx="16" fill="url(#gW)"/><circle cx="134" cy="76" r="18" fill="url(#gP)"/><circle cx="134" cy="70" r="6.5" fill="#fff"/><path d="M122 86a12 12 0 0 1 24 0" fill="#fff"/>
+<rect x="162" y="64" width="72" height="9" rx="4.5" fill="#1d1d1f" opacity=".75"/><rect x="162" y="81" width="54" height="7" rx="3.5" fill="#dcdcea"/><rect x="122" y="108" width="112" height="7" rx="3.5" fill="#e6e6f2"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="214" y="146" width="86" height="28" rx="14" fill="#fff"/><text x="257" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#6a4cff">3 dossiers</text></g>''',
+"m-dec": G + '''
+<g class="fl f1" filter="url(#fS)"><rect x="96" y="30" width="128" height="150" rx="16" fill="url(#gW)"/><rect x="114" y="54" width="80" height="8" rx="4" fill="#1d1d1f" opacity=".7"/><rect x="114" y="74" width="92" height="7" rx="3.5" fill="#dcdcea"/><rect x="114" y="90" width="70" height="7" rx="3.5" fill="#dcdcea"/><rect x="114" y="106" width="84" height="7" rx="3.5" fill="#dcdcea"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="214" cy="140" r="28" fill="url(#gK)"/>''' + gloss(204, 128, 10, 5) + '''<path d="m200 140 10 10 18-20" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="30" y="56" width="92" height="28" rx="14" fill="#fff"/><text x="76" y="75" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0a7cff">Décidé le 12/10</text></g>
+<g class="fl f4" filter="url(#fS)"><rect x="40" y="132" width="40" height="40" rx="12" fill="#fff"/><use href="#b-teams" x="48" y="140" width="24" height="24"/></g>''',
+"m-fonct": G + '''
+<g class="fl f1"><path d="M160 74v26M160 100H96v22M160 100h64v22" stroke="#b7a8ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="fl f1" filter="url(#fS)"><circle cx="160" cy="50" r="26" fill="url(#gP)"/>''' + gloss(151, 39, 9, 5) + '''<circle cx="160" cy="44" r="8" fill="#fff"/><path d="M146 64a14 14 0 0 1 28 0" fill="#fff"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="96" cy="146" r="24" fill="url(#gB)"/>''' + gloss(88, 136, 8, 4) + '''<circle cx="96" cy="140" r="7.5" fill="#fff"/><path d="M83 159a13 13 0 0 1 26 0" fill="#fff"/></g>
+<g class="fl f3" filter="url(#fS)"><circle cx="224" cy="146" r="24" fill="url(#gK)"/>''' + gloss(216, 136, 8, 4) + '''<circle cx="224" cy="140" r="7.5" fill="#fff"/><path d="M211 159a13 13 0 0 1 26 0" fill="#fff"/></g>
+<g class="fl f4" filter="url(#fS)"><rect x="236" y="54" width="70" height="26" rx="13" fill="#fff"/><text x="271" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a9b55">Valide</text></g>''',
+"m-actu": G + '''
+<g class="fl f1" filter="url(#fS)"><rect x="92" y="34" width="136" height="140" rx="18" fill="url(#gW)"/><rect x="92" y="34" width="136" height="34" rx="18" fill="url(#gB)"/><rect x="92" y="52" width="136" height="16" fill="url(#gB)"/>
+<rect x="110" y="84" width="100" height="18" rx="6" fill="#eaf3fe"/><rect x="110" y="110" width="76" height="18" rx="6" fill="#f1ecff"/><rect x="110" y="136" width="90" height="18" rx="6" fill="#ffe8f3"/></g>
+<g class="fl f2" filter="url(#fS)"><rect x="232" y="70" width="44" height="44" rx="13" fill="#fff"/><use href="#b-outlook" x="240" y="78" width="28" height="28"/></g>
+<g class="fl f3" filter="url(#fS)"><circle cx="70" cy="132" r="20" fill="url(#gY)"/><path d="M62 136h16l-2-3v-6a6 6 0 0 0-12 0v6z" fill="#fff"/><circle cx="70" cy="140" r="2.5" fill="#fff"/></g>''',
+})
