@@ -89,7 +89,7 @@ BRAND = {"mails": "b-outlook", "agenda": "b-gcal", "crm": "b-hubspot", "reunions
          "logiciel": "b-erp", "web": "b-chrome", "memoire": "b-memoire"}
 
 
-def illu(c):
+def illu(c, full=False):
     """Illustration de carte : la demande (ou la tâche programmée), le résultat et les outils qui flottent autour."""
     e = html.escape
     first = c["steps"][0]
@@ -97,16 +97,21 @@ def illu(c):
         ask = f'<span class="i-ask">{"<svg class=mic><use href=#t-reunions /></svg>" if first.get("voice") else ""}« {e(first["text"][:52] + ("…" if len(first["text"]) > 52 else ""))} »</span>'
     else:
         ask = f'<span class="i-ask auto"><svg><use href="#t-agenda"/></svg>{e(c["ctx"])}</span>'
-    res = next(x for x in c["steps"] if x["t"] == "res")["items"][0]
+    items = next(x for x in c["steps"] if x["t"] == "res")["items"]
+    if full:  # page d'accueil : toutes les actions faites d'une seule demande
+        out = "".join(f'<span class="i-li"><svg><use href="#i-check"/></svg>{e(i)}</span>' for i in items)
+        res = f'<b>{len(items)} actions prêtes à relire</b>{out}'
+    else:
+        res = f'<b>Prêt à relire</b>{e(items[0])}'
     logos = '<span class="i-logos">' + "".join(f'<svg><use href="#{BRAND[k]}"/></svg>' for k in c["tools"][:4]) + "</span>"
     return (f'<div class="illu illu-{c["cat"]}" aria-hidden="true">{logos}{ask}'
-            f'<span class="i-res"><span class="i-av"><svg><use href="#logo"/></svg></span><span><b>Prêt à relire</b>{e(res)}</span></span></div>')
+            f'<span class="i-res"><span class="i-av"><svg><use href="#logo"/></svg></span><span>{res}</span></span></div>')
 
 
-def cards(cases):
+def cards(cases, full=False):
     e = html.escape
     return "\n".join(
-        f'''<button class="case rv" type="button" data-case="{c["id"]}" data-cat="{c["cat"]}">{illu(c)}<span class="case-body"><h3>{e(c["title"])}</h3><p>{e(c["short"])}</p><span class="play"><svg><use href="#i-play"/></svg>Voir en situation</span></span></button>'''
+        f'''<button class="case rv" type="button" data-case="{c["id"]}" data-cat="{c["cat"]}">{illu(c, full)}<span class="case-body"><h3>{e(c["title"])}</h3><p>{e(c["short"])}</p><span class="play"><svg><use href="#i-play"/></svg>Voir en situation</span></span></button>'''
         for c in cases)
 
 
@@ -134,7 +139,7 @@ def page(c, tpl, active):
     out = (ROOT / tpl).read_text(encoding="utf-8")
     blocks = {
         "nav": nav(active), "sprite_tools": sprite(), "tools_js": tools_js(),
-        "cards_home": cards([x for x in cases if x.get("home")]),
+        "cards_home": cards([x for x in cases if x.get("home")], full=True),
         "cas_articles": articles(cases), "cards_all": cards(cases), "cas_count": str(len(cases)),
         "cas_json": json.dumps(cases, ensure_ascii=False).replace("</", "<\\/"),
         "partials_footer": (ROOT / "partials" / "footer.html").read_text(encoding="utf-8"),

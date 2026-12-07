@@ -23,7 +23,7 @@
 <style>
   .full { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 
-  /* 1. Second et la définition du Larousse */
+  /* 1. Second et sa définition */
   #ouverture { height: 135vh; margin-top: -64px; }
   .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 70px 18px 20px; }
   #h1 { will-change: transform; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
@@ -35,9 +35,8 @@
   @keyframes wheel { 50% { transform: translateY(8px); opacity: .3; } }
   .hero h1 { font-size: clamp(80px, 23vw, 300px); line-height: .95; font-weight: 800; letter-spacing: -.055em; padding-bottom: .06em; }
   .def { margin-top: 10px; width: 100%; max-width: 860px; min-height: 5.6em; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.32; color: var(--ink); }
-  .def .gram { display: block; color: var(--muted); font-size: .72em; margin-bottom: 12px; font-weight: 500; }
-  .def .q { display: block; font-weight: 600; letter-spacing: -.015em; }
-  .def .src { display: block; font-size: .62em; color: var(--muted); margin-top: 14px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .def .gram { display: block; color: var(--muted); font-size: .72em; margin-bottom: 12px; font-weight: 400; font-style: italic; font-family: Georgia, "Times New Roman", serif; }
+  .def .q { display: block; font-weight: 400; font-family: Georgia, "Times New Roman", serif; letter-spacing: 0; }
   .def { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
   .def.in { opacity: 1; transform: none; }
   .caret { display: inline-block; width: 2px; height: 1em; background: #7a5cff; vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
@@ -212,7 +211,7 @@
   #fait .cases { text-align: left; margin-top: 34px; }
   #fait .cases-4 { max-width: 900px; margin-left: auto; margin-right: auto; }
   #fait .cases-4 > .case { flex-basis: calc((100% - 16px) / 2); min-width: 0; }
-  #fait .illu { height: 230px; min-height: 0; }
+  #fait .illu { height: auto; min-height: 268px; }
   #fait .fict { margin-top: 14px; }
   #fait .after { margin-top: 18px; }
   @media (max-width: 600px) { #fait { padding: 80px 0 60px; } #fait .big { font-size: clamp(36px, 11vw, 48px); } #fait .sub { font-size: 18px; } #fait .cases-4 > .case { flex-basis: 100%; } }
@@ -245,7 +244,6 @@
       <p class="def" id="def">
         <span class="gram">Définition · nom masculin</span>
         <span class="q">« Collaborateur qui aide un responsable dans ses fonctions et le remplace éventuellement. »</span>
-        <span class="src">Larousse</span>
       </p>
       <div class="feed" id="feed" aria-hidden="true"></div>
       <div class="cue" id="cue" aria-hidden="true"><i></i></div>

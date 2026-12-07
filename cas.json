@@ -1,19 +1,68 @@
 [
  {
+  "id": "apres-rendez-vous",
+  "cat": "commercial",
+  "home": true,
+  "title": "Après le rendez-vous",
+  "short": "Vous parlez trente secondes en sortant. Second fait le compte rendu, le mail de remerciement, le CRM et la relance.",
+  "mode": "ask",
+  "tools": [
+   "reunions",
+   "crm",
+   "mails",
+   "agenda",
+   "memoire"
+  ],
+  "pb": "Après un rendez-vous, il reste une heure de travail : compte rendu, mail de remerciement, CRM et relance. La moitié passe à la trappe.",
+  "how": "Second part de l'enregistrement ou de votre note vocale. Il rédige le compte rendu à votre format et prépare le mail de remerciement. Il met à jour la fiche du client dans le CRM et programme la relance dans l'agenda.",
+  "valid": "Vous relisez le compte rendu et le mail. Rien ne part sans vous.",
+  "ctx": "Vous sortez d'un premier rendez-vous et vous parlez à Second avant de démarrer.",
+  "steps": [
+   {
+    "t": "you",
+    "voice": "0:31",
+    "text": "Je sors de chez Garnier. Ils veulent refaire l'agencement de leurs trois boutiques avant septembre. Budget autour de 60 000 euros. Je dois leur envoyer nos références en boutique."
+   },
+   {
+    "t": "work",
+    "text": "Transcription et rattachement au compte Garnier"
+   },
+   {
+    "t": "sec",
+    "text": "Le compte rendu est prêt. Le mail de remerciement cite deux chantiers en boutique de votre dossier. La fiche Garnier passe en opportunité à 60 000 €. Je programme la relance dans une semaine ?"
+   },
+   {
+    "t": "you",
+    "voice": "0:02",
+    "text": "Oui, mardi prochain."
+   },
+   {
+    "t": "res",
+    "items": [
+     "Compte rendu dans le dossier Garnier",
+     "Mail de remerciement avec deux références",
+     "CRM à jour avec l'opportunité à 60 000 €",
+     "Relance prévue mardi prochain"
+    ]
+   }
+  ]
+ },
+ {
   "id": "devis",
   "cat": "commercial",
   "home": true,
   "title": "Devis sur votre modèle",
-  "short": "Vous dictez le besoin en sortant du rendez-vous. Le devis vous attend en brouillon sur votre modèle.",
+  "short": "Vous dictez le besoin en sortant du rendez-vous. Le devis, le mail d'envoi et la relance vous attendent.",
   "mode": "ask",
   "tools": [
-   "memoire",
-   "fichiers",
    "logiciel",
-   "agenda"
+   "crm",
+   "mails",
+   "agenda",
+   "memoire"
   ],
   "pb": "Le devis attend le soir ou le week-end. Chaque jour de retard laisse de la place à un concurrent.",
-  "how": "Second part de votre modèle et de votre grille tarifaire. Quand une information manque, il la demande au lieu de l'inventer.",
+  "how": "Second part de votre modèle et de votre grille tarifaire. Quand une information manque, il la demande au lieu de l'inventer. Il met à jour la fiche du client et programme la relance.",
   "valid": "Vous vérifiez le devis et vous l'envoyez vous-même.",
   "ctx": "Le commercial quitte le parking du client et s'enregistre avant de démarrer.",
   "steps": [
@@ -40,53 +89,8 @@
     "items": [
      "Devis en brouillon dans votre logiciel",
      "Mail d'envoi prêt à relire",
-     "Relance prévue dans sept jours dans l'agenda"
-    ]
-   }
-  ]
- },
- {
-  "id": "compte-rendu",
-  "cat": "commercial",
-  "home": true,
-  "title": "Compte rendu de réunion",
-  "short": "Vous sortez de réunion. Le compte rendu est prêt à votre format et chacun connaît ses actions.",
-  "mode": "ask",
-  "tools": [
-   "reunions",
-   "memoire",
-   "agenda",
-   "mails"
-  ],
-  "pb": "Une réunion d'une heure demande souvent une demi-heure de rédaction. Le compte rendu part tard ou ne part pas.",
-  "how": "Second récupère l'enregistrement de la réunion. Il rédige le compte rendu à votre format. Il range les décisions dans le dossier du client et prépare le mail de suite.",
-  "valid": "Vous relisez le compte rendu et le mail avant l'envoi.",
-  "ctx": "Vous sortez d'une réunion de chantier enregistrée sur votre téléphone.",
-  "steps": [
-   {
-    "t": "you",
-    "voice": "0:06",
-    "text": "Réunion terminée avec la famille Fabre. Fais le compte rendu."
-   },
-   {
-    "t": "work",
-    "text": "Transcription et rattachement au dossier Fabre"
-   },
-   {
-    "t": "sec",
-    "text": "Le compte rendu est prêt à votre format. J'ai attribué trois actions. Le client a parlé d'un avenant sur la cuisine. Je l'ajoute au dossier ?"
-   },
-   {
-    "t": "you",
-    "voice": "0:02",
-    "text": "Oui, ajoute-le."
-   },
-   {
-    "t": "res",
-    "items": [
-     "Compte rendu rangé dans le dossier Fabre",
-     "Mail de suite au client prêt à relire",
-     "Avenant cuisine noté dans le suivi du chantier"
+     "Fiche Brunet à jour dans le CRM",
+     "Relance prévue dans sept jours"
     ]
    }
   ]
@@ -94,7 +98,7 @@
  {
   "id": "tri-mails",
   "cat": "admin",
-  "home": true,
+  "home": false,
   "title": "Tri de la boîte mail",
   "short": "Plusieurs fois par jour, Second trie vos mails. Il prépare les réponses et met à jour la mémoire.",
   "mode": "auto",
@@ -135,7 +139,7 @@
   "cat": "pilotage",
   "home": true,
   "title": "Point du matin",
-  "short": "À 7 h, votre journée tient sur une page avec les rendez-vous, les priorités et ce qui bloque.",
+  "short": "À 7 h, votre journée tient sur une page. Ce qui bloque a déjà son mail en brouillon.",
   "mode": "auto",
   "tools": [
    "agenda",
@@ -144,7 +148,7 @@
    "memoire"
   ],
   "pb": "La journée commence dans la boîte mail au lieu de commencer par les priorités.",
-  "how": "Second croise l'agenda, les mails de la nuit et les dossiers en cours. Il sort les trois priorités et les points qui bloquent.",
+  "how": "Second croise l'agenda, les mails de la nuit et les dossiers en cours. Il sort les trois priorités et prépare un mail pour chaque point qui bloque.",
   "valid": "Vous lisez la page. Vous décidez de l'ordre.",
   "ctx": "Lundi, 7 h.",
   "steps": [
@@ -158,14 +162,15 @@
    },
    {
     "t": "sec",
-    "text": "Vous avez trois rendez-vous aujourd'hui. Le fournisseur Duval n'a pas confirmé la livraison de jeudi. La facture Moreau a dix-huit jours de retard."
+    "text": "Vous avez trois rendez-vous aujourd'hui. Le fournisseur Duval n'a pas confirmé la livraison de jeudi. La facture Moreau a dix-huit jours de retard. Les deux mails sont prêts."
    },
    {
     "t": "res",
     "items": [
      "Votre journée sur une page",
-     "Les trois priorités",
-     "Les points qui bloquent, avec le bon interlocuteur"
+     "Les trois priorités du jour",
+     "Mail à Duval pour la livraison de jeudi",
+     "Relance de la facture Moreau"
     ]
    }
   ]
@@ -449,17 +454,18 @@
  {
   "id": "stocks",
   "cat": "pilotage",
-  "home": false,
+  "home": true,
   "title": "Stocks et réassort",
-  "short": "Second voit venir la rupture et prépare la commande à temps.",
+  "short": "Second voit venir la rupture. La commande et le mail au fournisseur sont prêts à temps.",
   "mode": "auto",
   "tools": [
    "logiciel",
-   "fichiers",
-   "mails"
+   "mails",
+   "agenda",
+   "fichiers"
   ],
   "pb": "La rupture se découvre le jour où on en a besoin.",
-  "how": "Second suit les sorties de stock et les délais fournisseurs. Il alerte avant la rupture et prépare le bon de commande.",
+  "how": "Second suit les sorties de stock, les délais fournisseurs et le planning des chantiers. Il alerte avant la rupture et prépare le bon de commande avec le mail au fournisseur.",
   "valid": "Vous validez la commande. Rien n'est commandé sans vous.",
   "ctx": "Mardi, 7 h.",
   "steps": [
@@ -473,14 +479,15 @@
    },
    {
     "t": "sec",
-    "text": "Au rythme des quatre dernières semaines, le stock de panneaux chêne sera vide dans neuf jours. Le fournisseur livre en douze jours. Je vous propose de commander quarante panneaux."
+    "text": "Au rythme des quatre dernières semaines, le stock de panneaux chêne sera vide dans neuf jours. Le fournisseur livre en douze jours et deux chantiers en ont besoin. Je vous propose de commander quarante panneaux."
    },
    {
     "t": "res",
     "items": [
-     "Alerte de rupture",
+     "Alerte neuf jours avant la rupture",
      "Bon de commande en brouillon",
-     "Rien n'est commandé sans vous"
+     "Mail au fournisseur prêt à relire",
+     "Deux chantiers concernés signalés"
     ]
    }
   ]

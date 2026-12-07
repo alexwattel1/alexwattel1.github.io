@@ -275,6 +275,8 @@ section.stack { padding: 0; }
 .i-res { position: relative; align-self: flex-start; max-width: 86%; margin-top: auto; background: #fff; border-radius: 16px 16px 16px 4px; padding: 9px 12px; display: flex; gap: 8px; align-items: flex-start;
          font-size: 12.5px; line-height: 1.35; color: var(--ink); box-shadow: 0 10px 26px rgba(40,40,90,.14); text-align: left; }
 .i-res b { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #1a9b55; }
+.i-li { display: flex; gap: 6px; align-items: flex-start; margin-top: 4px; }
+.i-li svg { flex: none; width: 13px; height: 13px; margin-top: 2px; color: #1a9b55; }
 .i-av { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #15151f; display: grid; place-items: center; }
 .i-av svg { width: 14px; height: 14px; }
 .i-logos { display: flex; gap: 6px; }
