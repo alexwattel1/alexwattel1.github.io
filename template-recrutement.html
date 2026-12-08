@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>
+if(location.protocol==="http:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")location.replace("https://"+location.host+location.pathname+location.search+location.hash);
+document.documentElement.classList.add('js');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfbfd">
+<!-- Exemple complet lié depuis Cas d'usage, hors sitemap et non indexé -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='.35' stop-color='%23a78bfa'/%3E%3Cstop offset='.65' stop-color='%23f472b6'/%3E%3Cstop offset='1' stop-color='%23fbbf24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='url(%23g)' stroke-width='6' stroke-dasharray='12.3 5' stroke-dashoffset='6'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<title>Second pour le recrutement | {name}</title>
+<meta name="description" content="Second, l'IA paramétrée pour les cabinets de recrutement : branchée sur votre ATS, vos mails et vos entretiens, avec un agent à chaque étape d'une mission.">
+<style>
+  /* Le navigateur ne doit pas recaler le défilement quand le texte épinglé change de taille */
+  html, body { overflow-anchor: none; }
+  html { scroll-behavior: auto; }
+  body { background: #fbfbfd; }
+  .bgmesh { position: fixed; inset: -10%; z-index: -1; pointer-events: none; opacity: .45;
+            background: radial-gradient(circle at 12% 18%, rgba(142,197,255,.7), rgba(142,197,255,0) 30%),
+                        radial-gradient(circle at 88% 14%, rgba(185,168,255,.6), rgba(185,168,255,0) 30%),
+                        radial-gradient(circle at 80% 82%, rgba(245,184,228,.55), rgba(245,184,228,0) 32%),
+                        radial-gradient(circle at 16% 84%, rgba(255,214,168,.5), rgba(255,214,168,0) 30%); }
+  .gv { background: linear-gradient(120deg, #7a5cff, #b84dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* Les lettres à jambage (g, p, q) ne sont plus coupées par le dégradé */
+  .ai, .gv { padding: 0 .08em .12em 0; margin-right: -.08em; }
+
+  /* 1. Ouverture */
+  #ouverture { height: 135vh; margin-top: -64px; }
+  .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 70px 18px 20px; }
+  .headline { will-change: transform; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  .open .headline { transform: none !important; }
+  .hero h1 { font-size: clamp(80px, 23vw, 300px); line-height: .95; font-weight: 800; letter-spacing: -.055em; }
+  .hero .pour { font-size: clamp(30px, 6.2vw, 84px); line-height: 1.05; font-weight: 800; letter-spacing: -.045em; color: var(--ink); margin-top: .02em; }
+  .cue { position: absolute; bottom: 26px; left: 50%; width: 22px; height: 36px; margin-left: -11px; border: 2px solid #c7c7cf; border-radius: 12px; transition: opacity .4s; }
+  .cue i { position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #a1a1aa; animation: wheel 1.6s ease-in-out infinite; }
+  @keyframes wheel { 50% { transform: translateY(8px); opacity: .3; } }
+  .feed { position: relative; width: min(460px, 92vw); height: 216px; margin-top: 34px; opacity: 0; transition: opacity .6s; }
+  .feed.on { opacity: 1; }
+  .fcard { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; text-align: left;
+           background: #fff; border-radius: 18px; padding: 12px 16px; box-shadow: 0 10px 30px rgba(40,40,90,.10);
+           transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s; will-change: transform, opacity; }
+  .fcard > svg { flex: none; width: 34px; height: 34px; }
+  .fcard b { display: block; font-size: 15px; color: var(--ink); line-height: 1.3; }
+  .fcard small { font-size: 13px; color: var(--muted); }
+  .fcard .ok { margin-left: auto; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e7f7ee; color: #1a9b55; display: grid; place-items: center; }
+  .fcard .ok svg { width: 12px; height: 12px; }
+
+  /* 2. Branché sur vos outils */
+  #outils { height: 160vh; }
+  #outils .pin { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 16px 24px; }
+  #outils .lead { margin: 12px auto 0; }
+  .hub { position: relative; width: min(1060px, 100%); aspect-ratio: 1000 / 450; margin-top: 3vh; max-height: 54vh; }
+  .hub svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wire { fill: none; stroke: url(#wg); stroke-width: 2.2; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+  .pulse { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 400; opacity: 0; filter: drop-shadow(0 0 3px #7a5cff); }
+  .hub.live .pulse { opacity: 1; animation: flow 2.4s linear infinite; }
+  @keyframes flow { from { stroke-dashoffset: 402; } to { stroke-dashoffset: 0; } }
+  .srcb { position: absolute; width: 30%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line);
+          border-radius: 20px; padding: 10px 14px; opacity: .3; transition: opacity .4s, box-shadow .4s, border-color .4s; text-align: left; }
+  .srcb.lit { opacity: 1; border-color: #d9d2ff; box-shadow: 0 10px 30px rgba(90,80,220,.14); }
+  .srcb .logos { flex: none; }
+  .srcb b { display: block; font-size: 16px; line-height: 1.2; color: var(--ink); }
+  .srcb small { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .srcb.l { left: 0; } .srcb.r { right: 0; }
+  .core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px;
+          background: #15151f; color: #fff; border-radius: 999px; padding: 14px 26px 14px 16px; box-shadow: 0 0 0 6px rgba(122,92,255,.12), 0 20px 50px rgba(60,40,160,.3); }
+  .core svg { width: 30px; height: 30px; }
+  .core b { font-size: 22px; letter-spacing: -.02em; }
+  @media (max-width: 900px) {
+    #outils .pin { padding: 70px 14px 10px; }
+    #outils .big { font-size: clamp(36px, 11vw, 48px); } #outils .sub { font-size: 18px; } #outils .lead { display: none; }
+    .hub { aspect-ratio: auto; max-height: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; row-gap: 10px; margin-top: 22px; }
+    .core { position: static; transform: none; grid-column: 1 / -1; grid-row: 3; justify-self: center; margin: 14px 0; padding: 10px 20px 10px 12px; }
+    .core b { font-size: 18px; } .core svg { width: 24px; height: 24px; }
+    .srcb { position: static; width: auto; transform: none; min-width: 0; overflow: hidden; padding: 7px 9px; gap: 6px; border-radius: 14px; }
+    .srcb small { display: none; } .srcb b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .srcb .logos svg { width: 18px; height: 18px; }
+    .srcb .logos svg:nth-child(n+3) { display: none; }
+    .hub > .srcb:nth-child(3) { grid-row: 1; grid-column: 1; } .hub > .srcb:nth-child(4) { grid-row: 2; grid-column: 1; }
+    .hub > .srcb:nth-child(5) { grid-row: 4; grid-column: 1; } .hub > .srcb:nth-child(6) { grid-row: 5; grid-column: 1; }
+    .hub > .srcb:nth-child(7) { grid-row: 1; grid-column: 2; } .hub > .srcb:nth-child(8) { grid-row: 2; grid-column: 2; }
+    .hub > .srcb:nth-child(9) { grid-row: 4; grid-column: 2; } .hub > .srcb:nth-child(10) { grid-row: 5; grid-column: 2; }
+  }
+
+  /* 3. Des agents à chaque étape d'une mission : une page qui recule ensuite */
+  #agents { height: 200vh; }
+  #agents .pin { display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 50px; }
+  .ag-in { width: 100%; will-change: transform, opacity; transform-origin: 50% 40%; }
+  #agents .big { font-size: clamp(40px, 6.2vw, 88px); line-height: 1.04; }
+  #agents .sub { font-size: clamp(19px, 2.2vw, 28px); color: var(--body); font-weight: 600; }
+  .tour { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; max-width: 1000px; margin: 36px auto 0; }
+  .tour a { display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(40,40,90,.08);
+            text-align: left; color: var(--ink); transition: transform .25s, box-shadow .25s; }
+  .tour a:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(40,40,90,.12); }
+  .tour .ill { height: 86px; display: grid; place-items: center; background: #f5f5f8; }
+  .tour .ill svg { width: 130px; height: 80px; overflow: visible; }
+  .tour .lb { display: flex; align-items: center; gap: 10px; padding: 11px 14px 13px; font-size: 15px; font-weight: 650; line-height: 1.25; }
+  .tour .lb span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 12.5px; font-weight: 700; background: #1d1d1f; }
+  .fl { animation: flt 6s ease-in-out infinite; transform-box: fill-box; }
+  .f2 { animation-duration: 5s; animation-delay: -1s; } .f3 { animation-duration: 7s; animation-delay: -2.5s; }
+  @keyframes flt { 50% { transform: translateY(-4px); } }
+  @media (max-width: 900px) {
+    #agents .pin { padding-top: 60px; }
+    .tour { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; }
+    .tour a { flex-direction: row; align-items: center; border-radius: 16px; }
+    .tour .ill { height: 50px; width: 54px; flex: none; }
+    .tour .ill svg { width: 62px; height: 40px; }
+    .tour .lb { padding: 6px 8px 6px 4px; font-size: 13px; gap: 0; } .tour .lb span { display: none; }
+    #agents .big { font-size: clamp(32px, 9.6vw, 44px); } #agents .sub { font-size: 16px; }
+  }
+
+  /* Une étape = un écran épinglé qui apparaît en fondu et recule en partant */
+  .etape { margin-top: -100vh; margin-top: -100svh; }
+  .etape .pin { display: flex; align-items: center; padding-top: 64px; }
+  .etape .pin { pointer-events: none; }
+  .et-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; width: 100%; opacity: 0; will-change: opacity, transform; }
+  .et-grid.rev { grid-template-columns: 1.2fr .8fr; }
+  .et-grid.rev .et-txt { order: 2; }
+  .et-txt { align-self: center; }
+  .et-txt h2 { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.05; letter-spacing: -.04em; font-weight: 800; color: var(--ink); }
+  .temps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 6px; }
+  .temps li { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); line-height: 1.3;
+              padding: 10px 14px; border-radius: 16px; cursor: pointer; transition: background .3s, box-shadow .3s; pointer-events: auto; }
+  .et-grid.off .temps li { pointer-events: none; }
+  .temps li:hover { background: rgba(255,255,255,.7); }
+  .temps li::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #d4d4dc; box-sizing: border-box; transition: background .3s, border-color .3s; }
+  .temps li.past::before { background: #1a9b55; border-color: #1a9b55; box-shadow: inset 0 0 0 3px #fff; }
+  .temps li.cur { background: #fff; box-shadow: 0 10px 28px rgba(40,40,90,.10); font-weight: 800; }
+  .temps li.cur::before { border-color: transparent; background: linear-gradient(135deg, var(--ga), var(--gb)); }
+  .temps li.cur span { background: linear-gradient(120deg, var(--ga), var(--gb)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @keyframes curIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .sc-col { display: flex; flex-direction: column; gap: 12px; }
+  .sec-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; background: #15151f; color: #fff; border-radius: 999px; padding: 6px 14px 6px 7px; font-size: 13.5px; font-weight: 600; }
+  .sec-pill svg { width: 22px; height: 22px; }
+  .sec-pill em { font-style: normal; color: #b9a8ff; }
+  .scene { position: relative; height: min(520px, 72vh); border-radius: 32px; overflow: hidden; box-shadow: 0 24px 60px rgba(60,50,160,.12); border: 1px solid rgba(255,255,255,.9);
+           background: radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--ga) 16%, #fff), transparent 55%), radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--gb) 16%, #fff), transparent 55%), #f3f4fb; }
+  .ph { position: absolute; inset: 0; padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+        opacity: 0; transform: scale(.98); transition: opacity .5s, transform .55s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .ph.on { opacity: 1; transform: none; }
+  /* Ce qui arrive tout seul quand la phase s'affiche (les groupes, un élément après l'autre) */
+  .pop, .grp > * { opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .55s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 140ms); }
+  .ph.on .pop:not([data-a]), .pop.on, .ph.on .grp:not([data-a]) > *, .grp.on > * { opacity: 1; transform: none; }
+  .fict-tag { position: absolute; right: 16px; bottom: 10px; font-size: 11.5px; color: var(--muted); z-index: 3; }
+  /* Superposition : la carte suivante arrive devant, la précédente recule */
+  .lay { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .layer { transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s, filter .6s; transform-origin: 50% 0; }
+  .ph.on .layer.back { transform: scale(.9) translateY(-14px); opacity: .4; filter: blur(1px); }
+  .front { position: absolute; left: 6%; right: 6%; bottom: 0; z-index: 2; box-shadow: 0 24px 50px rgba(40,40,90,.22) !important; }
+
+  /* La demande */
+  .ask { align-self: flex-end; max-width: 90%; background: linear-gradient(135deg, #0a84ff, #5b6cff); color: #fff; border-radius: 22px 22px 6px 22px;
+         padding: 14px 18px; font-size: 17px; line-height: 1.4; box-shadow: 0 12px 28px rgba(40,60,200,.25); display: flex; gap: 12px; align-items: center; }
+  .ask .wave { flex: none; margin: 0; } .ask .wave i { background: rgba(255,255,255,.85); }
+  .ask.auto { background: #fff; color: var(--ink); border: 1px dashed #cfc3ff; box-shadow: 0 10px 26px rgba(40,40,90,.08); }
+  .ask.auto b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #6a3fe0; }
+  .ask.auto svg { width: 30px; height: 30px; flex: none; }
+
+  /* Cartes de sources */
+  .srcs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .src { background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: 0 8px 22px rgba(40,40,90,.08); text-align: left; }
+  .src .h { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .src .h svg { width: 30px; height: 30px; flex: none; }
+  .src p { margin-top: 8px; font-size: 16px; line-height: 1.35; color: var(--ink); font-weight: 600; }
+
+  /* Documents */
+  .doc { background: #fff; border-radius: 18px; box-shadow: 0 14px 34px rgba(40,40,90,.12); padding: 18px 22px; text-align: left; }
+  .doc .top { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+  .doc .top svg { width: 22px; height: 22px; flex: none; }
+  .doc .top .tg { margin-left: auto; }
+  .doc h4 { margin: 8px 0 8px; font-size: 20px; letter-spacing: -.02em; color: var(--ink); line-height: 1.2; }
+  .doc h4.xl { font-size: 26px; letter-spacing: -.03em; }
+  .doc .lab { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6a3fe0; margin: 10px 0 4px; }
+  .doc p.t { font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .doc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .doc li { display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+  .doc li .bx { flex: none; width: 16px; height: 16px; border: 2px solid #c9c2ff; border-radius: 5px; margin-top: 1px; }
+  .doc li .dt { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0a7cff; margin-top: 7px; }
+  .doc li .ck { flex: none; width: 16px; height: 16px; border-radius: 5px; background: #1a9b55; margin-top: 1px; position: relative; }
+  .doc li .ck::after { content: ""; position: absolute; left: 4px; top: 3px; width: 7px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+  .doc li .nb { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #efe9ff; color: #6a3fe0; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .fee { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .fee b { font-size: 24px; letter-spacing: -.03em; color: var(--ink); }
+  .fee span { font-size: 14px; color: var(--body); }
+  .logo-cl { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: .12em; font-size: 12px; color: #1d1d1f; }
+  .logo-cl i { width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #0284c7, #059669); }
+  .tg { flex: none; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 3px 9px; white-space: nowrap; background: #e7f7ee; color: #1a9b55; }
+  .tg.v { background: #fff4e5; color: #b45309; }
+  .tg.b { background: var(--accent-soft); color: var(--accent); }
+
+  /* Fenêtres ATS et mail */
+  .win { background: #fff; border-radius: 18px; box-shadow: 0 14px 34px rgba(40,40,90,.12); overflow: hidden; text-align: left; }
+  .win .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #f7f7fa; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink); }
+  .win .bar svg { width: 22px; height: 22px; }
+  .win .bar .tg { margin-left: auto; }
+  .win .body { padding: 12px 16px; }
+  .fld { display: grid; grid-template-columns: 130px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f0f4; font-size: 14.5px; align-items: center; }
+  .fld:last-child { border-bottom: 0; }
+  .fld span { color: var(--muted); font-size: 13px; }
+  .fld b { color: var(--ink); font-weight: 600; }
+  .fld b.new { background: #efe9ff; color: #4b2fd0; border-radius: 6px; padding: 1px 6px; justify-self: start; }
+  .valider { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+  .valider .btn { min-height: 40px; font-size: 14px; padding: 0 18px; pointer-events: none; }
+  .valider small { font-size: 13px; color: var(--muted); }
+  .mail .hd { font-size: 13.5px; color: var(--muted); padding: 3px 0; } .mail .hd b { color: var(--ink); font-weight: 600; }
+  .mail p.txt { font-size: 14.5px; line-height: 1.45; color: var(--ink); margin-top: 8px; }
+  .pj { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .pj svg { width: 22px; height: 22px; }
+
+  /* Transcription et extraits */
+  .trans p { font-size: 14px; line-height: 1.45; color: var(--body); margin-top: 5px; }
+  .trans p b { color: var(--ink); font-weight: 600; }
+  mark { background: #efe9ff; color: #4b2fd0; border-radius: 4px; padding: 0 3px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600; color: var(--ink); box-shadow: 0 6px 16px rgba(40,40,90,.08); }
+  .chip em { font-style: normal; color: #6a3fe0; }
+  .code { background: #15151f; color: #e8e3ff; border-radius: 16px; padding: 14px 16px; font: 600 13px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; text-align: left; }
+  .code div + div { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.1); }
+  .code small { display: block; font: 600 11px -apple-system, "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8fd0ff; margin-bottom: 3px; }
+
+  /* Profils et messages */
+  .prof { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 8px 22px rgba(40,40,90,.08); text-align: left; }
+  .av2 { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff; }
+  .prof > span:not(.tg):not(.av2) { flex: 1; min-width: 0; }
+  .prof b { display: block; font-size: 15.5px; color: var(--ink); }
+  .prof small { display: block; font-size: 13px; color: var(--muted); }
+  .prof p { font-size: 14px; line-height: 1.4; margin-top: 4px; color: var(--ink); }
+  .msgc { background: #fff; border-radius: 18px 18px 18px 6px; padding: 12px 14px; box-shadow: 0 8px 22px rgba(40,40,90,.08); text-align: left; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .msgc .to { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 10px; }
+  .msgc mark { font-weight: 500; }
+  .note { font-size: 13.5px; color: var(--muted); text-align: center; }
+  .bars { display: grid; gap: 8px; }
+  .bar2 { display: grid; grid-template-columns: 130px 1fr 44px; gap: 10px; align-items: center; font-size: 14px; color: var(--ink); }
+  .bar2 .tr { height: 12px; border-radius: 99px; background: #f0f0f6; overflow: hidden; }
+  .bar2 .tr i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--ga), var(--gb)); }
+  .bar2 em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* Facture */
+  .facture { background: #fff; border-radius: 18px; box-shadow: 0 18px 40px rgba(40,40,90,.14); padding: 20px 24px; text-align: left; position: relative; overflow: hidden; }
+  .facture::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--ga), var(--gb)); }
+  .facture .fh { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .facture .cab { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14px; color: var(--ink); }
+  .facture .cab i { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--ga), var(--gb)); }
+  .facture .ft { text-align: right; }
+  .facture .ft b { display: block; font-size: 20px; letter-spacing: .08em; color: var(--ink); }
+  .facture .ft small { font-size: 12px; color: var(--muted); }
+  .facture .to2 { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .facture .to2 b { color: var(--ink); }
+  .facture table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+  .facture th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 0 6px; border-bottom: 1px solid var(--line); }
+  .facture td { padding: 8px 0; border-bottom: 1px solid #f0f0f4; color: var(--ink); }
+  .facture .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .facture .tot { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; margin: 12px 0 0 auto; width: min(260px, 100%); font-size: 14px; }
+  .facture .tot span:nth-child(odd) { color: var(--muted); }
+  .facture .tot .big2 { font-size: 18px; font-weight: 800; color: var(--ink) !important; padding-top: 6px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 900px) {
+    .etape .pin { align-items: flex-start; padding-top: 76px; }
+    .et-grid, .et-grid.rev { grid-template-columns: 1fr; gap: 8px; }
+    .et-grid.rev .et-txt { order: 0; }
+    .et-txt h2 { font-size: clamp(23px, 6.8vw, 30px); }
+    .temps { margin-top: 4px; }
+    .temps li { display: none; }
+    .temps li.cur { display: flex; font-size: 17px; padding: 6px 10px; }
+    .sc-col { gap: 8px; }
+    .sec-pill { font-size: 12px; padding: 4px 11px 4px 5px; } .sec-pill svg { width: 18px; height: 18px; }
+    .scene { height: calc(100svh - 300px); min-height: 360px; border-radius: 24px; }
+    .ph { padding: 14px; gap: 9px; }
+    .ask { font-size: 13.5px; padding: 9px 13px; }
+    .srcs { gap: 8px; } .src { padding: 10px 12px; } .src p { font-size: 13px; margin-top: 5px; } .src .h { font-size: 11px; } .src .h svg { width: 22px; height: 22px; }
+    .doc { padding: 12px 14px; } .doc h4 { font-size: 16px; margin: 5px 0; } .doc h4.xl { font-size: 19px; } .doc li { font-size: 12.5px; } .doc .lab { margin: 6px 0 3px; } .doc p.t { font-size: 12.5px; }
+    .fee b { font-size: 18px; } .fee span { font-size: 12px; }
+    .fld { grid-template-columns: 96px 1fr; font-size: 12.5px; padding: 5px 0; } .fld span { font-size: 11.5px; }
+    .win .body { padding: 9px 12px; } .mail p.txt { font-size: 12.5px; } .mail .hd { font-size: 12px; }
+    .trans p { font-size: 12.5px; } .chip { font-size: 12px; padding: 5px 10px; }
+    .prof { padding: 9px 11px; gap: 9px; } .prof p { font-size: 12.5px; } .prof b { font-size: 14px; } .av2 { width: 32px; height: 32px; font-size: 12px; }
+    .msgc { font-size: 12.5px; padding: 9px 12px; }
+    .code { font-size: 11px; padding: 10px 12px; }
+    .bar2 { grid-template-columns: 90px 1fr 30px; font-size: 12.5px; }
+    .cols { grid-template-columns: 1fr; gap: 8px; }
+    .facture { padding: 14px 14px; } .facture table { font-size: 12px; } .facture .to2 { font-size: 11.5px; margin-top: 8px; } .facture .ft b { font-size: 15px; }
+    .front { left: 3%; right: 3%; }
+    .hide-m { display: none !important; }
+  }
+
+  /* Navigation dans les étapes */
+  .rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 45; display: flex; flex-direction: column; gap: 8px; align-items: center;
+          opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .rail.show { opacity: 1; pointer-events: auto; }
+  .rail a { position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--muted);
+            font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(40,40,90,.12); transition: transform .2s, background .3s, color .3s; }
+  .rail a:hover { text-decoration: none; transform: scale(1.08); }
+  .rail a.on { background: linear-gradient(135deg, var(--ga), var(--gb)); color: #fff; }
+  .rail a .lbl { position: absolute; right: 40px; white-space: nowrap; background: #15151f; color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .rail a:hover .lbl { opacity: 1; }
+  .rail a.up svg { width: 14px; height: 14px; transform: rotate(-90deg); }
+  @media (max-width: 900px) {
+    .rail { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); flex-direction: row; gap: 5px; background: rgba(255,255,255,.92); padding: 5px; border-radius: 999px; box-shadow: 0 6px 20px rgba(40,40,90,.14); }
+    .rail a { width: 27px; height: 27px; font-size: 11px; box-shadow: none; background: #f2f2f7; }
+    .rail a .lbl { display: none; }
+  }
+
+  /* 4. Rendez-vous */
+  #rdv { padding: 110px 0 100px; text-align: center; position: relative; background: #fbfbfd; }
+  #rdv .lead { margin-left: auto; margin-right: auto; }
+  footer .fict { margin: 0; }
+</style>
+</head>
+<body>
+<div class="bgmesh" aria-hidden="true"></div>
+{partials_sprite}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- Dégradés et ombre des illustrations, repris de l'accueil -->
+  <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7b8ff"/><stop offset="1" stop-color="#6a4cff"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#0a7cff"/></linearGradient>
+  <linearGradient id="gK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0ea"/><stop offset="1" stop-color="#ec5fa8"/></linearGradient>
+  <linearGradient id="gY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe8b0"/><stop offset="1" stop-color="#f6a623"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0d6"/><stop offset="1" stop-color="#14a06a"/></linearGradient>
+  <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0fb"/></linearGradient>
+  <filter id="fS" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#3b2a9a" flood-opacity=".2"/></filter>
+</defs>
+  <!-- Pictogrammes métier dessinés (pas de marque) -->
+  <symbol id="r-ats" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#0a7cff"/><circle cx="12" cy="13" r="3.2" fill="#fff"/><path d="M6.8 22.5a5.2 5.2 0 0 1 10.4 0z" fill="#fff"/><path d="M19.5 11h5.5M19.5 15h5.5M19.5 19h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="r-cv" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#ec5fa8"/><rect x="9" y="7" width="14" height="18" rx="2" fill="#fff"/><circle cx="13" cy="12" r="2" fill="#ec5fa8"/><path d="M16.5 11h4M16.5 13.5h3M12 17.5h8M12 20.5h6" stroke="#ec5fa8" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="r-fact" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#1a9b55"/><path d="M9 7h14v18l-2.3-1.6L18.3 25 16 23.4 13.7 25l-2.4-1.6L9 25z" fill="#fff"/><path d="M18.5 12.2a3 3 0 1 0 0 4.6M12.5 13.6h4.5M12.5 15.6h4.5" stroke="#1a9b55" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="r-doc" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#6a4cff"/><path d="M11 10h10M11 14h10M11 18h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="m11 22.5 1.8 1.8 3.4-3.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="r-job" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#f59e0b"/><rect x="8" y="12" width="16" height="11" rx="2.5" fill="#fff"/><path d="M13 12v-2a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 19 10v2" stroke="#fff" stroke-width="2" fill="none"/><path d="M8 16.5h16" stroke="#f59e0b" stroke-width="1.6"/></symbol>
+  <symbol id="r-bell" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#0284c7"/><path d="M11 20v-5a5 5 0 0 1 10 0v5l1.5 2h-13z" fill="#fff"/><path d="M14.5 24a1.5 1.5 0 0 0 3 0" stroke="#fff" stroke-width="1.6" fill="none"/></symbol>
+  <!-- Logo Indeed (simple-icons, CC0 ; voir assets/logos/SOURCES.md) -->
+  <symbol id="b-indeed" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#fff" stroke="#e8e8ed"/><g transform="translate(6.5 4) scale(.92)"><path fill="#003a9b" d="M11.566 21.563v-8.762c.255.023.5.035.758.035c1.223 0 2.374-.32 3.35-.893v9.618c0 .822-.195 1.429-.575 1.834c-.378.403-.88.605-1.491.605c-.6 0-1.077-.202-1.468-.618c-.378-.403-.574-1.01-.574-1.819M11.589.566c2.545-.893 5.442-.845 7.619.987c.405.369.867.833 1.051 1.38c.22.692-.77-.073-.906-.167c-.71-.453-1.418-.833-2.212-1.094C12.86.387 8.812 2.709 6.295 6.315c-1.052 1.594-1.737 3.272-2.3 5.117c-.06.202-.109.465-.22.642c-.112.203-.048-.546-.048-.57c.084-.763.244-1.5.441-2.237C5.33 5.337 7.897 2.066 11.59.566m4.928 7.059a3.02 3.02 0 1 1-6.04 0a3.02 3.02 0 1 1 6.04 0"/></g></symbol>
+</svg>
+
+<div class="nav-shell">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="Hailp, accueil"><svg class="brand-icon"><use href="#logo"/></svg><span>H<span class="ai">ai</span>lp</span></a>
+    <nav class="menu" id="menu" aria-label="Navigation"><a href="/">Second</a><a href="/cas-usage.html" class="on">Cas d'usage</a><a href="/memoire.html">La mémoire</a><a href="#rdv" data-go="rdv">Rendez-vous</a></nav>
+    <a class="btn btn-primary btn-sm" href="#rdv" data-go="rdv">Prendre rendez-vous <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+
+<nav class="rail" id="rail" aria-label="Aller à une étape">
+  <a class="up" href="#agents" data-go="agents"><svg><use href="#i-arrow"/></svg><span class="lbl">Toutes les étapes</span></a>
+  <a href="#e1" data-go="e1" style="--ga:#0090ff;--gb:#7a5cff">1<span class="lbl">Nouvelle mission</span></a>
+  <a href="#e2" data-go="e2" style="--ga:#db2777;--gb:#ea580c">2<span class="lbl">Kit de démarrage</span></a>
+  <a href="#e3" data-go="e3" style="--ga:#0284c7;--gb:#059669">3<span class="lbl">Sourcing</span></a>
+  <a href="#e4" data-go="e4" style="--ga:#6366f1;--gb:#ec4899">4<span class="lbl">Dossier candidat</span></a>
+  <a href="#e5" data-go="e5" style="--ga:#0090ff;--gb:#7a5cff">5<span class="lbl">Relances clients</span></a>
+  <a href="#e6" data-go="e6" style="--ga:#db2777;--gb:#ea580c">6<span class="lbl">Point avec le client</span></a>
+  <a href="#e7" data-go="e7" style="--ga:#0284c7;--gb:#059669">7<span class="lbl">Réponses aux candidats</span></a>
+  <a href="#e8" data-go="e8" style="--ga:#6366f1;--gb:#ec4899">8<span class="lbl">Placement</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- 1. Second pour le recrutement -->
+  <section class="stack" id="ouverture" aria-label="Second pour le recrutement">
+    <div class="pin hero">
+      <div class="headline" id="headline">
+        <h1 class="ai">Second</h1>
+        <p class="pour">pour le <span class="gv">recrutement</span></p>
+      </div>
+      <div class="feed" id="feed" aria-hidden="true"></div>
+      <div class="cue" id="cue" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 2. Branché sur vos outils -->
+  <section class="stack" id="outils" data-scene aria-label="Branché sur vos outils">
+    <div class="pin">
+      <h2 class="big">Branché sur vos outils.</h2>
+      <p class="sub"><span class="ai">Vous gardez vos habitudes.</span></p>
+      <p class="lead">Il va chercher l'information là où elle est déjà. Rien à transférer, rien à copier-coller.</p>
+      <div class="hub" id="hub">
+        <svg class="wires" viewBox="0 0 1000 450" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#0090ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+          <g id="wires"></g>
+        </svg>
+        <div class="core"><svg><use href="#logo"/></svg><b>Second</b></div>
+        <div class="srcb l" style="top:9%"><span class="logos"><svg><use href="#r-ats"/></svg></span><span><b>Votre ATS</b><small>Jarvi, Teamtailor, Manatal</small></span></div>
+        <div class="srcb l" style="top:36.3%"><span class="logos"><svg><use href="#b-teams"/></svg><svg><use href="#b-plaud"/></svg></span><span><b>Vos entretiens</b><small>Transcriptions Teams et appels enregistrés</small></span></div>
+        <div class="srcb l" style="top:63.6%"><span class="logos"><svg><use href="#b-outlook"/></svg><svg><use href="#b-gmail"/></svg></span><span><b>Mails et agenda</b><small>Clients, candidats et entretiens prévus</small></span></div>
+        <div class="srcb l" style="top:91%"><span class="logos"><svg><use href="#r-cv"/></svg><svg><use href="#b-excel"/></svg></span><span><b>Vos fichiers</b><small>CV, fichiers de chasse, fichier de suivi</small></span></div>
+        <div class="srcb r" style="top:9%"><span class="logos"><svg><use href="#b-indeed"/></svg></span><span><b>Les jobboards</b><small>Offres publiées et données des entreprises</small></span></div>
+        <div class="srcb r" style="top:36.3%"><span class="logos"><svg><use href="#r-fact"/></svg></span><span><b>Votre facturation</b><small>Acomptes, soldes et paiements</small></span></div>
+        <div class="srcb r" style="top:63.6%"><span class="logos"><svg><use href="#b-chrome"/></svg></span><span><b>Le web</b><small>Entreprises clientes et actualités</small></span></div>
+        <div class="srcb r" style="top:91%"><span class="logos"><svg><use href="#b-memoire"/></svg></span><span><b>La mémoire du cabinet</b><small>Missions, clients et décisions reliés</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Des agents à chaque étape d'une mission -->
+  <section class="stack" id="agents" data-scene aria-label="Des agents à chaque étape d'une mission">
+    <div class="pin"><div class="wrap ag-in" id="agIn">
+      <h2 class="big">Des <span class="ai">agents</span> à chaque étape d'une <span class="ai">mission</span>.</h2>
+      <p class="sub">Vous demandez leur aide. Ou ils s'en chargent dès que l'information arrive.</p>
+      <nav class="tour" aria-label="Les étapes d'une mission">
+        <a href="#e1" data-go="e1" style="--ga:#0090ff;--gb:#7a5cff"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl" filter="url(#fS)"><path d="M32 16h58a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H58l-14 11V62H32a14 14 0 0 1-14-14V30a14 14 0 0 1 14-14z" fill="url(#gB)"/><ellipse cx="42" cy="24" rx="14" ry="4" fill="#fff" opacity=".4"/><path d="M61 30v16M53 38h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="fl f2" filter="url(#fS)"><circle cx="108" cy="18" r="11" fill="url(#gP)"/><path d="m103 18 4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+          <span class="lb"><span>1</span>Nouvelle mission</span></a>
+        <a href="#e2" data-go="e2" style="--ga:#db2777;--gb:#ea580c"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl" filter="url(#fS)"><rect x="40" y="8" width="46" height="62" rx="9" fill="url(#gW)" transform="rotate(-5 63 39)"/><g transform="rotate(-5 63 39)"><rect x="48" y="20" width="28" height="5" rx="2.5" fill="#dcdcea"/><rect x="48" y="31" width="32" height="5" rx="2.5" fill="#dcdcea"/><rect x="48" y="42" width="22" height="5" rx="2.5" fill="#dcdcea"/><path d="M49 57c5-5 9 3 14-1s8 3 12-2" stroke="#6a4cff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>
+          <g class="fl f2" filter="url(#fS)"><g transform="rotate(35 96 40)"><rect x="90" y="12" width="12" height="50" rx="6" fill="url(#gP)"/><path d="M90 60h12l-6 12z" fill="#ffd7a8"/></g></g></svg></span>
+          <span class="lb"><span>2</span>Kit de démarrage</span></a>
+        <a href="#e3" data-go="e3" style="--ga:#0284c7;--gb:#059669"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl f2" filter="url(#fS)"><circle cx="40" cy="30" r="12" fill="url(#gP)"/><circle cx="40" cy="26" r="5" fill="#fff" opacity=".85"/><path d="M32 38a8 8 0 0 1 16 0" fill="#fff" opacity=".85"/></g>
+          <g class="fl f3" filter="url(#fS)"><circle cx="96" cy="52" r="12" fill="url(#gB)"/><circle cx="96" cy="48" r="5" fill="#fff" opacity=".85"/><path d="M88 60a8 8 0 0 1 16 0" fill="#fff" opacity=".85"/></g>
+          <g class="fl" filter="url(#fS)"><circle cx="66" cy="38" r="20" fill="none" stroke="url(#gB)" stroke-width="7"/><circle cx="66" cy="38" r="15" fill="#fff" opacity=".6"/><path d="M80 53l12 12" stroke="url(#gB)" stroke-width="8" stroke-linecap="round"/></g></svg></span>
+          <span class="lb"><span>3</span>Sourcing</span></a>
+        <a href="#e4" data-go="e4" style="--ga:#6366f1;--gb:#ec4899"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl" filter="url(#fS)"><rect x="46" y="10" width="38" height="44" rx="6" fill="url(#gW)"/><rect x="53" y="18" width="20" height="4" rx="2" fill="#dcdcea"/><rect x="53" y="27" width="24" height="4" rx="2" fill="#dcdcea"/>
+            <path d="M34 30h22l6 6h34a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6z" fill="url(#gP)"/><ellipse cx="46" cy="40" rx="12" ry="3" fill="#fff" opacity=".35"/></g>
+          <g class="fl f2" filter="url(#fS)"><circle cx="104" cy="20" r="11" fill="url(#gP)"/><path d="m99 20 4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+          <span class="lb"><span>4</span>Dossier candidat</span></a>
+        <a href="#e5" data-go="e5" style="--ga:#0090ff;--gb:#7a5cff"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl" filter="url(#fS)"><path d="M48 54V36a17 17 0 0 1 34 0v18l5 7H43z" fill="url(#gB)"/><ellipse cx="58" cy="30" rx="6" ry="8" fill="#fff" opacity=".35"/><path d="M59 64a6 6 0 0 0 12 0" fill="url(#gB)"/></g>
+          <g class="fl f2" filter="url(#fS)"><circle cx="88" cy="20" r="10" fill="url(#gB)"/><rect x="86.5" y="13" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="88" cy="26" r="1.8" fill="#fff"/></g></svg></span>
+          <span class="lb"><span>5</span>Relances clients</span></a>
+        <a href="#e6" data-go="e6" style="--ga:#db2777;--gb:#ea580c"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl" filter="url(#fS)"><rect x="34" y="10" width="62" height="58" rx="10" fill="url(#gW)"/><rect x="44" y="40" width="9" height="20" rx="3" fill="url(#gB)"/><rect x="59" y="30" width="9" height="30" rx="3" fill="url(#gP)"/><rect x="74" y="20" width="9" height="40" rx="3" fill="url(#gP)"/></g>
+          <g class="fl f2" filter="url(#fS)"><circle cx="104" cy="16" r="10" fill="url(#gB)"/><path d="M99 19l4-4 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+          <span class="lb"><span>6</span>Point avec le client</span></a>
+        <a href="#e7" data-go="e7" style="--ga:#0284c7;--gb:#059669"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl" filter="url(#fS)"><rect x="32" y="18" width="64" height="46" rx="9" fill="url(#gW)"/><path d="M34 22l30 22 30-22" stroke="url(#gB)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="fl f2" filter="url(#fS)"><circle cx="100" cy="18" r="11" fill="url(#gP)"/><path d="m95 18 4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+          <span class="lb"><span>7</span>Réponses aux candidats</span></a>
+        <a href="#e8" data-go="e8" style="--ga:#6366f1;--gb:#ec4899"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
+          <g class="fl f3" filter="url(#fS)"><path d="M54 46l-8 26 11-6 6 10 6-24z" fill="url(#gP)"/><path d="M76 46l8 26-11-6-6 10-6-24z" fill="url(#gP)"/></g>
+          <g class="fl" filter="url(#fS)"><circle cx="65" cy="34" r="22" fill="url(#gB)"/><circle cx="65" cy="34" r="15" fill="#fff" opacity=".35"/><path d="m56 34 6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
+          <span class="lb"><span>8</span>Placement</span></a>
+      </nav>
+    </div></div>
+  </section>
+
+  <!-- 1. Nouvelle mission -->
+  <section class="stack etape" id="e1" data-scene style="height:260vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Nouvelle mission">
+    <div class="pin"><div class="wrap et-grid">
+      <div class="et-txt">
+        <h2>Un client vous confie une nouvelle mission.</h2>
+        <ol class="temps">
+          <li data-t=".08"><span>Il se renseigne</span></li>
+          <li data-t=".38"><span>Il prépare la checklist du brief</span></li>
+          <li data-t=".66"><span>Il crée la mission dans votre ATS</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent nouvelle mission</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".38">
+            <div class="ask pop"><span class="wave"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:9px"></i></span>« Valmont Logistique me confie un responsable d'exploitation. Le brief est jeudi à 10 h. »</div>
+            <div class="srcs grp" data-a=".08">
+              <div class="src"><div class="h"><svg><use href="#b-memoire"/></svg>La mémoire du cabinet</div><p>Deux missions passées chez ce client</p></div>
+              <div class="src"><div class="h"><svg><use href="#b-outlook"/></svg>Vos échanges par mail</div><p>Dernier échange avec la DRH le 14 octobre</p></div>
+              <div class="src"><div class="h"><svg><use href="#b-chrome"/></svg>Le web</div><p>Un nouvel entrepôt annoncé pour 2027</p></div>
+              <div class="src"><div class="h"><svg><use href="#r-ats"/></svg>Votre ATS</div><p>3 candidats déjà rencontrés pour un poste proche</p></div>
+            </div>
+          </div>
+          <div class="ph" data-a=".38" data-b=".66">
+            <div class="doc pop">
+              <div class="top"><svg><use href="#r-doc"/></svg>Valmont Logistique · brief du jeudi 10 h<span class="tg">Prête</span></div>
+              <h4>Checklist du brief · Responsable d'exploitation</h4>
+              <div class="lab">Ce que le cabinet sait déjà</div>
+              <ul>
+                <li><span class="dt"></span>Deux recrutements réussis chez eux en 2024 et 2025</li>
+                <li><span class="dt"></span>Un nouvel entrepôt prévu en 2027</li>
+              </ul>
+              <div class="lab">À demander jeudi</div>
+              <ul>
+                <li><span class="bx"></span>Pourquoi le poste est-il ouvert ?</li>
+                <li><span class="bx"></span>Combien de personnes à encadrer ?</li>
+                <li><span class="bx"></span>Quelle rémunération, fixe et variable ?</li>
+                <li><span class="bx"></span>Le poste est-il en journée ou en équipes ?</li>
+                <li><span class="bx"></span>Qui décide après la présentation des candidats ?</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ph" data-a=".66">
+            <div class="win pop">
+              <div class="bar"><svg><use href="#r-ats"/></svg>Votre ATS · Nouvelle mission<span class="tg v">Attend votre accord</span></div>
+              <div class="body">
+                <div class="fld"><span>Client</span><b>Valmont Logistique</b></div>
+                <div class="fld"><span>Poste</span><b>Responsable d'exploitation</b></div>
+                <div class="fld"><span>Consultant</span><b>Vous</b></div>
+                <div class="fld"><span>Brief</span><b>Jeudi à 10 h</b></div>
+                <div class="fld"><span>Candidats liés</span><b>3 déjà rencontrés</b></div>
+                <div class="valider"><small>Rien n'est créé sans vous.</small><span class="btn btn-primary">Valider la mission</span></div>
+              </div>
+            </div>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 2. Kit de démarrage -->
+  <section class="stack etape" id="e2" data-scene style="height:380vh;--ga:#db2777;--gb:#ea580c" aria-label="Kit de démarrage">
+    <div class="pin"><div class="wrap et-grid rev">
+      <div class="et-txt">
+        <h2>Le brief est fini. Le kit de démarrage est prêt.</h2>
+        <ol class="temps">
+          <li data-t=".06"><span>Il lit le brief</span></li>
+          <li data-t=".21"><span>Il rédige la proposition commerciale</span></li>
+          <li data-t=".35"><span>Il prépare le mail au client</span></li>
+          <li data-t=".49"><span>Il écrit l'annonce</span></li>
+          <li data-t=".63"><span>Il prépare les recherches booléennes</span></li>
+          <li data-t=".77"><span>Il adapte la trame d'entretien</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent kit de démarrage</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".21">
+            <div class="ask auto pop"><svg><use href="#b-teams"/></svg><span><b>Automatique</b>Transcription du brief Valmont Logistique · 38 min</span></div>
+            <div class="grp" data-a=".06" style="display:flex;flex-direction:column;gap:12px">
+              <div class="doc trans">
+                <p><b>DRH :</b> Le poste s'ouvre avec le nouvel entrepôt. Il sera rattaché au <mark>directeur de site</mark>.</p>
+                <p><b>DRH :</b> Il encadrera <mark>25 personnes</mark> sur le quai et en préparation.</p>
+                <p><b>DRH :</b> On est sur <mark>55 à 60 k€ fixe</mark>, plus une prime sur objectifs.</p>
+                <p><b>Vous :</b> Le poste est en journée ?</p>
+                <p><b>DRH :</b> Oui, <mark>en journée</mark>. Idéalement quelqu'un qui a <mark>déjà ouvert un site</mark>, <mark>pour mars</mark>.</p>
+              </div>
+              <div class="chips">
+                <span class="chip"><em>Rattachement</em> directeur de site</span>
+                <span class="chip"><em>Équipe</em> 25 personnes</span>
+                <span class="chip"><em>Salaire</em> 55-60 k€ + prime</span>
+                <span class="chip"><em>Horaires</em> journée</span>
+                <span class="chip"><em>Atout</em> ouverture de site</span>
+                <span class="chip"><em>Arrivée</em> mars</span>
+              </div>
+            </div>
+          </div>
+          <div class="ph" data-a=".21" data-b=".49">
+            <div class="lay">
+              <div class="doc layer pop" data-back=".35">
+                <div class="top"><svg><use href="#r-doc"/></svg>Sur le modèle du cabinet<span class="tg">Prête</span></div>
+                <h4 class="xl">Proposition commerciale</h4>
+                <div class="lab">Le poste</div>
+                <p class="t">Responsable d'exploitation pour le nouvel entrepôt. 25 personnes à encadrer, en journée, arrivée en mars.</p>
+                <div class="lab">Notre méthode</div>
+                <p class="t">Chasse ciblée sur les profils qui ont déjà ouvert un site. Trois candidats présentés sous quatre semaines.</p>
+                <div class="lab">Honoraires</div>
+                <div class="fee"><b>20 %</b><span>du salaire annuel brut, dont 30 % d'acompte à la signature</span></div>
+              </div>
+              <div class="win mail front pop" data-a=".35">
+                <div class="bar"><svg><use href="#b-outlook"/></svg>Brouillon<span class="tg b">À relire</span></div>
+                <div class="body">
+                  <div class="hd">À : <b>DRH · Valmont Logistique</b></div>
+                  <div class="hd">Objet : <b>Notre proposition pour le poste de responsable d'exploitation</b></div>
+                  <p class="txt">Bonjour Madame, merci pour l'échange de ce matin. Vous trouverez ci-joint notre proposition…</p>
+                  <span class="pj"><svg><use href="#b-pdf"/></svg>Proposition Valmont.pdf</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ph" data-a=".49" data-b=".63">
+            <div class="doc pop">
+              <div class="top"><svg><use href="#r-job"/></svg>Annonce<span class="tg v">À relire</span></div>
+              <h4 class="xl">Responsable d'exploitation logistique (H/F)</h4>
+              <p class="t">Notre client ouvre un nouvel entrepôt en 2027. Vous prenez la tête de l'exploitation et d'une équipe de 25 personnes, en journée.</p>
+              <div class="lab">Vos missions</div>
+              <ul><li><span class="dt"></span>Piloter la réception, le stockage et la préparation</li><li><span class="dt"></span>Animer les chefs d'équipe et suivre les indicateurs</li><li class="hide-m"><span class="dt"></span>Participer au démarrage du nouveau site</li></ul>
+              <div class="lab">Votre profil</div>
+              <p class="t">Vous avez déjà encadré une équipe en entrepôt. Une première ouverture de site est un vrai plus.</p>
+              <p class="note" style="text-align:left;margin-top:10px">Prête à publier sur vos sites d'emploi.</p>
+            </div>
+          </div>
+          <div class="ph" data-a=".63">
+            <div class="lay">
+              <div class="code layer pop" data-back=".77">
+                <div><small>Le poste exact</small>("responsable d'exploitation" OR "responsable de site") AND (entrepôt OR logistique)</div>
+                <div><small>Les ouvertures de site</small>("ouverture de site" OR "démarrage de site") AND logistique AND (responsable OR manager)</div>
+                <div class="hide-m"><small>Les chefs d'équipe prêts à monter</small>"chef d'équipe" AND (quai OR préparation) AND (management OR encadrement)</div>
+              </div>
+              <div class="doc front pop" data-a=".77" style="top:4%;bottom:4%;left:4%;right:4%">
+                <div class="top"><svg><use href="#r-doc"/></svg>À partir de votre trame et du brief<span class="tg">Prête</span></div>
+                <h4 class="xl">Trame d'entretien · Responsable d'exploitation</h4>
+                <ul style="margin-top:8px;gap:9px">
+                  <li><span class="nb">1</span>Racontez-moi une ouverture ou une réorganisation de site que vous avez menée.</li>
+                  <li><span class="nb">2</span>Comment avez-vous encadré une équipe de plus de 20 personnes ?</li>
+                  <li><span class="nb">3</span>Quels indicateurs suiviez-vous chaque semaine ?</li>
+                  <li><span class="nb">4</span>Comment gérez-vous un pic d'activité avec une équipe réduite ?</li>
+                  <li class="hide-m"><span class="nb">5</span>Qu'est-ce qui vous ferait quitter votre poste actuel ?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 3. Sourcing -->
+  <section class="stack etape" id="e3" data-scene style="height:260vh;--ga:#0284c7;--gb:#059669" aria-label="Sourcing">
+    <div class="pin"><div class="wrap et-grid">
+      <div class="et-txt">
+        <h2>Le sourcing des meilleurs profils. Un message personnalisé pour chacun.</h2>
+        <ol class="temps">
+          <li data-t=".08"><span>Il cherche dans vos bases</span></li>
+          <li data-t=".38"><span>Il vous explique chaque profil</span></li>
+          <li data-t=".66"><span>Il écrit un message personnalisé</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent sourcing</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".38">
+            <div class="ask pop">« Qui je peux appeler pour Valmont ? Je pense à quelqu'un qui a déjà ouvert un site. »</div>
+            <div class="srcs grp" data-a=".08">
+              <div class="src"><div class="h"><svg><use href="#r-ats"/></svg>Votre ATS</div><p>Les candidats vus ces deux dernières années</p></div>
+              <div class="src"><div class="h"><svg><use href="#b-memoire"/></svg>Vos anciennes missions</div><p>Les finalistes non retenus</p></div>
+              <div class="src"><div class="h"><svg><use href="#r-cv"/></svg>Vos CV enregistrés</div><p>Les profils du secteur logistique</p></div>
+              <div class="src"><div class="h"><svg><use href="#r-job"/></svg>Vos annonces</div><p>Les candidatures reçues récemment</p></div>
+            </div>
+          </div>
+          <div class="ph grp" data-a=".38" data-b=".66">
+            <div class="prof"><span class="av2" style="background:#0a7cff">SA</span><span><b>Sophie Arnaud</b><small>Responsable de quai</small><p>Vue en entretien en mars. Elle a participé à l'ouverture d'un site en 2023.</p></span><span class="tg b">ATS</span></div>
+            <div class="prof"><span class="av2" style="background:#6a4cff">ML</span><span><b>Mehdi Laurent</b><small>Chef d'équipe préparation</small><p>Finaliste d'une de vos missions l'an dernier. Écarté de peu sur l'expérience.</p></span><span class="tg b">Ancien finaliste</span></div>
+            <div class="prof"><span class="av2" style="background:#ec5fa8">CD</span><span><b>Claire Dumont</b><small>Responsable d'entrepôt</small><p>Dans vos CV enregistrés. Le contact date de 2023 et il est à vérifier.</p></span><span class="tg b">CV</span></div>
+          </div>
+          <div class="ph grp" data-a=".66">
+            <div class="msgc"><div class="to"><span>À Sophie Arnaud</span><span class="tg">Prêt</span></div>Bonjour Sophie, on s'était parlé en mars. <mark>Vous aviez participé à l'ouverture d'un nouveau site.</mark> J'ai un poste qui vous ressemble. Seriez-vous disponible cette semaine pour en parler ?</div>
+            <div class="msgc"><div class="to"><span>À Mehdi Laurent</span><span class="tg">Prêt</span></div>Bonjour Mehdi, <mark>vous étiez allé au bout du process l'an dernier et ça s'était joué à peu de chose.</mark> Un nouveau poste de responsable vient de s'ouvrir. Il pourrait être le bon cette fois. Avez-vous un moment cette semaine ?</div>
+            <p class="note">Il écrit dans votre style. Vous copiez et vous envoyez.</p>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 4. Dossier candidat -->
+  <section class="stack etape" id="e4" data-scene style="height:320vh;--ga:#6366f1;--gb:#ec4899" aria-label="Dossier candidat">
+    <div class="pin"><div class="wrap et-grid rev">
+      <div class="et-txt">
+        <h2>L'entretien est fini. Le dossier candidat est prêt.</h2>
+        <ol class="temps">
+          <li data-t=".07"><span>Il lit l'entretien et le dernier CV</span></li>
+          <li data-t=".3"><span>Il monte le dossier candidat</span></li>
+          <li data-t=".53"><span>Il prépare le mail au client</span></li>
+          <li data-t=".74"><span>Il met à jour votre ATS</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent dossier candidat</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".3">
+            <div class="ask auto pop"><svg><use href="#b-teams"/></svg><span><b>Automatique</b>Entretien Teams terminé · Sophie Arnaud · 52 min</span></div>
+            <div class="srcs grp" data-a=".07">
+              <div class="src"><div class="h"><svg><use href="#b-teams"/></svg>La transcription</div><p>Son parcours et ses motivations</p></div>
+              <div class="src"><div class="h"><svg><use href="#r-cv"/></svg>Le CV le plus récent</div><p>Reçu par mail mardi</p></div>
+              <div class="src"><div class="h"><svg><use href="#r-doc"/></svg>La fiche de poste</div><p>Les critères du brief de Valmont</p></div>
+              <div class="src"><div class="h"><svg><use href="#r-doc"/></svg>La trame d'entretien</div><p>Celle qui est propre à ce client</p></div>
+            </div>
+          </div>
+          <div class="ph" data-a=".3" data-b=".53">
+            <div class="doc pop">
+              <div class="top"><span class="logo-cl"><i></i>VALMONT</span><span class="tg">Word et PDF</span></div>
+              <h4 class="xl">Dossier candidat · Sophie Arnaud</h4>
+              <div class="lab">Motivation</div><p class="t">Elle veut prendre la tête d'un site complet et retrouver un projet d'ouverture.</p>
+              <div class="lab">Parcours</div><p class="t">Huit ans en entrepôt. Responsable de quai depuis 2021, 18 personnes encadrées.</p>
+              <div class="lab">Points forts</div><p class="t">L'ouverture d'un site en 2023. Une équipe stable et des indicateurs tenus.</p>
+              <div class="lab hide-m">Points de vigilance</div><p class="t hide-m">Elle n'a pas encore piloté la préparation de commandes.</p>
+              <div class="lab">Recommandation</div><p class="t">Nous vous recommandons de la rencontrer.</p>
+            </div>
+          </div>
+          <div class="ph" data-a=".53">
+            <div class="lay">
+              <div class="win mail layer pop" data-back=".74">
+                <div class="bar"><svg><use href="#b-outlook"/></svg>Brouillon<span class="tg b">À relire</span></div>
+                <div class="body">
+                  <div class="hd">À : <b>DRH · Valmont Logistique</b></div>
+                  <div class="hd">Objet : <b>Candidature de Sophie Arnaud · Responsable d'exploitation</b></div>
+                  <p class="txt">Bonjour Madame, je vous présente Sophie Arnaud. Elle a participé à l'ouverture d'un site et encadre aujourd'hui 18 personnes…</p>
+                  <span class="pj"><svg><use href="#b-pdf"/></svg>Dossier Sophie Arnaud.pdf</span>
+                </div>
+              </div>
+              <div class="win front pop" data-a=".74">
+                <div class="bar"><svg><use href="#r-ats"/></svg>Votre ATS · Sophie Arnaud<span class="tg v">À valider</span></div>
+                <div class="body">
+                  <div class="fld"><span>Étape</span><b class="new">Présentée au client</b></div>
+                  <div class="fld"><span>Prétentions</span><b class="new">58 k€ + prime</b></div>
+                  <div class="fld"><span>Disponibilité</span><b class="new">Préavis de 2 mois</b></div>
+                  <div class="fld"><span>Historique</span><b class="new">Compte rendu et dossier joints</b></div>
+                  <div class="fld"><span>Rappel</span><b class="new">Retour du client dans 5 jours</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 5. Relances clients -->
+  <section class="stack etape" id="e5" data-scene style="height:260vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Relances clients">
+    <div class="pin"><div class="wrap et-grid">
+      <div class="et-txt">
+        <h2>Un client ne répond plus.</h2>
+        <ol class="temps">
+          <li data-t=".08"><span>Il repère les clients sans retour</span></li>
+          <li data-t=".38"><span>Il prépare une relance pour chacun</span></li>
+          <li data-t=".66"><span>Il crée un rappel dans votre ATS</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent relances</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".38">
+            <div class="ask auto pop"><svg><use href="#b-outlook"/></svg><span><b>Chaque matin</b>Les clients sans retour depuis 5 jours ouvrés</span></div>
+            <div class="grp" data-a=".08" style="display:grid;gap:10px">
+              <div class="prof"><span class="av2" style="background:#0284c7">VL</span><span><b>Valmont Logistique</b><small>Dossier de Sophie Arnaud envoyé il y a 6 jours</small></span><span class="tg v">Sans réponse</span></div>
+              <div class="prof"><span class="av2" style="background:#6a4cff">GD</span><span><b>Groupe Dalbert</b><small>Proposition commerciale envoyée il y a 8 jours</small></span><span class="tg v">Sans réponse</span></div>
+              <div class="prof"><span class="av2" style="background:#ec5fa8">SM</span><span><b>Sotrima</b><small>Deux candidats présentés il y a 5 jours</small></span><span class="tg v">Sans réponse</span></div>
+            </div>
+          </div>
+          <div class="ph" data-a=".38" data-b=".66">
+            <div class="win mail pop">
+              <div class="bar"><svg><use href="#b-outlook"/></svg>Brouillon · relance<span class="tg b">À relire</span></div>
+              <div class="body">
+                <div class="hd">À : <b>DRH · Valmont Logistique</b></div>
+                <div class="hd">Objet : <b>Re : Candidature de Sophie Arnaud</b></div>
+                <p class="txt">Bonjour Madame, je reviens vers vous au sujet de Sophie Arnaud. Elle a une autre piste en cours et j'aimerais lui donner une réponse cette semaine. Avez-vous pu regarder son dossier ?</p>
+              </div>
+            </div>
+            <p class="note pop" style="--i:2">Une relance par client, avec le contexte de la mission.</p>
+          </div>
+          <div class="ph" data-a=".66">
+            <div class="win pop">
+              <div class="bar"><svg><use href="#r-bell"/></svg>Votre ATS · Rappels<span class="tg v">À valider</span></div>
+              <div class="body">
+                <div class="fld"><span>Mardi 9 h</span><b>Appeler la DRH de Valmont si pas de réponse</b></div>
+                <div class="fld"><span>Mardi 10 h</span><b>Relancer Groupe Dalbert sur la proposition</b></div>
+                <div class="fld"><span>Mercredi 9 h</span><b>Faire le point avec Sotrima</b></div>
+              </div>
+            </div>
+            <p class="note pop" style="--i:2">Vous appelez ou vous envoyez. Rien ne part sans vous.</p>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 6. Point avec le client -->
+  <section class="stack etape" id="e6" data-scene style="height:260vh;--ga:#db2777;--gb:#ea580c" aria-label="Point avec le client">
+    <div class="pin"><div class="wrap et-grid rev">
+      <div class="et-txt">
+        <h2>Le point de la semaine avec le client est prêt.</h2>
+        <ol class="temps">
+          <li data-t=".08"><span>Il reprend les chiffres de la mission</span></li>
+          <li data-t=".38"><span>Il analyse ce qui attire et ce qui bloque</span></li>
+          <li data-t=".66"><span>Il propose des pistes à discuter</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent point client</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".38">
+            <div class="ask auto pop"><svg><use href="#r-ats"/></svg><span><b>Chaque vendredi</b>Mission Valmont ouverte depuis trois semaines</span></div>
+            <div class="doc pop" data-a=".08">
+              <h4>Ce que la mission a produit</h4>
+              <div class="bars" style="margin-top:8px">
+                <div class="bar2"><span>Approchés</span><span class="tr"><i style="width:100%"></i></span><em>72</em></div>
+                <div class="bar2"><span>Réponses</span><span class="tr"><i style="width:44%"></i></span><em>32</em></div>
+                <div class="bar2"><span>Préqualifiés</span><span class="tr"><i style="width:22%"></i></span><em>16</em></div>
+                <div class="bar2"><span>Entretiens</span><span class="tr"><i style="width:6%"></i></span><em>4</em></div>
+                <div class="bar2"><span>Présentés</span><span class="tr"><i style="width:3%"></i></span><em>2</em></div>
+              </div>
+            </div>
+          </div>
+          <div class="ph" data-a=".38" data-b=".66">
+            <div class="cols grp">
+              <div class="doc"><div class="lab" style="margin-top:0">Ce qui attire</div><ul><li><span class="ck"></span>Le nouvel entrepôt · 9</li><li><span class="ck"></span>Un poste à responsabilité large · 7</li><li><span class="ck"></span>Le travail en journée · 5</li></ul></div>
+              <div class="doc"><div class="lab" style="margin-top:0;color:#b45309">Ce qui bloque</div><ul><li><span class="bx" style="border-color:#f5c58a"></span>La localisation · 6</li><li><span class="bx" style="border-color:#f5c58a"></span>Le salaire sous le poste actuel · 4</li><li><span class="bx" style="border-color:#f5c58a"></span>Pas d'expérience d'ouverture · 3</li></ul></div>
+            </div>
+            <p class="note pop" style="--i:2">Sur 16 préqualifications. Aucun nom de candidat.</p>
+          </div>
+          <div class="ph" data-a=".66">
+            <div class="doc pop">
+              <div class="top"><svg><use href="#r-doc"/></svg>Point du vendredi · Valmont Logistique<span class="tg b">À envoyer ou non</span></div>
+              <div class="lab">Notre lecture</div>
+              <p class="t">Le message fonctionne : près d'une personne sur deux répond. La localisation freine. Pour avoir plus de finalistes, il faut élargir le vivier.</p>
+              <div class="lab">À discuter avec vous</div>
+              <ul><li><span class="dt"></span>Ouvrir le poste aux chefs d'équipe prêts à monter</li><li><span class="dt"></span>Élargir la zone de recherche à une heure du site</li><li><span class="dt"></span>Revoir le haut de la fourchette de salaire</li></ul>
+            </div>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 7. Réponses aux candidats -->
+  <section class="stack etape" id="e7" data-scene style="height:220vh;--ga:#0284c7;--gb:#059669" aria-label="Réponses aux candidats">
+    <div class="pin"><div class="wrap et-grid">
+      <div class="et-txt">
+        <h2>Chaque candidat rencontré reçoit une réponse.</h2>
+        <ol class="temps">
+          <li data-t=".1"><span>Il liste les refus de la semaine</span></li>
+          <li data-t=".52"><span>Il prépare une réponse adaptée à chacun</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent réponses aux candidats</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".52">
+            <div class="ask auto pop"><svg><use href="#r-ats"/></svg><span><b>Chaque semaine</b>Les candidats refusés cette semaine</span></div>
+            <div class="grp" data-a=".1" style="display:grid;gap:10px">
+              <div class="prof"><span class="av2" style="background:#0284c7">JM</span><span><b>Julien Morel</b><small>Refus après un entretien Teams</small></span><span class="tg b">Entretien</span></div>
+              <div class="prof"><span class="av2" style="background:#059669">NB</span><span><b>Nadia Benali</b><small>Refus après présentation au client</small></span><span class="tg b">Client</span></div>
+            </div>
+          </div>
+          <div class="ph grp" data-a=".52">
+            <div class="msgc"><div class="to"><span>À Julien Morel · après l'entretien</span><span class="tg">Brouillon</span></div>Bonjour Julien, merci encore pour notre échange. <mark>Notre client a choisi d'avancer avec un profil qui a déjà ouvert un site.</mark> Votre expérience en préparation reste un vrai atout et je garde votre dossier pour la suite.</div>
+            <div class="msgc"><div class="to"><span>À Nadia Benali · après le client</span><span class="tg">Brouillon</span></div>Bonjour Nadia, je reviens vers vous après le retour de notre client. <mark>Il a retenu une autre candidature, plus proche du site.</mark> Je vous appelle demain pour en parler.</div>
+            <p class="note">Un seul mail par personne, même si elle est sur deux missions.</p>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 8. Placement -->
+  <section class="stack etape last" id="e8" data-scene style="height:320vh;--ga:#6366f1;--gb:#ec4899" aria-label="Placement">
+    <div class="pin"><div class="wrap et-grid rev">
+      <div class="et-txt">
+        <h2>Le candidat est recruté.</h2>
+        <ol class="temps">
+          <li data-t=".07"><span>Il prépare la checklist du placement</span></li>
+          <li data-t=".3"><span>Il prépare la facture de solde</span></li>
+          <li data-t=".53"><span>Il liste les non retenus à rappeler</span></li>
+          <li data-t=".74"><span>Il programme les appels de suivi</span></li>
+        </ol>
+      </div>
+      <div class="sc-col">
+        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent placement</em></span>
+        <div class="scene">
+          <div class="ph" data-a="0" data-b=".3">
+            <div class="ask pop">« Valmont prend Sophie Arnaud. Elle arrive le 2 mars. »</div>
+            <div class="doc pop" data-a=".07">
+              <div class="top"><svg><use href="#r-doc"/></svg>Placement · Sophie Arnaud chez Valmont<span class="tg">Prête</span></div>
+              <ul style="margin-top:10px">
+                <li><span class="ck"></span>Promesse d'embauche retrouvée dans vos mails : 58 k€ + prime</li>
+                <li><span class="ck"></span>Arrivée le 2 mars, période d'essai de 4 mois</li>
+                <li><span class="bx"></span>Garantie de remplacement jusqu'au 2 juillet</li>
+                <li><span class="bx"></span>Annonce à retirer de vos sites d'emploi</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ph" data-a=".3" data-b=".53">
+            <div class="facture pop">
+              <div class="fh">
+                <span class="cab"><i></i>Votre cabinet</span>
+                <span class="ft"><b>FACTURE</b><small>Brouillon · à finaliser par vous</small></span>
+              </div>
+              <div class="to2">Pour <b>Valmont Logistique</b> · Mission responsable d'exploitation · Recrutement de Sophie Arnaud</div>
+              <table>
+                <thead><tr><th>Désignation</th><th class="n">Montant HT</th></tr></thead>
+                <tbody>
+                  <tr><td>Honoraires : 20 % de 58 000 €</td><td class="n">11 600,00 €</td></tr>
+                  <tr><td>Acompte déjà facturé</td><td class="n">− 3 450,00 €</td></tr>
+                </tbody>
+              </table>
+              <div class="tot">
+                <span>Total HT</span><span class="n">8 150,00 €</span>
+                <span>TVA 20 %</span><span class="n">1 630,00 €</span>
+                <span class="big2">Total TTC</span><span class="n big2">9 780,00 €</span>
+              </div>
+            </div>
+            <p class="note pop" style="--i:2">Prêt dans votre outil de facturation. Vous vérifiez et vous finalisez.</p>
+          </div>
+          <div class="ph grp" data-a=".53" data-b=".74">
+            <div class="prof"><span class="av2" style="background:#6a4cff">ML</span><span><b>Mehdi Laurent</b><small>Finaliste</small><p>Écarté sur l'expérience. À rappeler en priorité pour un poste de chef de quai.</p></span><span class="tg v">Appeler</span></div>
+            <div class="prof"><span class="av2" style="background:#ec5fa8">CD</span><span><b>Claire Dumont</b><small>Présentée au client</small><p>Le client a hésité sur la distance. À garder pour la prochaine mission de la région.</p></span><span class="tg v">Appeler</span></div>
+            <p class="note">Chacun avec le motif à lui donner.</p>
+          </div>
+          <div class="ph" data-a=".74">
+            <div class="win pop">
+              <div class="bar"><svg><use href="#r-bell"/></svg>Votre ATS · Rappels de suivi<span class="tg v">À valider</span></div>
+              <div class="body">
+                <div class="fld"><span>2 avril</span><b>Appeler Sophie : son premier mois</b></div>
+                <div class="fld"><span>2 avril</span><b>Appeler la DRH de Valmont</b></div>
+                <div class="fld"><span>2 juillet</span><b>Appeler Sophie : fin de la période d'essai</b></div>
+              </div>
+            </div>
+          </div>
+          <span class="fict-tag">Exemple fictif</span>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 4. Rendez-vous -->
+  <section id="rdv">
+    <div class="wrap">
+      <h2 class="big" style="font-size:clamp(40px,6vw,76px)">Voyons ce que Second <span class="ai">ferait dans votre cabinet.</span></h2>
+      <p class="lead">J'ai dirigé un cabinet de recrutement IT pendant quatre ans.</p>
+{partials_calendly}
+      <div class="who-line"><span>{person}, fondateur de {name}</span><span>·</span><a href="mailto:{email}">{email}</a><span>·</span><a href="tel:{phone_raw}">{phone}</a></div>
+    </div>
+  </section>
+</main>
+
+<p class="fict wrap" style="text-align:center;margin-bottom:0">Exemples fictifs, construits à partir d'une installation réelle dans un cabinet de recrutement de 4 personnes.</p>
+{partials_footer}
+
+<script src="/scenes.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+
+  // 1. « Second pour le recrutement » d'emblée, les cartes au premier défilement
+  var hero = document.querySelector('#ouverture .hero'), head = document.getElementById('headline'),
+      feedEl = document.getElementById('feed'), cue = document.getElementById('cue'), opened = false;
+  function placeHead(){ if (!opened) head.style.transform = 'translateY(' + ((feedEl.offsetHeight + 34) / 2).toFixed(1) + 'px)'; }
+  placeHead(); addEventListener('resize', placeHead);
+  function openHero(){
+    if (opened) return; opened = true;
+    hero.classList.add('open'); feedEl.classList.add('on'); cue.style.opacity = 0;
+    startFeed();
+  }
+  setTimeout(function(){ if (scrollY > 4) openHero(); }, 0);
+  addEventListener('scroll', function(){ if (scrollY > 4) openHero(); }, { passive: true });
+  addEventListener('wheel', function(e){ if (e.deltaY > 0) openHero(); }, { passive: true });
+  addEventListener('touchmove', openHero, { passive: true });
+
+  var FEED = [
+    ['b-teams', 'Compte rendu de l’entretien de Sophie Arnaud prêt', 'Dossier candidat en Word et PDF'],
+    ['r-ats', 'Checklist du brief Valmont Logistique prête', 'Cinq questions à poser jeudi'],
+    ['b-outlook', 'Trois relances clients dans vos brouillons', 'Rien n’est parti'],
+    ['r-job', 'Annonce et recherches booléennes prêtes', 'Responsable d’exploitation'],
+    ['b-memoire', 'Trois candidats déjà rencontrés pour ce poste', 'Avec la raison de chacun'],
+    ['r-fact', 'Facture de solde Valmont en brouillon', 'À finaliser par vous'],
+    ['b-gmail', 'Réponses aux candidats non retenus en brouillon', 'Selon l’étape atteinte']
+  ];
+  var fi = 0, live = [], heroVisible = true;
+  function layout(){ live.forEach(function(c, i){ c.style.opacity = 1 - i * 0.22; c.style.transform = 'translateY(' + (i * 72) + 'px) scale(' + (1 - i * 0.03) + ')'; }); }
+  function addCard(){
+    var d = FEED[fi % FEED.length]; fi++;
+    var c = document.createElement('div'); c.className = 'fcard';
+    c.innerHTML = '<svg><use href="#' + d[0] + '"/></svg><span><b>' + d[1] + '</b><small>Second · ' + d[2] + '</small></span><span class="ok"><svg><use href="#i-check"/></svg></span>';
+    c.style.opacity = 0; c.style.transform = 'translateY(-16px) scale(.97)';
+    feedEl.prepend(c); live.unshift(c);
+    requestAnimationFrame(function(){ requestAnimationFrame(layout); });
+    if (live.length > 3) { var old = live.pop(); old.style.opacity = 0; old.style.transform = 'translateY(216px) scale(.94)'; setTimeout(function(){ old.remove(); }, 650); }
+  }
+  function startFeed(){ addCard(); setTimeout(addCard, 180); setTimeout(addCard, 360); if (!reduce) setInterval(function(){ if (!document.hidden && heroVisible) addCard(); }, 2600); }
+  new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; }).observe(document.getElementById('ouverture'));
+
+  // 2. Tous les fils se tracent d'un coup dès que la section arrive
+  var hub = document.getElementById('hub'), wires = document.getElementById('wires'), svgW = wires.parentNode;
+  var srcs = hub.querySelectorAll('.srcb'), Y = [40, 163, 286, 410], wireMode = '', drawn = false;
+  function buildWires(){
+    var mob = innerWidth <= 900, mode = mob ? 'm' + hub.offsetWidth + 'x' + hub.offsetHeight : 'd';
+    if (mode === wireMode) return; wireMode = mode;
+    wires.innerHTML = '';
+    var h = hub.getBoundingClientRect(), c = hub.querySelector('.core').getBoundingClientRect();
+    if (mob) svgW.setAttribute('viewBox', '0 0 ' + h.width + ' ' + h.height); else svgW.setAttribute('viewBox', '0 0 1000 450');
+    srcs.forEach(function(s, i){
+      var left = s.classList.contains('l'), d;
+      if (mob) {
+        var r = s.getBoundingClientRect(), ex = (left ? r.right : r.left) - h.left, ey = r.top + r.height / 2 - h.top;
+        var sx = c.left + c.width / 2 - h.left, above = ey < c.top - h.top, sy = (above ? c.top : c.bottom) - h.top;
+        d = 'M' + sx + ' ' + sy + ' C ' + sx + ' ' + (sy + (ey - sy) * 0.75) + ', ' + ((sx + ex) / 2) + ' ' + ey + ', ' + ex + ' ' + ey;
+      } else {
+        var y = Y[i % 4], x0 = left ? 300 : 700, x1 = left ? 420 : 580;
+        d = 'M' + x1 + ' 225 C ' + (left ? 350 : 650) + ' 225, ' + (left ? 350 : 650) + ' ' + y + ', ' + x0 + ' ' + y;
+      }
+      var g = document.createElementNS('http://www.w3.org/2000/svg', 'path'); g.setAttribute('d', d); g.setAttribute('class', 'wire');
+      var u = document.createElementNS('http://www.w3.org/2000/svg', 'path'); u.setAttribute('d', d); u.setAttribute('class', 'pulse'); u.style.animationDelay = (-i * 0.3) + 's';
+      wires.appendChild(g); wires.appendChild(u);
+      var L = g.getTotalLength(); g.style.strokeDasharray = L; g.style.strokeDashoffset = drawn ? 0 : L;
+      g.style.transitionDelay = (i * 0.08) + 's';
+    });
+  }
+  function drawAll(){
+    if (drawn) return; drawn = true;
+    wires.querySelectorAll('.wire').forEach(function(p){ p.style.strokeDashoffset = 0; });
+    srcs.forEach(function(x, i){ setTimeout(function(){ x.classList.add('lit'); }, 700 + i * 80); });
+    setTimeout(function(){ hub.classList.add('live'); }, 1500);
+  }
+  buildWires(); addEventListener('resize', buildWires);
+  HailpScenes.on(document.getElementById('outils'), function(p){ buildWires(); if (p > 0.01 || reduce) drawAll(); });
+  new IntersectionObserver(function(es){ if (es[0].isIntersecting && es[0].intersectionRatio > 0.5) drawAll(); }, { threshold: [0.5] }).observe(hub);
+
+  // 3. La page des agents recule et s'efface, puis la première étape apparaît en fondu à sa place
+  var agIn = document.getElementById('agIn');
+  HailpScenes.on(document.getElementById('agents'), function(p){
+    var t = reduce ? 0 : clamp((p - 0.4) / 0.6, 0, 1);
+    agIn.style.opacity = (1 - t).toFixed(3);
+    agIn.style.transform = 'scale(' + (1 - 0.14 * t).toFixed(3) + ')';
+    agIn.style.pointerEvents = t > 0.5 ? 'none' : '';
+  });
+
+  // Les éléments d'un groupe arrivent l'un après l'autre
+  document.querySelectorAll('.grp').forEach(function(g){ [].forEach.call(g.children, function(c, i){ c.style.setProperty('--i', i); }); });
+
+  function topOf(el){ return el.getBoundingClientRect().top + scrollY; }
+  // Étapes : fondu d'entrée et de sortie, geste en cours à gauche, cartes qui reculent
+  var etapes = [].slice.call(document.querySelectorAll('.etape'));
+  etapes.forEach(function(sec){
+    var grid = sec.querySelector('.et-grid'), last = sec.classList.contains('last');
+    var lis = [].slice.call(sec.querySelectorAll('.temps li')), backs = sec.querySelectorAll('[data-back]');
+    HailpScenes.on(sec, function(p){
+      var fin = reduce ? 1 : clamp(p / 0.04, 0, 1), fout = (last || reduce) ? 0 : clamp((p - 0.94) / 0.06, 0, 1);
+      grid.style.opacity = (fin * (1 - fout)).toFixed(3);
+      grid.classList.toggle('off', fin * (1 - fout) < 0.5);
+      grid.style.transform = fout > 0 ? 'scale(' + (1 - 0.1 * fout).toFixed(3) + ')' : '';
+      lis.forEach(function(li, i){
+        if (!li._c) { li._c = 1; li.addEventListener('click', function(){ scrollTo(0, Math.round(topOf(sec) + (sec.offsetHeight - innerHeight) * (+li.getAttribute('data-t') + 0.02))); }); }
+        var a = +li.getAttribute('data-t'), b = i + 1 < lis.length ? +lis[i + 1].getAttribute('data-t') : 9;
+        var st = p < a ? 'fut' : (p < b ? 'cur' : 'past');
+        if (li.className !== st) li.className = st;
+      });
+      backs.forEach(function(el){ el.classList.toggle('back', p >= +el.getAttribute('data-back')); });
+    });
+  });
+
+  // Navigation : la pastille de l'étape en cours, et des liens qui atterrissent au bon endroit
+  var rail = document.getElementById('rail'), railLinks = rail.querySelectorAll('a[data-go^="e"]'), agents = document.getElementById('agents');
+  function go(id){
+    var el = document.getElementById(id); if (!el) return;
+    var y = topOf(el);
+    if (el.classList.contains('etape')) y += (el.offsetHeight - innerHeight) * 0.05;
+    else if (id === 'agents') y += 2;
+    scrollTo(0, Math.round(y));
+  }
+  document.querySelectorAll('[data-go]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); go(a.getAttribute('data-go')); }); });
+  function railUpdate(){
+    var y = scrollY + innerHeight / 2, start = topOf(agents) + innerHeight * 0.5, endEl = etapes[etapes.length - 1], end = topOf(endEl) + endEl.offsetHeight;
+    rail.classList.toggle('show', y > start && y < end);
+    var cur = -1;
+    etapes.forEach(function(s, i){ var t = topOf(s) + innerHeight; if (scrollY + 1 >= t - innerHeight) cur = i; });
+    railLinks.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+  }
+  addEventListener('scroll', railUpdate, { passive: true }); addEventListener('resize', railUpdate); railUpdate();
+
+  // Sans animation : tout est affiché d'emblée
+  if (reduce) { openHero(); document.querySelectorAll('.pop[data-a], .grp[data-a]').forEach(function(el){ el.classList.add('on'); }); }
+})();
+</script>
+</body>
+</html>

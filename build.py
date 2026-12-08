@@ -160,7 +160,8 @@ def page(c, tpl, active):
 
 PAGES = [("template.html", "index.html", "/"),
          ("template-cas.html", "cas-usage.html", "/cas-usage.html"),
-         ("template-memoire.html", "memoire.html", "/memoire.html")]
+         ("template-memoire.html", "memoire.html", "/memoire.html"),
+         ("template-recrutement.html", "cabinet-recrutement/index.html", "")]  # exemple complet, lié depuis Cas d'usage (noindex)
 
 
 def qr(c):
