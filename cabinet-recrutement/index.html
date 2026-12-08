@@ -30,25 +30,155 @@ document.documentElement.classList.add('js');
   .ai, .gv { padding: 0 .08em .12em 0; margin-right: -.08em; }
 
   /* 1. Ouverture */
-  #ouverture { height: 135vh; margin-top: -64px; }
+  #ouverture { height: 100vh; height: 100svh; margin-top: -64px; }
   .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 70px 18px 20px; }
-  .headline { will-change: transform; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-  .open .headline { transform: none !important; }
   .hero h1 { font-size: clamp(80px, 23vw, 300px); line-height: .95; font-weight: 800; letter-spacing: -.055em; }
   .hero .pour { font-size: clamp(30px, 6.2vw, 84px); line-height: 1.05; font-weight: 800; letter-spacing: -.045em; color: var(--ink); margin-top: .02em; }
   .cue { position: absolute; bottom: 26px; left: 50%; width: 22px; height: 36px; margin-left: -11px; border: 2px solid #c7c7cf; border-radius: 12px; transition: opacity .4s; }
   .cue i { position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #a1a1aa; animation: wheel 1.6s ease-in-out infinite; }
   @keyframes wheel { 50% { transform: translateY(8px); opacity: .3; } }
-  .feed { position: relative; width: min(460px, 92vw); height: 216px; margin-top: 34px; opacity: 0; transition: opacity .6s; }
-  .feed.on { opacity: 1; }
-  .fcard { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; text-align: left;
-           background: #fff; border-radius: 18px; padding: 12px 16px; box-shadow: 0 10px 30px rgba(40,40,90,.10);
-           transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s; will-change: transform, opacity; }
-  .fcard > svg { flex: none; width: 34px; height: 34px; }
-  .fcard b { display: block; font-size: 15px; color: var(--ink); line-height: 1.3; }
-  .fcard small { font-size: 13px; color: var(--muted); }
-  .fcard .ok { margin-left: auto; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e7f7ee; color: #1a9b55; display: grid; place-items: center; }
-  .fcard .ok svg { width: 12px; height: 12px; }
+
+
+  /* 1bis. Les bénéfices : le titre arrive en zoom puis remonte, ensuite un écran par bénéfice (texte à gauche, image à droite) */
+  #gain { height: 480vh; }
+  #gain .pin { display: flex; flex-direction: column; justify-content: center; }
+  .g-title { position: absolute; left: 0; right: 0; top: 104px; transition: opacity .25s; text-align: center; font-size: clamp(30px, 3.6vw, 52px); transform-origin: 50% 0; will-change: transform, opacity; z-index: 2; opacity: 0; }
+  .g-stage { position: relative; width: 100%; height: min(640px, 72vh); margin-top: 84px; }
+  .bs { position: absolute; inset: 0; display: grid; grid-template-columns: .72fr 1.28fr; gap: 56px; align-items: center;
+        opacity: 0; transform: translateY(50px); transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .bs.on { opacity: 1; transform: none; }
+  .bs h3 { font-size: clamp(34px, 3.9vw, 58px); line-height: 1.06; letter-spacing: -.045em; font-weight: 800; color: var(--ink); }
+  .bs h3 em, .rc h3 em { font-style: normal; background: linear-gradient(120deg, var(--ga), var(--gb)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .07em .1em 0; margin-right: -.07em; }
+  .bv { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .bs.on .grp > * { opacity: 1; transform: none; }
+  .bs .grp > * { transition-delay: calc(var(--i, 0) * 110ms + 200ms); }
+  .bs .doc.page { padding: 26px 30px; }
+  .bs .doc p.t { font-size: 16px; } .bs .doc .lab { font-size: 12px; margin-top: 14px; } .bs .doc h4.xl { font-size: 30px; }
+  .bs .win { box-shadow: 0 18px 44px rgba(40,40,90,.14); } .bs .fld { font-size: 16px; grid-template-columns: 170px 1fr; padding: 9px 0; } .bs .fld span { font-size: 14px; }
+  .bs .win .bar { font-size: 15px; padding: 12px 16px; }
+  .bs .win.tile { position: absolute; right: -18px; top: 0; width: 300px; transform: rotate(3deg); z-index: 2; }
+  .srcl { display: flex; gap: 10px; flex-wrap: wrap; }
+  .srcl span { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 8px 16px 8px 9px; font-size: 15px; font-weight: 650; color: var(--ink); box-shadow: 0 8px 20px rgba(40,40,90,.08); }
+  .srcl svg { width: 26px; height: 26px; }
+  .ats2 { position: relative; } .ats2 .win:first-child { margin-right: 18%; } .ats2 .w2 { margin: -70px 0 0 30%; position: relative; z-index: 2; box-shadow: 0 24px 54px rgba(40,40,90,.22); }
+  .dfan { position: relative; height: 100%; max-height: 560px; }
+  .md { position: absolute; top: 30px; width: 36%; bottom: 30px; overflow: hidden; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 18px 44px rgba(40,40,90,.15); text-align: left; }
+  .md:nth-child(1) { left: 0; } .md:nth-child(2) { left: 32%; top: 0; bottom: 60px; z-index: 2; } .md:nth-child(3) { right: 0; z-index: 3; }
+  .bs.on .dfan > .md:nth-child(1) { transform: rotate(-5deg); } .bs.on .dfan > .md:nth-child(3) { transform: rotate(5deg); }
+  .md .top { display: flex; align-items: center; justify-content: space-between; } .md .top svg { width: 32px; height: 32px; }
+  .md h4 { margin: 14px 0 8px; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+  .md p { font-size: 14px; line-height: 1.45; color: var(--ink); }
+  .md .lab { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6a3fe0; margin: 12px 0 4px; }
+  .md ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .md .fee { margin-top: 14px; } .md .fee b { font-size: 30px; color: var(--ink); letter-spacing: -.03em; } .md .fee span { display: block; font-size: 13px; color: var(--muted); }
+  .md .ln { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 8px 0; border-bottom: 1px solid #f0f0f4; color: var(--muted); } .md .ln b { color: var(--ink); white-space: nowrap; }
+  .md .ttc { margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--muted); } .md .ttc b { font-size: 22px; color: var(--ink); }
+  .mails { position: relative; } .mails > .win:first-child { margin-right: 14%; }
+  .ml { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #f0f0f4; }
+  .ml:last-child { border-bottom: 0; } .ml b { display: block; font-size: 15px; color: var(--ink); } .ml small { font-size: 13.5px; color: var(--muted); }
+  .ml .av2 { width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .mails .w2 { margin: -40px 0 0 34%; position: relative; z-index: 2; box-shadow: 0 24px 54px rgba(40,40,90,.22); } .mails .w2 .txt { font-size: 15px; line-height: 1.5; }
+  .rep2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; margin-top: 8px; }
+  .rep .bar2 { font-size: 14.5px; grid-template-columns: 110px 1fr 36px; } .rep .bar2 .tr { height: 14px; }
+  .rep .bar2 .tr i { background: linear-gradient(90deg, var(--ga), var(--gb)); }
+  .rep .box { border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; } .rep .box.ok { background: #eefaf3; } .rep .box.ko { background: #fff6ea; }
+  .rep .box .lab { margin-top: 0; } .rep .box.ko .lab { color: #b45309; } .rep .box.ok .lab { color: #1a9b55; } .rep .box li { font-size: 14px; }
+  .rep .box .bx { border-color: #f5c58a; }
+  .illus .fl { animation: flt 6s ease-in-out infinite; transform-box: fill-box; }
+  .illus .f2 { animation-duration: 5s; animation-delay: -1s; } .illus .f3 { animation-duration: 7s; animation-delay: -2.5s; } .illus .f4 { animation-duration: 5.5s; animation-delay: -3.5s; }
+
+  /* 1ter. Le résultat : deux moitiés sobres séparées par un filet */
+  #resultat { height: 240vh; }
+  #resultat .pin { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; }
+  .r-kick { text-align: center; font-size: clamp(48px, 7vw, 110px); line-height: 1; opacity: 0; transform: scale(.7); transition: opacity .7s, transform .9s cubic-bezier(.2,.8,.2,1); }
+  #resultat.in .r-kick { opacity: 1; transform: none; }
+  .r2 { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; row-gap: 40px; width: 100%; position: relative; }
+  .r2::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(20,20,40,.12); }
+  .r2 li { display: flex; align-items: flex-start; gap: 18px; font-size: clamp(26px, 2.8vw, 42px); line-height: 1.12; letter-spacing: -.035em; font-weight: 800; color: var(--ink);
+           opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .r2 li.on { opacity: 1; transform: none; }
+  .r2 .plus { flex: none; width: .9em; height: 1.12em; display: grid; place-items: center; font-size: 1em; }
+  .r2 .plus::before { content: "+"; font-size: 1.45em; line-height: 1; font-weight: 800; background: linear-gradient(135deg, var(--ga), var(--gb)); -webkit-background-clip: text; background-clip: text; color: transparent;
+                      display: block; transform: scale(.3) rotate(-90deg); transition: transform .7s cubic-bezier(.3,1.6,.5,1) .1s; }
+  .r2 .plus { color: transparent; font-size: 1em; overflow: visible; }
+  .r2 li.on .plus::before { transform: none; }
+  .r2 em { font-style: normal; background: linear-gradient(120deg, var(--ga), var(--gb)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .07em .1em 0; margin-right: -.07em; }
+  @media (prefers-reduced-motion: reduce) { .r2 li, .r-kick, .r2 .plus::before { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 900px) {
+    .g-title { top: 80px; }
+    .g-stage { height: calc(100svh - 190px); margin-top: 110px; }
+    .bs { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 14px; align-items: start; }
+    .bs h3 { font-size: clamp(24px, 7vw, 32px); }
+    .bv { justify-content: flex-start; gap: 10px; overflow: hidden; }
+    .bs .doc.page { padding: 14px 16px; } .bs .doc h4.xl { font-size: 20px; } .bs .doc p.t { font-size: 14px; }
+    .bs .doc.page .lab:nth-of-type(n+3), .bs .doc.page .lab:nth-of-type(n+3) + p { display: none; }
+    .bs .win.tile { width: 220px; top: auto; bottom: 4%; right: 0; }
+    .bs .fld { font-size: 14px; grid-template-columns: 110px 1fr; padding: 6px 0; }
+    .ats2 .win:first-child, .mails > .win:first-child { margin-right: 0; } .ats2 .w2, .mails .w2 { display: none; }
+    .srcl span { font-size: 13px; padding: 6px 12px 6px 7px; } .srcl svg { width: 22px; height: 22px; }
+    .dfan { height: 380px; } .md { width: 58%; padding: 14px; } .md:nth-child(2) { left: 21%; } .md h4 { font-size: 16px; } .md p, .md ul { font-size: 13px; }
+    .rep2 { grid-template-columns: 1fr; } .rep .grp { display: none; }
+    .r2 { grid-template-columns: 1fr; row-gap: 18px; } .r2::before { display: none; } .r2 li { font-size: 24px; }
+    #resultat .pin { gap: 30px; }
+  }
+
+  /* 1quater. La personnalisation, reprise de l'accueil */
+  .arm-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; text-align: left; position: relative; }
+  .arm .arm-grid h2 { font-size: clamp(36px, 5vw, 66px); }
+  .arm .arm-grid .roller { justify-items: start; }
+  .arm .arm-grid .lead { margin: 22px 0 0; font-size: 20px; }
+  .arm .arm-grid .engines { justify-content: flex-start; }
+  .arm .arm-grid .cta { justify-content: flex-start; }
+  .benefit { margin-top: 20px; font-size: 18px; font-weight: 600; color: var(--ink); max-width: 520px; }
+  .arm-list { position: relative; }
+  .pstage { position: relative; height: min(430px, 52vh); }
+  .pslide { position: absolute; inset: 0; display: flex; flex-direction: column; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.95);
+            border-radius: 28px; box-shadow: 0 24px 60px rgba(60,50,160,.12); overflow: hidden; opacity: 0; transform: translateY(24px) scale(.97);
+            transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .pslide.on { opacity: 1; transform: none; }
+  .pslide.gone { opacity: 0; transform: translateY(-60px) scale(.6); }
+  .pviz { flex: 1; min-height: 0; display: grid; place-items: center; padding: 10px 10px 0; }
+  .illus { width: 100%; height: 100%; max-height: 260px; overflow: visible; }
+  .illus .fl { animation: flt 6s ease-in-out infinite; transform-box: fill-box; }
+  .illus .f2 { animation-duration: 5s; animation-delay: -1s; } .illus .f3 { animation-duration: 7s; animation-delay: -2.5s; } .illus .f4 { animation-duration: 5.5s; animation-delay: -3.5s; }
+  @keyframes flt { 50% { transform: translateY(-6px); } }
+  .ptxt { padding: 4px 28px 26px; }
+  .ptxt h3 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  .ptxt p { font-size: 17px; line-height: 1.5; margin-top: 6px; letter-spacing: normal; }
+  .pchips { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .pchip { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #a1a1b2; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.8);
+           border-radius: 14px; padding: 8px 10px; letter-spacing: normal; transition: color .4s, background .4s, transform .4s, box-shadow .4s; }
+  .pchip svg { flex: none; width: 18px; height: 18px; }
+  .pchip.done { color: var(--ink); background: #fff; box-shadow: 0 6px 16px rgba(40,40,90,.08); }
+  .pchip.done svg { color: #6a4cff; }
+  .pchip { font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; color: var(--body); background: rgba(255,255,255,.75); }
+  .pchip svg { color: #6a4cff; }
+  .pchip:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(40,40,90,.10); }
+  .pchip.done { color: #fff; background: var(--grad); box-shadow: 0 8px 22px rgba(80,90,255,.28); }
+  .pchip.done svg { color: #fff; }
+  .phint { font-size: 13px; color: var(--muted); margin: 14px 2px 0; text-align: left; }
+  .pslide.gone { opacity: 0; transform: translateY(14px) scale(.98); }
+  .arm { position: relative; text-align: center; overflow: hidden; padding: 80px 0 30px; display: flex; flex-direction: column; justify-content: center; }
+  .arm h2 { font-size: clamp(40px, 7vw, 92px); line-height: 1.03; letter-spacing: -.045em; position: relative; }
+                 background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+  .arm .lead { margin: 26px auto 0; position: relative; font-size: 21px; }
+  .arm .lead b { color: var(--ink); }
+  .engines { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; position: relative; }
+  .engines span { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px;
+                  padding: 9px 18px 9px 12px; font-size: 17px; font-weight: 650; color: var(--ink); box-shadow: 0 6px 18px rgba(40,40,90,.08); }
+  .engines svg { width: 26px; height: 26px; }
+  .arm .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; position: relative; }
+  .mesh { position: absolute; inset: -25%; pointer-events: none; opacity: .55; will-change: transform; animation: drift 30s ease-in-out infinite alternate;
+          background: radial-gradient(circle at 15% 25%, rgba(142,197,255,.9), rgba(142,197,255,0) 32%),
+                      radial-gradient(circle at 82% 22%, rgba(185,168,255,.8), rgba(185,168,255,0) 32%),
+                      radial-gradient(circle at 75% 78%, rgba(245,184,228,.7), rgba(245,184,228,0) 34%),
+                      radial-gradient(circle at 22% 80%, rgba(255,214,168,.65), rgba(255,214,168,0) 32%); }
+  @keyframes drift { to { transform: translate(4%, -3%) rotate(6deg); } }
+  #perso { height: 150vh; }
+  #perso .arm.full { height: 100%; min-height: 0; padding-top: 70px; }
+  @media (max-width: 900px) { #perso { height: auto; } #perso .pin { position: static; height: auto; overflow: visible; } #perso .arm.full { min-height: 100svh; } }
+  .full { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 
   /* 2. Branché sur vos outils */
   #outils { height: 160vh; }
@@ -87,45 +217,38 @@ document.documentElement.classList.add('js');
   }
 
   /* 3. Des agents à chaque étape d'une mission : une page qui recule ensuite */
-  #agents { height: 200vh; }
+  #agents { height: 170vh; }
   #agents .pin { display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 50px; }
   .ag-in { width: 100%; will-change: transform, opacity; transform-origin: 50% 40%; }
-  #agents .big { font-size: clamp(40px, 6.2vw, 88px); line-height: 1.04; }
-  #agents .sub { font-size: clamp(19px, 2.2vw, 28px); color: var(--body); font-weight: 600; }
-  .tour { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; max-width: 1000px; margin: 36px auto 0; }
-  .tour a { display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(40,40,90,.08);
+  #agents .big { font-size: clamp(56px, 9vw, 140px); line-height: 1; }
+  #agents .sub { font-size: clamp(22px, 2.9vw, 38px); color: var(--body); font-weight: 650; margin-top: 10px; }
+  .ag-door { position: absolute; inset: 0; perspective: 1600px; }
+  .ag-door .leaf { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 50px; will-change: transform, opacity; }
+  .ag-door .leaf.L { clip-path: inset(0 50% 0 0); transform-origin: left center; }
+  .ag-door .leaf.R { clip-path: inset(0 0 0 50%); transform-origin: right center; }
             text-align: left; color: var(--ink); transition: transform .25s, box-shadow .25s; }
-  .tour a:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(40,40,90,.12); }
-  .tour .ill { height: 86px; display: grid; place-items: center; background: #f5f5f8; }
-  .tour .ill svg { width: 130px; height: 80px; overflow: visible; }
-  .tour .lb { display: flex; align-items: center; gap: 10px; padding: 11px 14px 13px; font-size: 15px; font-weight: 650; line-height: 1.25; }
-  .tour .lb span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 12.5px; font-weight: 700; background: #1d1d1f; }
   .fl { animation: flt 6s ease-in-out infinite; transform-box: fill-box; }
   .f2 { animation-duration: 5s; animation-delay: -1s; } .f3 { animation-duration: 7s; animation-delay: -2.5s; }
   @keyframes flt { 50% { transform: translateY(-4px); } }
   @media (max-width: 900px) {
     #agents .pin { padding-top: 60px; }
-    .tour { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; }
-    .tour a { flex-direction: row; align-items: center; border-radius: 16px; }
-    .tour .ill { height: 50px; width: 54px; flex: none; }
-    .tour .ill svg { width: 62px; height: 40px; }
-    .tour .lb { padding: 6px 8px 6px 4px; font-size: 13px; gap: 0; } .tour .lb span { display: none; }
-    #agents .big { font-size: clamp(32px, 9.6vw, 44px); } #agents .sub { font-size: 16px; }
+              #agents .big { font-size: clamp(32px, 9.6vw, 44px); } #agents .sub { font-size: 16px; }
   }
 
-  /* Une étape = un écran épinglé qui apparaît en fondu et recule en partant */
-  .etape { margin-top: -100vh; margin-top: -100svh; }
+  /* Une étape = un écran épinglé. En partant, elle s'ouvre comme une porte et la suivante arrive derrière */
+  .etape { margin-top: -140vh; margin-top: -140svh; }
   .etape .pin { display: flex; align-items: center; padding-top: 64px; }
   /* Les étapes se recouvrent : seule celle qui est affichée reçoit les clics */
   .etape, .etape .pin { pointer-events: none; }
   .et-grid:not(.off) .temps li, .et-grid:not(.off) .scene, .et-grid:not(.off) .tnext { pointer-events: auto; }
   .scene { cursor: pointer; }
-  .snap { position: absolute; left: 0; top: 45vh; width: 1px; height: 1px; }
   .tnext { display: none; }
-  .et-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; width: 100%; opacity: 0; will-change: opacity, transform; }
+  .et-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; width: 100%; opacity: 0; will-change: opacity, transform; perspective: 1600px; }
+  .et-txt, .sc-col { will-change: transform, opacity; }
   .et-grid.rev { grid-template-columns: 1.2fr .8fr; }
   .et-grid.rev .et-txt { order: 2; }
   .et-txt { align-self: center; }
+  .et-txt h2 em { font-style: normal; background: linear-gradient(120deg, var(--ga), var(--gb)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .07em .1em 0; margin-right: -.07em; }
   .et-txt h2 { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.05; letter-spacing: -.04em; font-weight: 800; color: var(--ink); }
   .temps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 6px; }
   .et-hint { margin-top: 12px; font-size: 13px; color: var(--muted); }
@@ -137,12 +260,25 @@ document.documentElement.classList.add('js');
   .temps li.past::before { background: #1a9b55; border-color: #1a9b55; box-shadow: inset 0 0 0 3px #fff; }
   .temps li.cur { background: #fff; box-shadow: 0 10px 28px rgba(40,40,90,.10); font-weight: 800; }
   .temps li.cur::before { border-color: transparent; background: linear-gradient(135deg, var(--ga), var(--gb)); }
+  /* Le geste suivant appelle le clic : un halo qui pulse autour de son rond */
+  .temps li.cur + li.fut::before { border-color: var(--ga); background: color-mix(in srgb, var(--ga) 22%, #fff); animation: nxdot 1.3s ease-out infinite; }
+  .temps li.cur + li.fut span { color: color-mix(in srgb, var(--ga) 55%, var(--ink)); }
+  @keyframes nxdot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ga) 75%, transparent); transform: scale(1); }
+                     25% { transform: scale(1.18); }
+                     70%, 100% { box-shadow: 0 0 0 13px color-mix(in srgb, var(--ga) 0%, transparent); transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .temps li.cur + li.fut::before { animation: none; } }
   .temps li.cur span { background: linear-gradient(120deg, var(--ga), var(--gb)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   @keyframes curIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   .sc-col { display: flex; flex-direction: column; gap: 12px; }
-  .sec-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; background: #15151f; color: #fff; border-radius: 999px; padding: 6px 14px 6px 7px; font-size: 13.5px; font-weight: 600; }
-  .sec-pill svg { width: 22px; height: 22px; }
-  .sec-pill em { font-style: normal; color: #b9a8ff; }
+  .sec-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(120deg, var(--ga), var(--gb)); color: #fff;
+              border-radius: 999px; padding: 6px 16px 6px 6px; font-size: 15px; font-weight: 600; box-shadow: 0 10px 26px color-mix(in srgb, var(--gb) 32%, transparent); }
+  .sec-pill .lg { width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .sec-pill svg { width: 20px; height: 20px; }
+  .sec-pill b { font-weight: 800; }
+  .sec-pill .sep { width: 1px; height: 16px; background: rgba(255,255,255,.5); }
+  .sec-pill em { font-style: normal; font-weight: 800; }
+  .sec-pill .live { width: 8px; height: 8px; border-radius: 50%; background: #fff; margin-left: 2px; animation: live 1.6s ease-in-out infinite; }
+  @keyframes live { 50% { opacity: .35; } }
   .scene { position: relative; height: min(520px, 72vh); border-radius: 32px; overflow: hidden; box-shadow: 0 24px 60px rgba(60,50,160,.12); border: 1px solid rgba(255,255,255,.9);
            background: radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--ga) 16%, #fff), transparent 55%), radial-gradient(circle at 90% 90%, color-mix(in srgb, var(--gb) 16%, #fff), transparent 55%), #f3f4fb; }
   .ph { position: absolute; inset: 0; padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
@@ -277,8 +413,10 @@ document.documentElement.classList.add('js');
     .et-txt h2 { flex: 1 0 100%; }
     .tnext { display: inline-flex; align-items: center; gap: 6px; border: 0; background: #1d1d1f; color: #fff; font: inherit; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
     .tnext[hidden] { display: none; }
+    .tnext { animation: nxbtn 1.3s ease-out infinite; }
+    @keyframes nxbtn { 0% { box-shadow: 0 0 0 0 rgba(29,29,31,.5); } 70%, 100% { box-shadow: 0 0 0 12px rgba(29,29,31,0); } }
     .sc-col { gap: 8px; }
-    .sec-pill { font-size: 12px; padding: 4px 11px 4px 5px; } .sec-pill svg { width: 18px; height: 18px; }
+    .sec-pill { font-size: 12.5px; gap: 7px; padding: 4px 12px 4px 4px; } .sec-pill .lg { width: 24px; height: 24px; } .sec-pill svg { width: 16px; height: 16px; }
     .scene { height: calc(100svh - 300px); min-height: 360px; border-radius: 24px; }
     .ph { padding: 14px; gap: 9px; }
     .ask { font-size: 13.5px; padding: 9px 13px; }
@@ -298,31 +436,49 @@ document.documentElement.classList.add('js');
     .hide-m { display: none !important; }
   }
 
-  /* Navigation dans les étapes */
-  .rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 45; display: flex; flex-direction: column; gap: 8px; align-items: center;
-          opacity: 0; pointer-events: none; transition: opacity .3s; }
+  /* Navigation dans les étapes : une barre bien visible, l'étape en cours nommée, la suivante qui appelle */
+  .rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 45; display: flex; flex-direction: column; gap: 7px; align-items: center;
+          padding: 8px; border-radius: 999px; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+          box-shadow: 0 10px 30px rgba(40,40,90,.14), 0 0 0 1px rgba(20,20,40,.05); opacity: 0; pointer-events: none; transition: opacity .3s; }
   .rail.show { opacity: 1; pointer-events: auto; }
-  .rail a { position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--muted);
-            font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(40,40,90,.12); transition: transform .2s, background .3s, color .3s; }
-  .rail a:hover { text-decoration: none; transform: scale(1.08); }
-  .rail a.on { background: linear-gradient(135deg, var(--ga), var(--gb)); color: #fff; }
-  .rail a .lbl { position: absolute; right: 40px; white-space: nowrap; background: #15151f; color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s; }
-  .rail a:hover .lbl { opacity: 1; }
-  .rail a.up svg { width: 14px; height: 14px; transform: rotate(-90deg); }
+  .rail a { position: relative; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #f0f0f6; color: var(--ink);
+            font-size: 13px; font-weight: 750; transition: transform .2s, background .3s, color .3s; }
+  .rail a:hover { text-decoration: none; transform: scale(1.1); background: #e6e6f0; }
+  .rail a.on { background: linear-gradient(135deg, var(--ga), var(--gb)); color: #fff; transform: scale(1.12); }
+  .rail a .lbl { position: absolute; right: 46px; white-space: nowrap; background: #fff; color: var(--ink); font-size: 13px; font-weight: 650; padding: 6px 12px; border-radius: 999px;
+                 box-shadow: 0 6px 18px rgba(40,40,90,.12); opacity: 0; transform: translateX(6px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .rail a.on .lbl { background: #15151f; color: #fff; }
+  .rail a.on .lbl, .rail:hover .lbl { opacity: 1; transform: none; }
+  .rail a.up { background: transparent; color: var(--muted); }
+  .rail a.up svg { width: 15px; height: 15px; transform: rotate(-90deg); }
   @media (max-width: 900px) {
     .rail { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); flex-direction: row; gap: 5px; background: rgba(255,255,255,.92); padding: 5px; border-radius: 999px; box-shadow: 0 6px 20px rgba(40,40,90,.14); }
-    .rail a { width: 27px; height: 27px; font-size: 11px; box-shadow: none; background: #f2f2f7; }
+    .rail a { width: 28px; height: 28px; font-size: 11.5px; }
+    .rail a.on { transform: none; }
     .rail a .lbl { display: none; }
   }
 
   /* 4. Rendez-vous */
-  #rdv { padding: 110px 0 100px; text-align: center; position: relative; background: #fbfbfd; }
-  #rdv .lead { margin-left: auto; margin-right: auto; }
+  /* Fin : la phrase arrive mot à mot sur un écran à elle, puis le calendrier monte */
+  #rdv { padding: 0 0 100px; text-align: center; position: relative; background: #fbfbfd; }
+  .rdv-hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 80px 20px 40px; }
+  #rdv .rdv-t { font-size: clamp(44px, 7.4vw, 108px); line-height: 1.02; max-width: 15ch; margin: 0 auto; }
+  .rdv-t .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(8px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1), filter .7s; transition-delay: calc(var(--i) * 140ms); }
+  .rdv-hero.in .rdv-t .w { opacity: 1; transform: none; filter: none; }
+  .rdv-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 650; color: var(--body); opacity: 0; transition: opacity .6s 1s; }
+  .rdv-cue:hover { text-decoration: none; color: var(--ink); }
+  .rdv-cue svg { width: 18px; height: 18px; transform: rotate(90deg); animation: cue 1.6s ease-in-out infinite; }
+  @keyframes cue { 50% { translate: 0 6px; } }
+  .rdv-hero.in .rdv-cue { opacity: 1; }
+  .rdv-cal { opacity: 0; transform: translateY(60px); transition: opacity .8s, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .rdv-cal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rdv-t .w, .rdv-cue, .rdv-cal { opacity: 1; transform: none; filter: none; transition: none; } .rdv-cue svg { animation: none; } }
   footer .fict { margin: 0; }
 </style>
 </head>
 <body>
 <div class="bgmesh" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="p-proc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol><symbol id="p-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="p-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l2.5 2"/></symbol><symbol id="p-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></symbol><symbol id="p-mem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 8l3 8M16 8l-3 8M8.2 7h7.6"/></symbol><symbol id="p-ton" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="p-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38bdf8"/><stop offset=".35" stop-color="#a78bfa"/><stop offset=".65" stop-color="#f472b6"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
   <symbol id="logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="url(#lg)" stroke-width="6" stroke-dasharray="12.3 5" stroke-dashoffset="6"/></symbol>
@@ -360,6 +516,7 @@ document.documentElement.classList.add('js');
   <linearGradient id="gK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0ea"/><stop offset="1" stop-color="#ec5fa8"/></linearGradient>
   <linearGradient id="gY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe8b0"/><stop offset="1" stop-color="#f6a623"/></linearGradient>
   <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0d6"/><stop offset="1" stop-color="#14a06a"/></linearGradient>
+  <radialGradient id="gGlow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#d9ceff" stop-opacity=".9"/><stop offset=".6" stop-color="#dbe9ff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0fb"/></linearGradient>
   <filter id="fS" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#3b2a9a" flood-opacity=".2"/></filter>
 </defs>
@@ -377,14 +534,14 @@ document.documentElement.classList.add('js');
 <div class="nav-shell">
   <div class="nav">
     <a class="brand" href="/" aria-label="Hailp, accueil"><svg class="brand-icon"><use href="#logo"/></svg><span>H<span class="ai">ai</span>lp</span></a>
-    <nav class="menu" id="menu" aria-label="Navigation"><a href="/">Second</a><a href="/cas-usage.html" class="on">Cas d'usage</a><a href="/memoire.html">La mémoire</a><a href="#rdv" data-go="rdv">Rendez-vous</a></nav>
-    <a class="btn btn-primary btn-sm" href="#rdv" data-go="rdv">Prendre rendez-vous <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
+    <nav class="menu" id="menu" aria-label="Navigation"><a href="/">Second</a><a href="/cas-usage.html" class="on">Cas d'usage</a><a href="/memoire.html">La mémoire</a><a href="#rdv-cal" data-go="rdv-cal">Rendez-vous</a></nav>
+    <a class="btn btn-primary btn-sm" href="#rdv-cal" data-go="rdv-cal">Prendre rendez-vous <span class="arr"><svg width="14" height="14"><use href="#i-arrow"/></svg></span></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </div>
 
 <nav class="rail" id="rail" aria-label="Aller à une étape">
-  <a class="up" href="#agents" data-go="agents"><svg><use href="#i-arrow"/></svg><span class="lbl">Toutes les étapes</span></a>
+  <a class="up" href="#agents" data-go="agents"><svg><use href="#i-arrow"/></svg><span class="lbl">Second en action</span></a>
   <a href="#e1" data-go="e1" style="--ga:#0090ff;--gb:#7a5cff">1<span class="lbl">Nouvelle mission</span></a>
   <a href="#e2" data-go="e2" style="--ga:#db2777;--gb:#ea580c">2<span class="lbl">Kit de démarrage</span></a>
   <a href="#e3" data-go="e3" style="--ga:#0284c7;--gb:#059669">3<span class="lbl">Sourcing</span></a>
@@ -404,9 +561,217 @@ document.documentElement.classList.add('js');
         <h1 class="ai">Second</h1>
         <p class="pour">pour le <span class="gv">recrutement</span></p>
       </div>
-      <div class="feed" id="feed" aria-hidden="true"></div>
       <div class="cue" id="cue" aria-hidden="true"><i></i></div>
     </div>
+  </section>
+
+  <!-- 1bis. Ce que vous y gagnez : un écran par bénéfice -->
+  <section class="stack" id="gain" data-scene aria-label="Ce que vous y gagnez">
+    <div class="pin">
+      <h2 class="big g-title" id="gTitle">Imaginez une semaine où…</h2>
+      <div class="wrap g-stage">
+      <div class="bs" data-a="0.100" data-b="0.280" style="--ga:#6366f1;--gb:#ec4899">
+        <h3>Vos <em>comptes rendus d'entretien</em> se préparent seuls.</h3>
+        <div class="bv">
+          <div class="doc page grp">
+            <div class="top"><svg><use href="#r-doc"/></svg>Compte rendu d'entretien<span class="tg">Prêt</span></div>
+            <h4 class="xl">Sophie Arnaud · Responsable d'exploitation</h4>
+            <div class="lab">Motivation</div><p class="t">Elle veut prendre la tête d'un site complet et retrouver un projet d'ouverture.</p>
+            <div class="lab">Parcours</div><p class="t">Huit ans en entrepôt. Responsable de quai depuis 2021, 18 personnes encadrées.</p>
+            <div class="lab">Points forts</div><p class="t">L'ouverture d'un site en 2023. Une équipe stable et des indicateurs tenus.</p>
+            <div class="lab">À creuser</div><p class="t">Elle n'a pas encore piloté la préparation de commandes.</p>
+            <div class="lab">Prétentions et disponibilité</div><p class="t">58 k€ + prime. Préavis de 2 mois.</p>
+          </div>
+          <div class="win tile"><div class="bar"><svg><use href="#b-teams"/></svg>Entretien terminé<span class="tg b">42 min</span></div></div>
+        </div>
+      </div>
+      <div class="bs" data-a="0.280" data-b="0.460" style="--ga:#0090ff;--gb:#7a5cff">
+        <h3>Votre <em>ATS</em> se remplit tout seul.</h3>
+        <div class="bv">
+          <div class="srcl grp">
+            <span><svg><use href="#b-outlook"/></svg>Mail du client</span>
+            <span><svg><use href="#b-teams"/></svg>Entretien</span>
+            <span><svg><use href="#r-cv"/></svg>CV reçu</span>
+            <span><svg><use href="#b-gcal"/></svg>Agenda</span>
+          </div>
+          <div class="ats2">
+            <div class="win">
+              <div class="bar"><svg><use href="#r-ats"/></svg>Votre ATS · Sophie Arnaud<span class="tg">À jour</span></div>
+              <div class="body grp">
+                <div class="fld"><span>Étape</span><b class="new">Présentée au client</b></div>
+                <div class="fld"><span>Prétentions</span><b class="new">58 k€ + prime</b></div>
+                <div class="fld"><span>Disponibilité</span><b class="new">Préavis de 2 mois</b></div>
+                <div class="fld"><span>Mobilité</span><b class="new">Jusqu'à 45 min du site</b></div>
+                <div class="fld"><span>Historique</span><b class="new">Compte rendu joint</b></div>
+              </div>
+            </div>
+            <div class="win w2">
+              <div class="bar"><svg><use href="#r-ats"/></svg>Votre ATS · Valmont Logistique<span class="tg">À jour</span></div>
+              <div class="body grp">
+                <div class="fld"><span>Mission</span><b class="new">Responsable d'exploitation</b></div>
+                <div class="fld"><span>Dernier échange</span><b class="new">Mail de la DRH</b></div>
+                <div class="fld"><span>Candidats présentés</span><b class="new">Sophie Arnaud</b></div>
+                <div class="fld"><span>Prochaine étape</span><b class="new">Retour du client dans 5 jours</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bs" data-a="0.460" data-b="0.640" style="--ga:#db2777;--gb:#ea580c">
+        <h3>Vos <em>documents</em> se préparent seuls.</h3>
+        <div class="bv">
+          <div class="dfan grp">
+            <div class="md">
+              <div class="top"><svg><use href="#r-doc"/></svg><span class="tg">Prête</span></div>
+              <h4>Proposition commerciale</h4>
+              <div class="lab">Le poste</div><p>Responsable d'exploitation pour le nouvel entrepôt. 25 personnes à encadrer.</p>
+              <div class="lab">Notre méthode</div><p>Chasse ciblée sur les profils qui ont déjà ouvert un site.</p>
+              <div class="fee"><b>20 %</b><span>du salaire annuel brut, dont 30 % d'acompte</span></div>
+            </div>
+            <div class="md">
+              <div class="top"><svg><use href="#r-job"/></svg><span class="tg">Prête</span></div>
+              <h4>Responsable d'exploitation logistique (H/F)</h4>
+              <p>Notre client ouvre un nouvel entrepôt en 2027. Vous prenez la tête d'une équipe de 25 personnes, en journée.</p>
+              <div class="lab">Vos missions</div>
+              <ul><li>Piloter la réception, le stockage et la préparation</li><li>Animer les chefs d'équipe</li></ul>
+            </div>
+            <div class="md">
+              <div class="top"><svg><use href="#r-fact"/></svg><span class="tg v">Brouillon</span></div>
+              <h4>Facture</h4>
+              <p>Valmont Logistique · Recrutement de Sophie Arnaud</p>
+              <div class="ln"><span>Honoraires</span><b>11 600,00 €</b></div>
+              <div class="ln"><span>Acompte déjà facturé</span><b>− 3 450,00 €</b></div>
+              <div class="ln"><span>Total HT</span><b>8 150,00 €</b></div>
+              <div class="ttc"><span>Total TTC</span><b>9 780,00 €</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bs" data-a="0.640" data-b="0.820" style="--ga:#0284c7;--gb:#059669">
+        <h3>Aucun candidat ne reste <em>sans nouvelles</em>.<br>Aucun client ne reste <em>sans relance</em>.</h3>
+        <div class="bv">
+          <div class="mails">
+            <div class="win">
+              <div class="bar"><svg><use href="#b-outlook"/></svg>Outlook · Brouillons prêts<span class="tg b">À relire</span></div>
+              <div class="body grp"><div class="ml"><span class="av2" style="background:#0284c7">NB</span><span><b>Nadia Benali</b><small>Suite à votre candidature</small></span><span class="tg b">Candidat</span></div><div class="ml"><span class="av2" style="background:#059669">JM</span><span><b>Julien Morel</b><small>Suite à notre entretien</small></span><span class="tg b">Candidat</span></div><div class="ml"><span class="av2" style="background:#0a7cff">VL</span><span><b>DRH · Valmont Logistique</b><small>Re : Candidature de Sophie Arnaud</small></span><span class="tg v">Client</span></div><div class="ml"><span class="av2" style="background:#6a4cff">GD</span><span><b>Groupe Dalbert</b><small>Notre proposition commerciale</small></span><span class="tg v">Client</span></div><div class="ml"><span class="av2" style="background:#ec5fa8">SM</span><span><b>Sotrima</b><small>Les deux candidats présentés</small></span><span class="tg v">Client</span></div></div>
+            </div>
+            <div class="win mail w2">
+              <div class="bar"><svg><use href="#b-outlook"/></svg>Brouillon · Nadia Benali</div>
+              <div class="body"><p class="txt">Bonjour Nadia, je reviens vers vous après le retour de notre client. Il a retenu une autre candidature, plus proche du site. Je vous appelle demain pour en parler.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bs" data-a="0.820" data-b="1.010" style="--ga:#db2777;--gb:#ea580c">
+        <h3>Le <em>reporting client</em> est automatisé.</h3>
+        <div class="bv">
+          <div class="doc page rep">
+            <div class="top"><svg><use href="#r-doc"/></svg>Point de la semaine · Valmont Logistique<span class="tg">Prêt</span></div>
+            <div class="rep2">
+              <div>
+                <h4>Ce que la mission a produit</h4>
+                <div class="bars grp">
+                  <div class="bar2"><span>Approchés</span><span class="tr"><i style="width:100%"></i></span><em>72</em></div>
+                  <div class="bar2"><span>Réponses</span><span class="tr"><i style="width:44%"></i></span><em>32</em></div>
+                  <div class="bar2"><span>Préqualifiés</span><span class="tr"><i style="width:22%"></i></span><em>16</em></div>
+                  <div class="bar2"><span>Entretiens</span><span class="tr"><i style="width:6%"></i></span><em>4</em></div>
+                  <div class="bar2"><span>Présentés</span><span class="tr"><i style="width:3%"></i></span><em>2</em></div>
+                </div>
+              </div>
+              <div class="grp">
+                <div class="box ok"><div class="lab">Ce qui attire</div><ul><li><span class="ck"></span>Le nouvel entrepôt · 9</li><li><span class="ck"></span>Un poste à responsabilité large · 7</li><li><span class="ck"></span>Le travail en journée · 5</li></ul></div>
+                <div class="box ko"><div class="lab">Ce qui bloque</div><ul><li><span class="bx"></span>La localisation · 6</li><li><span class="bx"></span>Le salaire sous le poste actuel · 4</li><li><span class="bx"></span>Pas d'expérience d'ouverture · 3</li></ul></div>
+              </div>
+            </div>
+            <div class="lab">Notre lecture</div>
+            <p class="t">Le message fonctionne : près d'une personne sur deux répond. La localisation freine. Pour avoir plus de finalistes, il faut élargir le vivier.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1ter. Le résultat : un écran figé, deux moitiés, les « + » arrivent au défilement -->
+  <section class="stack" id="resultat" data-scene aria-label="Le résultat">
+    <div class="pin">
+      <h2 class="big r-kick"><span class="ai">Second</span>, c'est</h2>
+      <ul class="wrap r2">
+        <li data-a="0.12" style="--ga:#0090ff;--gb:#7a5cff"><span class="plus" aria-hidden="true"></span><span>de temps avec vos <em>clients et vos candidats</em></span></li>
+        <li data-a="0.52" style="--ga:#059669;--gb:#0284c7"><span class="plus" aria-hidden="true"></span><span>de <em>missions</em> menées de front</span></li>
+        <li data-a="0.32" style="--ga:#0090ff;--gb:#7a5cff"><span class="plus" aria-hidden="true"></span><span>de <em>qualité</em> dans votre suivi</span></li>
+        <li data-a="0.72" style="--ga:#059669;--gb:#0284c7"><span class="plus" aria-hidden="true"></span><span>de <em>placements facturés</em></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stack" id="perso" data-scene style="padding:0">
+   <div class="pin"><div class="arm full">
+    <div class="mesh" aria-hidden="true"></div>
+    <div class="wrap arm-grid">
+      <div class="arm-txt">
+        <h2>Personnalisons l'IA pour <span class="ai">votre cabinet.</span></h2>
+        <p class="lead"><b>Second n'est pas un logiciel de plus.</b> C'est le paramétrage avancé de l'IA que vous utilisez déjà.</p>
+        <div class="engines" aria-label="Fonctionne avec Claude, ChatGPT et Mistral">
+          <span><svg><use href="#b-claude"/></svg>Claude</span>
+          <span><svg><use href="#b-openai"/></svg>ChatGPT</span>
+          <span><svg><use href="#b-mistral"/></svg>Mistral</span>
+        </div>
+        <p class="benefit">Les tâches pénibles s'automatisent. Vous vous recentrez sur ce qui fait votre différence.</p>
+      </div>
+      <div class="arm-list" id="plist">
+        <div class="pstage">
+          <div class="pslide on" data-i="0"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><line x1="160" y1="44" x2="160" y2="28" stroke="#9b86ff" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="24" r="9" fill="url(#gK)"/>
+<rect x="100" y="44" width="120" height="104" rx="34" fill="url(#gP)"/><ellipse cx="128" cy="60" rx="22" ry="7" fill="#fff" opacity=".38"/><rect x="118" y="72" width="84" height="44" rx="22" fill="#1b1640"/><circle cx="143" cy="94" r="8" fill="#8fd0ff"/><circle cx="177" cy="94" r="8" fill="#8fd0ff"/>
+<rect x="142" y="126" width="36" height="7" rx="3.5" fill="#fff" opacity=".7"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="252" cy="70" r="22" fill="url(#gW)"/><circle cx="252" cy="70" r="16" fill="none" stroke="#6a4cff" stroke-width="2.4"/><path d="M252 60v10l7 5" stroke="#6a4cff" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="52" y="112" width="40" height="40" rx="10" fill="url(#gW)"/><rect x="52" y="112" width="40" height="12" rx="6" fill="url(#gB)"/><text x="72" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a7cff">7 h</text></g></svg></div><div class="ptxt"><h3>Vos agents</h3><p>Ils préparent seuls vos reportings, vos relances et vos comptes rendus.</p></div></div>
+          <div class="pslide" data-i="1"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><path d="M92 50h136a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22h-80l-24 20v-20h-32a22 22 0 0 1-22-22V72a22 22 0 0 1 22-22z" fill="url(#gB)"/><ellipse cx="112" cy="62" rx="26" ry="7" fill="#fff" opacity=".38"/>
+<text x="160" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#fff">« Rendez-vous terminé »</text></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="246" cy="44" r="19" fill="url(#gY)"/><path d="M249 31l-11 15h8l-4 12 12-16h-8z" fill="#fff"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="196" y="140" width="92" height="26" rx="13" fill="#fff"/><circle cx="210" cy="153" r="7" fill="#d9f5e6"/><path d="m207 153 2 2 4-4" stroke="#1a9b55" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="222" y="149" width="54" height="7" rx="3.5" fill="#dcdcea"/></g>
+<g class="fl f4" filter="url(#fS)"><rect x="40" y="150" width="78" height="24" rx="12" fill="#fff"/><circle cx="53" cy="162" r="6.5" fill="#d9f5e6"/><path d="m50 162 2 2 4-4" stroke="#1a9b55" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="64" y="158" width="44" height="7" rx="3.5" fill="#dcdcea"/></g></svg></div><div class="ptxt"><h3>Vos actions</h3><p>Un mot de vous suffit. Il remplit votre ATS ou prépare un mail.</p></div></div>
+          <div class="pslide" data-i="2"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="108" y="26" width="112" height="146" rx="16" fill="url(#gW)"/><rect x="108" y="26" width="112" height="30" rx="16" fill="url(#gP)"/><rect x="108" y="44" width="112" height="12" fill="url(#gP)"/>
+<g><circle cx="130" cy="80" r="9" fill="url(#gB)"/><path d="m126 80 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="145" y="76" width="58" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="130" cy="108" r="9" fill="url(#gB)"/><path d="m126 108 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="145" y="104" width="48" height="8" rx="4" fill="#dcdcea"/></g>
+<g><circle cx="130" cy="136" r="9" fill="#e6e6f2"/><rect x="145" y="132" width="54" height="8" rx="4" fill="#e6e6f2"/></g></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="242" cy="52" r="20" fill="url(#gK)"/><path d="m233 52 6 6 11-12" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="236" cy="44" rx="8" ry="4" fill="#fff" opacity=".38"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="70" y="128" width="30" height="30" rx="9" fill="url(#gY)" transform="rotate(-12 85 143)"/><ellipse cx="80" cy="136" rx="7" ry="3" fill="#fff" opacity=".38"/></g></svg></div><div class="ptxt"><h3>Vos procédures</h3><p>Second suit votre trame d'entretien et le format de vos dossiers.</p></div></div>
+          <div class="pslide" data-i="3"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1"><path d="M108 70 160 120 222 66M160 120l-6 46M108 70l114-4" stroke="#b7a8ff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<g class="fl f1" filter="url(#fS)"><circle cx="160" cy="120" r="30" fill="url(#gP)"/><ellipse cx="150" cy="108" rx="11" ry="6" fill="#fff" opacity=".38"/></g>
+<g class="fl f2" filter="url(#fS)"><circle cx="108" cy="70" r="20" fill="url(#gB)"/><ellipse cx="101" cy="62" rx="7" ry="4" fill="#fff" opacity=".38"/></g>
+<g class="fl f3" filter="url(#fS)"><circle cx="222" cy="66" r="22" fill="url(#gK)"/><ellipse cx="214" cy="58" rx="8" ry="4" fill="#fff" opacity=".38"/></g>
+<g class="fl f4" filter="url(#fS)"><circle cx="154" cy="168" r="15" fill="url(#gY)"/><ellipse cx="149" cy="162" rx="5" ry="3" fill="#fff" opacity=".38"/></g></svg></div><div class="ptxt"><h3>Votre mémoire</h3><p>Elle garde les informations de vos clients, de vos missions et de vos candidats. Elle se met à jour toute seule.</p></div></div>
+          <div class="pslide" data-i="4"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1" filter="url(#fS)"><rect x="92" y="38" width="120" height="136" rx="14" fill="url(#gW)" transform="rotate(-6 152 106)"/>
+<g transform="rotate(-6 152 106)"><rect x="110" y="62" width="70" height="8" rx="4" fill="#dcdcea"/><rect x="110" y="82" width="84" height="8" rx="4" fill="#dcdcea"/><rect x="110" y="102" width="60" height="8" rx="4" fill="#dcdcea"/>
+<path d="M112 136c10-10 18 8 28-2s16 6 26-4" stroke="#6a4cff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
+<g class="fl f2" filter="url(#fS)"><g transform="rotate(38 220 100)"><rect x="210" y="40" width="22" height="104" rx="11" fill="url(#gP)"/><path d="M210 140h22l-11 24z" fill="#ffd7a8"/><path d="M217 154h8l-4 10z" fill="#3b2a9a"/><ellipse cx="216" cy="60" rx="4" ry="14" fill="#fff" opacity=".38"/></g></g>
+<g class="fl f3" filter="url(#fS)"><path d="M48 52h46a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H70l-12 10V92H48a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="url(#gK)"/><circle cx="58" cy="72" r="3.5" fill="#fff"/><circle cx="71" cy="72" r="3.5" fill="#fff"/><circle cx="84" cy="72" r="3.5" fill="#fff"/></g></svg></div><div class="ptxt"><h3>Votre ton</h3><p>Il écrit vos messages aux candidats et vos mails clients comme vous les écrivez.</p></div></div>
+          <div class="pslide" data-i="5"><div class="pviz"><svg class="illus" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="112" rx="150" ry="98" fill="url(#gGlow)"/>
+<g class="fl f1"><path d="M160 104 84 58M160 104 248 56M160 104 70 152M160 104 252 150" stroke="#b7a8ff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/></g>
+<g class="fl f1" filter="url(#fS)"><circle cx="160" cy="104" r="36" fill="#fff"/><use href="#logo" x="136" y="80" width="48" height="48"/></g>
+<g class="fl f2" filter="url(#fS)"><rect x="62" y="36" width="44" height="44" rx="13" fill="#fff"/><use href="#b-outlook" x="70" y="44" width="28" height="28"/></g>
+<g class="fl f3" filter="url(#fS)"><rect x="226" y="34" width="44" height="44" rx="13" fill="#fff"/><use href="#b-gmail" x="234" y="42" width="28" height="28"/></g>
+<g class="fl f4" filter="url(#fS)"><rect x="48" y="130" width="44" height="44" rx="13" fill="#fff"/><use href="#r-ats" x="56" y="138" width="28" height="28"/></g>
+<g class="fl f2" filter="url(#fS)"><rect x="230" y="128" width="44" height="44" rx="13" fill="#fff"/><use href="#b-teams" x="238" y="136" width="28" height="28"/></g></svg></div><div class="ptxt"><h3>Vos branchements</h3><p>Votre ATS, vos mails, votre agenda et vos sites d'emploi.</p></div></div>
+        </div>
+        <p class="phint">Cliquez sur une pastille pour découvrir ce que nous personnalisons.</p>
+        <div class="pchips" role="group" aria-label="Ce que nous personnalisons">
+          <button type="button" class="pchip done" data-i="0" aria-pressed="true"><svg><use href="#p-agent"/></svg>Vos agents</button>
+          <button type="button" class="pchip" data-i="1" aria-pressed="false"><svg><use href="#p-act"/></svg>Vos actions</button>
+          <button type="button" class="pchip" data-i="2" aria-pressed="false"><svg><use href="#p-proc"/></svg>Vos procédures</button>
+          <button type="button" class="pchip" data-i="3" aria-pressed="false"><svg><use href="#p-mem"/></svg>Votre mémoire</button>
+          <button type="button" class="pchip" data-i="4" aria-pressed="false"><svg><use href="#p-ton"/></svg>Votre ton</button>
+          <button type="button" class="pchip" data-i="5" aria-pressed="false"><svg><use href="#p-plug"/></svg>Vos branchements</button>
+        </div>
+      </div>
+    </div>
+   </div></div>
   </section>
 
   <!-- 2. Branché sur vos outils -->
@@ -414,7 +779,6 @@ document.documentElement.classList.add('js');
     <div class="pin">
       <h2 class="big">Branché sur vos outils.</h2>
       <p class="sub"><span class="ai">Vous gardez vos habitudes.</span></p>
-      <p class="lead">Il va chercher l'information là où elle est déjà. Rien à transférer, rien à copier-coller.</p>
       <div class="hub" id="hub">
         <svg class="wires" viewBox="0 0 1000 450" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#0090ff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
@@ -434,55 +798,24 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 3. Des agents à chaque étape d'une mission -->
-  <section class="stack" id="agents" data-scene aria-label="Des agents à chaque étape d'une mission">
-    <div class="pin"><div class="wrap ag-in" id="agIn">
-      <h2 class="big">Des <span class="ai">agents</span> à chaque étape d'une <span class="ai">mission</span>.</h2>
-      <p class="sub">Vous demandez leur aide. Ou ils s'en chargent dès que l'information arrive.</p>
-      <nav class="tour" aria-label="Les étapes d'une mission">
-        <a href="#e1" data-go="e1" style="--ga:#0090ff;--gb:#7a5cff"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl" filter="url(#fS)"><path d="M32 16h58a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H58l-14 11V62H32a14 14 0 0 1-14-14V30a14 14 0 0 1 14-14z" fill="url(#gB)"/><ellipse cx="42" cy="24" rx="14" ry="4" fill="#fff" opacity=".4"/><path d="M61 30v16M53 38h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-          <g class="fl f2" filter="url(#fS)"><circle cx="108" cy="18" r="11" fill="url(#gP)"/><path d="m103 18 4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-          <span class="lb"><span>1</span>Nouvelle mission</span></a>
-        <a href="#e2" data-go="e2" style="--ga:#db2777;--gb:#ea580c"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl" filter="url(#fS)"><rect x="40" y="8" width="46" height="62" rx="9" fill="url(#gW)" transform="rotate(-5 63 39)"/><g transform="rotate(-5 63 39)"><rect x="48" y="20" width="28" height="5" rx="2.5" fill="#dcdcea"/><rect x="48" y="31" width="32" height="5" rx="2.5" fill="#dcdcea"/><rect x="48" y="42" width="22" height="5" rx="2.5" fill="#dcdcea"/><path d="M49 57c5-5 9 3 14-1s8 3 12-2" stroke="#6a4cff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>
-          <g class="fl f2" filter="url(#fS)"><g transform="rotate(35 96 40)"><rect x="90" y="12" width="12" height="50" rx="6" fill="url(#gP)"/><path d="M90 60h12l-6 12z" fill="#ffd7a8"/></g></g></svg></span>
-          <span class="lb"><span>2</span>Kit de démarrage</span></a>
-        <a href="#e3" data-go="e3" style="--ga:#0284c7;--gb:#059669"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl f2" filter="url(#fS)"><circle cx="40" cy="30" r="12" fill="url(#gP)"/><circle cx="40" cy="26" r="5" fill="#fff" opacity=".85"/><path d="M32 38a8 8 0 0 1 16 0" fill="#fff" opacity=".85"/></g>
-          <g class="fl f3" filter="url(#fS)"><circle cx="96" cy="52" r="12" fill="url(#gB)"/><circle cx="96" cy="48" r="5" fill="#fff" opacity=".85"/><path d="M88 60a8 8 0 0 1 16 0" fill="#fff" opacity=".85"/></g>
-          <g class="fl" filter="url(#fS)"><circle cx="66" cy="38" r="20" fill="none" stroke="url(#gB)" stroke-width="7"/><circle cx="66" cy="38" r="15" fill="#fff" opacity=".6"/><path d="M80 53l12 12" stroke="url(#gB)" stroke-width="8" stroke-linecap="round"/></g></svg></span>
-          <span class="lb"><span>3</span>Sourcing</span></a>
-        <a href="#e4" data-go="e4" style="--ga:#6366f1;--gb:#ec4899"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl" filter="url(#fS)"><rect x="46" y="10" width="38" height="44" rx="6" fill="url(#gW)"/><rect x="53" y="18" width="20" height="4" rx="2" fill="#dcdcea"/><rect x="53" y="27" width="24" height="4" rx="2" fill="#dcdcea"/>
-            <path d="M34 30h22l6 6h34a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6z" fill="url(#gP)"/><ellipse cx="46" cy="40" rx="12" ry="3" fill="#fff" opacity=".35"/></g>
-          <g class="fl f2" filter="url(#fS)"><circle cx="104" cy="20" r="11" fill="url(#gP)"/><path d="m99 20 4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-          <span class="lb"><span>4</span>Dossier candidat</span></a>
-        <a href="#e5" data-go="e5" style="--ga:#0090ff;--gb:#7a5cff"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl" filter="url(#fS)"><path d="M48 54V36a17 17 0 0 1 34 0v18l5 7H43z" fill="url(#gB)"/><ellipse cx="58" cy="30" rx="6" ry="8" fill="#fff" opacity=".35"/><path d="M59 64a6 6 0 0 0 12 0" fill="url(#gB)"/></g>
-          <g class="fl f2" filter="url(#fS)"><circle cx="88" cy="20" r="10" fill="url(#gB)"/><rect x="86.5" y="13" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="88" cy="26" r="1.8" fill="#fff"/></g></svg></span>
-          <span class="lb"><span>5</span>Relances clients</span></a>
-        <a href="#e6" data-go="e6" style="--ga:#db2777;--gb:#ea580c"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl" filter="url(#fS)"><rect x="34" y="10" width="62" height="58" rx="10" fill="url(#gW)"/><rect x="44" y="40" width="9" height="20" rx="3" fill="url(#gB)"/><rect x="59" y="30" width="9" height="30" rx="3" fill="url(#gP)"/><rect x="74" y="20" width="9" height="40" rx="3" fill="url(#gP)"/></g>
-          <g class="fl f2" filter="url(#fS)"><circle cx="104" cy="16" r="10" fill="url(#gB)"/><path d="M99 19l4-4 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-          <span class="lb"><span>6</span>Point avec le client</span></a>
-        <a href="#e7" data-go="e7" style="--ga:#0284c7;--gb:#059669"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl" filter="url(#fS)"><rect x="32" y="18" width="64" height="46" rx="9" fill="url(#gW)"/><path d="M34 22l30 22 30-22" stroke="url(#gB)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="fl f2" filter="url(#fS)"><circle cx="100" cy="18" r="11" fill="url(#gP)"/><path d="m95 18 4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-          <span class="lb"><span>7</span>Réponses aux candidats</span></a>
-        <a href="#e8" data-go="e8" style="--ga:#6366f1;--gb:#ec4899"><span class="ill"><svg viewBox="0 0 130 80" aria-hidden="true">
-          <g class="fl f3" filter="url(#fS)"><path d="M54 46l-8 26 11-6 6 10 6-24z" fill="url(#gP)"/><path d="M76 46l8 26-11-6-6 10-6-24z" fill="url(#gP)"/></g>
-          <g class="fl" filter="url(#fS)"><circle cx="65" cy="34" r="22" fill="url(#gB)"/><circle cx="65" cy="34" r="15" fill="#fff" opacity=".35"/><path d="m56 34 6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>
-          <span class="lb"><span>8</span>Placement</span></a>
-      </nav>
+  <section class="stack" id="agents" data-scene aria-label="Second en action">
+    <div class="pin"><div class="ag-door" id="agIn">
+      <div class="leaf L"><div class="wrap ag-in">
+      <h2 class="big"><span class="ai">Second</span> en action.</h2>
+      <p class="sub">Une mission de recrutement, du brief à la facture.</p>
+      </div></div>
+      <div class="leaf R" aria-hidden="true"><div class="wrap ag-in">
+      <h2 class="big"><span class="ai">Second</span> en action.</h2>
+      <p class="sub">Une mission de recrutement, du brief à la facture.</p>
+      </div></div>
     </div></div>
   </section>
 
   <!-- 1. Nouvelle mission -->
-  <section class="stack etape" id="e1" data-scene style="height:200vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Nouvelle mission">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape" id="e1" data-scene style="height:220vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Nouvelle mission">
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
-        <h2>Un client vous confie une nouvelle mission.</h2>
+        <h2>Un client vous confie une <em>nouvelle mission</em>.</h2>
         <ol class="temps">
           <li data-t=".08"><span>Il se renseigne</span></li>
           <li data-t=".38"><span>Il prépare la checklist du brief</span></li>
@@ -492,7 +825,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent nouvelle mission</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>nouvelle mission</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".38">
             <div class="ask pop"><span class="wave"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:9px"></i></span>« Valmont Logistique me confie un responsable d'exploitation. Le brief est jeudi à 10 h. »</div>
@@ -535,18 +868,16 @@ document.documentElement.classList.add('js');
               </div>
             </div>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
   </section>
 
   <!-- 2. Kit de démarrage -->
-  <section class="stack etape" id="e2" data-scene style="height:200vh;--ga:#db2777;--gb:#ea580c" aria-label="Kit de démarrage">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape" id="e2" data-scene style="height:220vh;--ga:#db2777;--gb:#ea580c" aria-label="Kit de démarrage">
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
-        <h2>Le brief est fini. Le kit de démarrage est prêt.</h2>
+        <h2>Le <em>brief</em> est fini.<br>Un kit de démarrage vous attend.</h2>
         <ol class="temps">
           <li data-t=".06"><span>Il lit le brief</span></li>
           <li data-t=".21"><span>Il rédige la proposition commerciale</span></li>
@@ -559,7 +890,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent kit de démarrage</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>kit de démarrage</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".21">
             <div class="ask auto pop"><svg><use href="#b-teams"/></svg><span><b>Automatique</b>Transcription du brief Valmont Logistique · 38 min</span></div>
@@ -636,18 +967,16 @@ document.documentElement.classList.add('js');
               </div>
             </div>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
   </section>
 
   <!-- 3. Sourcing -->
-  <section class="stack etape" id="e3" data-scene style="height:200vh;--ga:#0284c7;--gb:#059669" aria-label="Sourcing">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape" id="e3" data-scene style="height:220vh;--ga:#0284c7;--gb:#059669" aria-label="Sourcing">
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
-        <h2>Le sourcing des meilleurs profils. Un message personnalisé pour chacun.</h2>
+        <h2>Il identifie vos <em>meilleurs profils</em>.<br>Et prépare un message personnalisé pour chacun.</h2>
         <ol class="temps">
           <li data-t=".08"><span>Il cherche dans vos bases</span></li>
           <li data-t=".38"><span>Il vous explique chaque profil</span></li>
@@ -657,7 +986,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent sourcing</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>sourcing</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".38">
             <div class="ask pop">« Qui je peux appeler pour Valmont ? Je pense à quelqu'un qui a déjà ouvert un site. »</div>
@@ -678,18 +1007,16 @@ document.documentElement.classList.add('js');
             <div class="msgc"><div class="to"><span>À Mehdi Laurent</span><span class="tg">Prêt</span></div>Bonjour Mehdi, <mark>vous étiez allé au bout du process l'an dernier et ça s'était joué à peu de chose.</mark> Un nouveau poste de responsable vient de s'ouvrir. Il pourrait être le bon cette fois. Avez-vous un moment cette semaine ?</div>
             <p class="note">Il écrit dans votre style. Vous copiez et vous envoyez.</p>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
   </section>
 
   <!-- 4. Dossier candidat -->
-  <section class="stack etape" id="e4" data-scene style="height:200vh;--ga:#6366f1;--gb:#ec4899" aria-label="Dossier candidat">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape" id="e4" data-scene style="height:220vh;--ga:#6366f1;--gb:#ec4899" aria-label="Dossier candidat">
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
-        <h2>L'entretien est fini. Le dossier candidat est prêt.</h2>
+        <h2>L'<em>entretien</em> est fini.<br>Le dossier candidat est prêt.</h2>
         <ol class="temps">
           <li data-t=".07"><span>Il lit l'entretien et le dernier CV</span></li>
           <li data-t=".3"><span>Il monte le dossier candidat</span></li>
@@ -700,7 +1027,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent dossier candidat</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>dossier candidat</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".3">
             <div class="ask auto pop"><svg><use href="#b-teams"/></svg><span><b>Automatique</b>Entretien Teams terminé · Sophie Arnaud · 52 min</span></div>
@@ -745,18 +1072,16 @@ document.documentElement.classList.add('js');
               </div>
             </div>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
   </section>
 
   <!-- 5. Relances clients -->
-  <section class="stack etape" id="e5" data-scene style="height:200vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Relances clients">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape" id="e5" data-scene style="height:220vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Relances clients">
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
-        <h2>Un client ne répond plus.</h2>
+        <h2>Un client ne répond plus.<br>Il prépare vos <em>relances</em>.</h2>
         <ol class="temps">
           <li data-t=".08"><span>Il repère les clients sans retour</span></li>
           <li data-t=".38"><span>Il prépare une relance pour chacun</span></li>
@@ -766,7 +1091,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent relances</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>relances</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".38">
             <div class="ask auto pop"><svg><use href="#b-outlook"/></svg><span><b>Chaque matin</b>Les clients sans retour depuis 5 jours ouvrés</span></div>
@@ -798,18 +1123,16 @@ document.documentElement.classList.add('js');
             </div>
             <p class="note pop" style="--i:2">Vous appelez ou vous envoyez. Rien ne part sans vous.</p>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
   </section>
 
   <!-- 6. Point avec le client -->
-  <section class="stack etape" id="e6" data-scene style="height:200vh;--ga:#db2777;--gb:#ea580c" aria-label="Point avec le client">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape" id="e6" data-scene style="height:220vh;--ga:#db2777;--gb:#ea580c" aria-label="Point avec le client">
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
-        <h2>Le point de la semaine avec le client est prêt.</h2>
+        <h2>Votre <em>reporting client</em> est préparé.</h2>
         <ol class="temps">
           <li data-t=".08"><span>Il reprend les chiffres de la mission</span></li>
           <li data-t=".38"><span>Il analyse ce qui attire et ce qui bloque</span></li>
@@ -819,7 +1142,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent point client</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>point client</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".38">
             <div class="ask auto pop"><svg><use href="#r-ats"/></svg><span><b>Chaque vendredi</b>Mission Valmont ouverte depuis trois semaines</span></div>
@@ -850,18 +1173,16 @@ document.documentElement.classList.add('js');
               <ul><li><span class="dt"></span>Ouvrir le poste aux chefs d'équipe prêts à monter</li><li><span class="dt"></span>Élargir la zone de recherche à une heure du site</li><li><span class="dt"></span>Revoir le haut de la fourchette de salaire</li></ul>
             </div>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
   </section>
 
   <!-- 7. Réponses aux candidats -->
-  <section class="stack etape" id="e7" data-scene style="height:200vh;--ga:#0284c7;--gb:#059669" aria-label="Réponses aux candidats">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape" id="e7" data-scene style="height:220vh;--ga:#0284c7;--gb:#059669" aria-label="Réponses aux candidats">
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
-        <h2>Chaque candidat rencontré reçoit une réponse.</h2>
+        <h2><em>Chaque candidat</em> rencontré reçoit une réponse.</h2>
         <ol class="temps">
           <li data-t=".1"><span>Il liste les refus de la semaine</span></li>
           <li data-t=".52"><span>Il prépare une réponse adaptée à chacun</span></li>
@@ -870,7 +1191,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent réponses aux candidats</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>réponses aux candidats</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".52">
             <div class="ask auto pop"><svg><use href="#r-ats"/></svg><span><b>Chaque semaine</b>Les candidats refusés cette semaine</span></div>
@@ -884,18 +1205,16 @@ document.documentElement.classList.add('js');
             <div class="msgc"><div class="to"><span>À Nadia Benali · après le client</span><span class="tg">Brouillon</span></div>Bonjour Nadia, je reviens vers vous après le retour de notre client. <mark>Il a retenu une autre candidature, plus proche du site.</mark> Je vous appelle demain pour en parler.</div>
             <p class="note">Un seul mail par personne, même si elle est sur deux missions.</p>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
   </section>
 
   <!-- 8. Placement -->
-  <section class="stack etape last" id="e8" data-scene style="height:200vh;--ga:#6366f1;--gb:#ec4899" aria-label="Placement">
-    <i class="snap" aria-hidden="true"></i>
+  <section class="stack etape last" id="e8" data-scene style="height:220vh;--ga:#6366f1;--gb:#ec4899" aria-label="Placement">
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
-        <h2>Le candidat est recruté.</h2>
+        <h2>Votre candidat est <em>recruté</em>.<br>Il prépare la facture.</h2>
         <ol class="temps">
           <li data-t=".07"><span>Il prépare la checklist du placement</span></li>
           <li data-t=".3"><span>Il prépare la facture de solde</span></li>
@@ -906,7 +1225,7 @@ document.documentElement.classList.add('js');
         <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
-        <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent placement</em></span>
+        <span class="sec-pill"><i class="lg"><svg><use href="#logo"/></svg></i><b>Second</b><span class="sep"></span>Agent <em>placement</em><i class="live" aria-hidden="true"></i></span>
         <div class="scene">
           <div class="ph" data-va="0" data-vb=".3">
             <div class="ask pop">« Valmont prend Sophie Arnaud. Elle arrive le 2 mars. »</div>
@@ -957,7 +1276,6 @@ document.documentElement.classList.add('js');
               </div>
             </div>
           </div>
-          <span class="fict-tag">Exemple fictif</span>
         </div>
       </div>
     </div></div>
@@ -965,9 +1283,11 @@ document.documentElement.classList.add('js');
 
   <!-- 4. Rendez-vous -->
   <section id="rdv">
-    <div class="wrap">
-      <h2 class="big" style="font-size:clamp(40px,6vw,76px)">Voyons ce que Second <span class="ai">ferait dans votre cabinet.</span></h2>
-      <p class="lead">J'ai dirigé un cabinet de recrutement IT pendant quatre ans.</p>
+    <div class="rdv-hero">
+      <h2 class="big rdv-t"><span class="w">Voyons</span> <span class="w">ce</span> <span class="w">que</span> <span class="w">Second</span> <span class="w ai">ferait dans votre cabinet.</span></h2>
+      <a class="rdv-cue" href="#rdv-cal" data-go="rdv-cal">Choisissez un créneau<svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="wrap rdv-cal" id="rdv-cal">
 <div class="cal-embed">
   <iframe title="Prendre rendez-vous avec Alexandre Wattel" loading="lazy" src="https://calendly.com/alexandre-hailp/30min?embed_domain=hailp.tech&amp;embed_type=Inline&amp;hide_gdpr_banner=1&amp;hide_landing_page_details=1&amp;primary_color=0071e3"></iframe>
 </div>
@@ -1010,43 +1330,35 @@ document.documentElement.classList.add('js');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
 
-  // 1. « Second pour le recrutement » d'emblée, les cartes au premier défilement
-  var hero = document.querySelector('#ouverture .hero'), head = document.getElementById('headline'),
-      feedEl = document.getElementById('feed'), cue = document.getElementById('cue'), opened = false;
-  function placeHead(){ if (!opened) head.style.transform = 'translateY(' + ((feedEl.offsetHeight + 34) / 2).toFixed(1) + 'px)'; }
-  placeHead(); addEventListener('resize', placeHead);
-  function openHero(){
-    if (opened) return; opened = true;
-    hero.classList.add('open'); feedEl.classList.add('on'); cue.style.opacity = 0;
-    startFeed();
-  }
-  setTimeout(function(){ if (scrollY > 4) openHero(); }, 0);
+  // 1. « Second pour le recrutement » : l'indication de défilement s'efface au premier geste
+  var cue = document.getElementById('cue');
+  function openHero(){ cue.style.opacity = 0; }
   addEventListener('scroll', function(){ if (scrollY > 4) openHero(); }, { passive: true });
-  addEventListener('wheel', function(e){ if (e.deltaY > 0) openHero(); }, { passive: true });
-  addEventListener('touchmove', openHero, { passive: true });
 
-  var FEED = [
-    ['b-teams', 'Compte rendu de l’entretien de Sophie Arnaud prêt', 'Dossier candidat en Word et PDF'],
-    ['r-ats', 'Checklist du brief Valmont Logistique prête', 'Cinq questions à poser jeudi'],
-    ['b-outlook', 'Trois relances clients dans vos brouillons', 'Rien n’est parti'],
-    ['r-job', 'Annonce et recherches booléennes prêtes', 'Responsable d’exploitation'],
-    ['b-memoire', 'Trois candidats déjà rencontrés pour ce poste', 'Avec la raison de chacun'],
-    ['r-fact', 'Facture de solde Valmont en brouillon', 'À finaliser par vous'],
-    ['b-gmail', 'Réponses aux candidats non retenus en brouillon', 'Selon l’étape atteinte']
-  ];
-  var fi = 0, live = [], heroVisible = true;
-  function layout(){ live.forEach(function(c, i){ c.style.opacity = 1 - i * 0.22; c.style.transform = 'translateY(' + (i * 72) + 'px) scale(' + (1 - i * 0.03) + ')'; }); }
-  function addCard(){
-    var d = FEED[fi % FEED.length]; fi++;
-    var c = document.createElement('div'); c.className = 'fcard';
-    c.innerHTML = '<svg><use href="#' + d[0] + '"/></svg><span><b>' + d[1] + '</b><small>Second · ' + d[2] + '</small></span><span class="ok"><svg><use href="#i-check"/></svg></span>';
-    c.style.opacity = 0; c.style.transform = 'translateY(-16px) scale(.97)';
-    feedEl.prepend(c); live.unshift(c);
-    requestAnimationFrame(function(){ requestAnimationFrame(layout); });
-    if (live.length > 3) { var old = live.pop(); old.style.opacity = 0; old.style.transform = 'translateY(216px) scale(.94)'; setTimeout(function(){ old.remove(); }, 650); }
+  // 1bis. Les bénéfices : le titre grossit pendant que la section arrive, remonte, puis s'efface quand on quitte le premier écran
+  var gTitle = document.getElementById('gTitle'), gainS = document.getElementById('gain'), firstEnd = +gainS.querySelectorAll('.bs')[1].getAttribute('data-a');
+  function eo(t){ return 1 - Math.pow(1 - t, 3); }
+  function gainTitle(){
+    var r = gainS.getBoundingClientRect(), sp = r.height - innerHeight, p = clamp(-r.top / sp, 0, 1);
+    if (reduce) { gTitle.style.opacity = p < firstEnd ? 1 : 0; return; }
+    var z = eo(clamp(1 - r.top / innerHeight, 0, 1)), up = eo(clamp(p / 0.07, 0, 1)), out = clamp((p - (firstEnd - 0.04)) / 0.04, 0, 1);
+    gTitle.style.opacity = (z * (1 - out)).toFixed(3);
+    gTitle.style.transform = 'translateY(' + ((1 - up) * 30).toFixed(2) + 'vh) scale(' + ((0.5 + 1 * z) * (1 - up) + up).toFixed(3) + ')';
   }
-  function startFeed(){ addCard(); setTimeout(addCard, 180); setTimeout(addCard, 360); if (!reduce) setInterval(function(){ if (!document.hidden && heroVisible) addCard(); }, 2600); }
-  new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; }).observe(document.getElementById('ouverture'));
+  addEventListener('scroll', gainTitle, { passive: true }); addEventListener('resize', gainTitle); gainTitle();
+  document.querySelectorAll('#gain .grp').forEach(function(g){ [].forEach.call(g.children, function(c, i){ c.style.setProperty('--i', i); }); });
+  var resEl = document.getElementById('resultat');
+  HailpScenes.on(resEl, function(p){ if (p > 0.01) resEl.classList.add('in'); });
+  // 1quater. La personnalisation : l'écran reste en place un instant, on clique sur une pastille pour ouvrir sa carte
+  (function(){
+    var slides = document.querySelectorAll('.pslide'), chips = document.querySelectorAll('.pchip'), cur = 0;
+    function show(k){
+      if (k === cur) return; cur = k;
+      slides.forEach(function(sl, i){ sl.classList.toggle('on', i === k); });
+      chips.forEach(function(x, i){ x.classList.toggle('done', i === k); x.setAttribute('aria-pressed', i === k); });
+    }
+    chips.forEach(function(c){ c.addEventListener('click', function(){ show(+c.getAttribute('data-i')); }); });
+  })();
 
   // 2. Tous les fils se tracent d'un coup dès que la section arrive
   var hub = document.getElementById('hub'), wires = document.getElementById('wires'), svgW = wires.parentNode;
@@ -1085,11 +1397,14 @@ document.documentElement.classList.add('js');
   new IntersectionObserver(function(es){ if (es[0].isIntersecting && es[0].intersectionRatio > 0.5) drawAll(); }, { threshold: [0.5] }).observe(hub);
 
   // 3. La page des agents recule et s'efface, puis la première étape apparaît en fondu à sa place
-  var agIn = document.getElementById('agIn');
+  var agIn = document.getElementById('agIn'), leaves = agIn.querySelectorAll('.leaf');
   HailpScenes.on(document.getElementById('agents'), function(p){
-    var t = reduce ? 0 : clamp((p - 0.4) / 0.6, 0, 1);
-    agIn.style.opacity = (1 - t).toFixed(3);
-    agIn.style.transform = 'scale(' + (1 - 0.14 * t).toFixed(3) + ')';
+    var t = reduce ? 0 : clamp((p - 0.43) / 0.57, 0, 1), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    leaves.forEach(function(l, i){
+      var sg = i === 0 ? -1 : 1;
+      l.style.transform = e > 0 ? 'translateX(' + (sg * 34 * e).toFixed(2) + 'vw) rotateY(' + (-sg * 62 * e).toFixed(2) + 'deg)' : '';
+      l.style.opacity = Math.max(0, 1 - e * 1.15).toFixed(3);
+    });
     agIn.style.pointerEvents = t > 0.5 ? 'none' : '';
   });
 
@@ -1099,8 +1414,13 @@ document.documentElement.classList.add('js');
   function topOf(el){ return el.getBoundingClientRect().top + scrollY; }
   // Étapes : un écran chacune. Le défilement fait passer d'un agent à l'autre, les gestes se choisissent au clic.
   var etapes = [].slice.call(document.querySelectorAll('.etape'));
-  etapes.forEach(function(sec){
-    var grid = sec.querySelector('.et-grid'), last = sec.classList.contains('last');
+  // Chaque étape : arrivée (p 0 → IN), plateau (IN → OUT), porte qui s'ouvre (OUT → 1). La porte de l'une et l'arrivée de la suivante se jouent sur le même défilement.
+  var IN = 1 / 3, OUT = 2 / 3;
+  function ease(t){ return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  etapes.forEach(function(sec, idx){
+    sec.style.zIndex = 20 - idx;
+    var grid = sec.querySelector('.et-grid'), last = sec.classList.contains('last'), rev = grid.classList.contains('rev');
+    var txt = sec.querySelector('.et-txt'), col = sec.querySelector('.sc-col');
     var lis = [].slice.call(sec.querySelectorAll('.temps li')), vis = [].slice.call(sec.querySelectorAll('[data-va]')),
         backs = [].slice.call(sec.querySelectorAll('[data-back]')), next = sec.querySelector('.tnext'), scene = sec.querySelector('.scene');
     var k = -1, active = false, timer = 0;
@@ -1114,40 +1434,76 @@ document.documentElement.classList.add('js');
       if (next) next.hidden = k >= lis.length - 1;
     }
     function setK(i){ clearTimeout(timer); k = clamp(i, 0, lis.length - 1); apply(+lis[k].getAttribute('data-t') + 0.001); }
-    function enter(){ k = -1; apply(0); timer = setTimeout(function(){ if (k < 0) setK(0); }, reduce ? 0 : 650); }
+    function enter(){ k = -1; apply(0); timer = setTimeout(function(){ if (k < 0) setK(0); }, reduce ? 0 : 500); }
     lis.forEach(function(li, i){ li.addEventListener('click', function(){ setK(i); }); });
     if (next) next.addEventListener('click', function(){ setK(k + 1); });
     scene.addEventListener('click', function(){ if (k < lis.length - 1) setK(k + 1); });
     apply(0);
+    // Les deux battants : le texte part de son côté, la scène du sien
+    var sT = rev ? 1 : -1, sC = -sT;
+    txt.style.transformOrigin = (sT < 0 ? 'left' : 'right') + ' center';
+    col.style.transformOrigin = (sC < 0 ? 'left' : 'right') + ' center';
+    function leaf(el, sgn, e){
+      if (e <= 0) { el.style.transform = ''; el.style.opacity = ''; return; }
+      el.style.transform = 'translateX(' + (sgn * 34 * e).toFixed(2) + 'vw) rotateY(' + (-sgn * 62 * e).toFixed(2) + 'deg)';
+      el.style.opacity = Math.max(0, 1 - e * 1.15).toFixed(3);
+    }
     HailpScenes.on(sec, function(p){
-      var fin = reduce ? 1 : clamp(p / 0.06, 0, 1), fout = (last || reduce) ? 0 : clamp((p - 0.94) / 0.06, 0, 1), o = fin * (1 - fout);
-      grid.style.opacity = o.toFixed(3);
-      grid.style.transform = fout > 0 ? 'scale(' + (1 - 0.1 * fout).toFixed(3) + ')' : '';
+      var fin = reduce ? 1 : ease(clamp(p / IN, 0, 1)), e = (last || reduce) ? 0 : ease(clamp((p - OUT) / (1 - OUT), 0, 1));
+      grid.style.opacity = (idx === 0 ? fin : clamp((fin - 0.12) / 0.88, 0, 1)).toFixed(3);
+      grid.style.transform = fin < 1 ? 'scale(' + (0.86 + 0.14 * fin).toFixed(3) + ') translateY(' + ((1 - fin) * 3).toFixed(2) + 'vh)' : '';
+      leaf(txt, sT, e); leaf(col, sC, e);
+      var o = fin * (1 - e);
       grid.classList.toggle('off', o < 0.5);
       if (o >= 0.5 && !active) { active = true; enter(); }
-      if (p <= 0 && active) { active = false; clearTimeout(timer); }
-      if (p >= 1 && !last && active) { active = false; clearTimeout(timer); }
+      if (o < 0.5 && active) { active = false; clearTimeout(timer); }
     });
   });
 
-  // Aimant : un petit geste de défilement suffit pour passer à l'agent suivant ou revenir au précédent
-  var snapT = 0, snapping = false, lastY = scrollY;
-  function anchors(){ return etapes.map(function(sec){ return Math.round(topOf(sec.querySelector('.snap'))); }); }
+  // Aimant : rien ne bouge tant qu'on ne touche à rien. Un petit geste vers le bas (ou le haut) suffit :
+  // la page enchaîne seule jusqu'à l'agent suivant (ou précédent) et la porte s'ouvre pendant le trajet.
+  var snapT = 0, snapping = false, lastY = scrollY, anim = 0, glideDir = 0, NUDGE = 0.05;
+  function span(sec){ return sec.offsetHeight - innerHeight; }
+  function anchorOf(sec){ return Math.round(topOf(sec) + span(sec) * 0.5); }
+  function glide(to){
+    var from = scrollY, d = to - from, t0 = 0, dur = Math.min(950, 450 + Math.abs(d) / innerHeight * 600);
+    snapping = true; glideDir = d > 0 ? 1 : -1;
+    function f(now){
+      if (!snapping) return;
+      if (!t0) t0 = now;
+      var t = clamp((now - t0) / dur, 0, 1);
+      scrollTo(0, Math.round(from + d * ease(t)));
+      if (t < 1) anim = requestAnimationFrame(f); else { snapping = false; lastY = scrollY; }
+    }
+    anim = requestAnimationFrame(f);
+  }
+  function stop(){ if (snapping) { snapping = false; cancelAnimationFrame(anim); lastY = scrollY; } }
+  // La fin d'inertie du trackpad va dans le même sens que le trajet : elle ne l'interrompt pas. Un geste inverse, si.
+  addEventListener('wheel', function(e){ if (snapping && Math.abs(e.deltaY) > 2 && (e.deltaY > 0 ? 1 : -1) !== glideDir) stop(); }, { passive: true });
+  ['touchstart', 'keydown', 'mousedown'].forEach(function(ev){ addEventListener(ev, stop, { passive: true }); });
+  var gainSec = document.getElementById('gain'), gainBs = [].slice.call(gainSec.querySelectorAll('.bs'));
+  function gainAnchors(){
+    var t = topOf(gainSec), sp = span(gainSec);
+    return gainBs.map(function(b){ var a = +b.getAttribute('data-a'), e = Math.min(1, +b.getAttribute('data-b')); return Math.round(t + sp * (a + Math.min(e - a, 0.18) * 0.5)); });
+  }
   addEventListener('scroll', function(){
-    if (snapping) return;
+    if (snapping || reduce) return;
     clearTimeout(snapT);
     snapT = setTimeout(function(){
-      var a = anchors(), y = scrollY, n = 0;
-      if (y < a[0] - innerHeight * 0.7 || y > a[a.length - 1] + innerHeight * 0.5) { lastY = y; return; }
-      a.forEach(function(v, i){ if (Math.abs(v - y) < Math.abs(a[n] - y)) n = i; });
-      var d = y - a[n], dir = y - lastY;
-      if (Math.abs(d) > 50 && Math.abs(d) < innerHeight * 0.5) { if (d > 0 && dir > 0 && n < a.length - 1) n++; else if (d < 0 && dir < 0 && n > 0) n--; }
-      var best = a[n];
-      if (Math.abs(best - y) < 4) { lastY = y; return; }
-      snapping = true;
-      scrollTo({ top: best, behavior: reduce ? 'auto' : 'smooth' });
-      setTimeout(function(){ snapping = false; lastY = scrollY; }, 700);
-    }, 120);
+      var y = scrollY, dir = y - lastY, vh = innerHeight, to = null;
+      lastY = y;
+      if (Math.abs(dir) < 3) return;
+      [{ A: gainAnchors(), entry: null }, { A: etapes.map(anchorOf), entry: topOf(etapes[0]) }].some(function(g){
+        var A = g.A, n = A.length;
+        if (y < A[0]) { if (g.entry !== null && dir > 0 && y > g.entry + vh * NUDGE) { to = A[0]; return true; } return false; }
+        if (y > A[n - 1]) return false;
+        var i = 0; while (i < n - 2 && y >= A[i + 1]) i++;
+        if (dir > 0) to = (y - A[i] > vh * NUDGE) ? A[i + 1] : A[i];
+        else to = (A[i + 1] - y > vh * NUDGE) ? A[i] : A[i + 1];
+        return true;
+      });
+      if (to !== null && Math.abs(to - y) > 3) glide(to);
+    }, 110);
   }, { passive: true });
 
   // Navigation : la pastille de l'étape en cours, et des liens qui atterrissent au bon endroit
@@ -1155,8 +1511,9 @@ document.documentElement.classList.add('js');
   function go(id){
     var el = document.getElementById(id); if (!el) return;
     var y = topOf(el);
-    if (el.classList.contains('etape')) y += (el.offsetHeight - innerHeight) * 0.45;
+    if (el.classList.contains('etape')) y += (el.offsetHeight - innerHeight) * 0.5;
     else if (id === 'agents') y += 2;
+    else if (id === 'rdv-cal') { y -= 96; el.classList.add('in'); }
     scrollTo(0, Math.round(y));
   }
   document.querySelectorAll('[data-go]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); go(a.getAttribute('data-go')); }); });
@@ -1164,10 +1521,15 @@ document.documentElement.classList.add('js');
     var y = scrollY + innerHeight / 2, start = topOf(agents) + innerHeight * 0.5, endEl = etapes[etapes.length - 1], end = topOf(endEl) + endEl.offsetHeight;
     rail.classList.toggle('show', y > start && y < end);
     var cur = -1;
-    etapes.forEach(function(s, i){ var t = topOf(s) + innerHeight; if (scrollY + 1 >= t - innerHeight) cur = i; });
+    etapes.forEach(function(s, i){ if (scrollY + 1 >= topOf(s) + (s.offsetHeight - innerHeight) * IN * 0.5) cur = i; });
     railLinks.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
   }
   addEventListener('scroll', railUpdate, { passive: true }); addEventListener('resize', railUpdate); railUpdate();
+
+  // Fin de page : la phrase s'écrit mot à mot, puis le calendrier monte
+  document.querySelectorAll('.rdv-t .w').forEach(function(w, i){ w.style.setProperty('--i', i); });
+  var rio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: 0.35 });
+  rio.observe(document.querySelector('.rdv-hero')); rio.observe(document.querySelector('.rdv-cal'));
 
   // Sans animation : tout est affiché d'emblée
   if (reduce) { openHero(); }
