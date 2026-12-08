@@ -116,16 +116,22 @@ document.documentElement.classList.add('js');
   /* Une étape = un écran épinglé qui apparaît en fondu et recule en partant */
   .etape { margin-top: -100vh; margin-top: -100svh; }
   .etape .pin { display: flex; align-items: center; padding-top: 64px; }
-  .etape .pin { pointer-events: none; }
+  /* Les étapes se recouvrent : seule celle qui est affichée reçoit les clics */
+  .etape, .etape .pin { pointer-events: none; }
+  .et-grid:not(.off) .temps li, .et-grid:not(.off) .scene, .et-grid:not(.off) .tnext { pointer-events: auto; }
+  .scene { cursor: pointer; }
+  .snap { position: absolute; left: 0; top: 45vh; width: 1px; height: 1px; }
+  .tnext { display: none; }
   .et-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; width: 100%; opacity: 0; will-change: opacity, transform; }
   .et-grid.rev { grid-template-columns: 1.2fr .8fr; }
   .et-grid.rev .et-txt { order: 2; }
   .et-txt { align-self: center; }
   .et-txt h2 { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.05; letter-spacing: -.04em; font-weight: 800; color: var(--ink); }
   .temps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 6px; }
+  .et-hint { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 900px) { .et-hint { display: none; } }
   .temps li { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); line-height: 1.3;
               padding: 10px 14px; border-radius: 16px; cursor: pointer; transition: background .3s, box-shadow .3s; pointer-events: auto; }
-  .et-grid.off .temps li { pointer-events: none; }
   .temps li:hover { background: rgba(255,255,255,.7); }
   .temps li::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #d4d4dc; box-sizing: border-box; transition: background .3s, border-color .3s; }
   .temps li.past::before { background: #1a9b55; border-color: #1a9b55; box-shadow: inset 0 0 0 3px #fff; }
@@ -144,7 +150,7 @@ document.documentElement.classList.add('js');
   .ph.on { opacity: 1; transform: none; }
   /* Ce qui arrive tout seul quand la phase s'affiche (les groupes, un élément après l'autre) */
   .pop, .grp > * { opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .55s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 140ms); }
-  .ph.on .pop:not([data-a]), .pop.on, .ph.on .grp:not([data-a]) > *, .grp.on > * { opacity: 1; transform: none; }
+  .ph.on .pop:not([data-va]), .pop.on, .ph.on .grp:not([data-va]) > *, .grp.on > * { opacity: 1; transform: none; }
   .fict-tag { position: absolute; right: 16px; bottom: 10px; font-size: 11.5px; color: var(--muted); z-index: 3; }
   /* Superposition : la carte suivante arrive devant, la précédente recule */
   .lay { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -267,6 +273,10 @@ document.documentElement.classList.add('js');
     .temps { margin-top: 4px; }
     .temps li { display: none; }
     .temps li.cur { display: flex; font-size: 17px; padding: 6px 10px; }
+    .et-txt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+    .et-txt h2 { flex: 1 0 100%; }
+    .tnext { display: inline-flex; align-items: center; gap: 6px; border: 0; background: #1d1d1f; color: #fff; font: inherit; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    .tnext[hidden] { display: none; }
     .sc-col { gap: 8px; }
     .sec-pill { font-size: 12px; padding: 4px 11px 4px 5px; } .sec-pill svg { width: 18px; height: 18px; }
     .scene { height: calc(100svh - 300px); min-height: 360px; border-radius: 24px; }
@@ -439,7 +449,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 1. Nouvelle mission -->
-  <section class="stack etape" id="e1" data-scene style="height:260vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Nouvelle mission">
+  <section class="stack etape" id="e1" data-scene style="height:200vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Nouvelle mission">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
         <h2>Un client vous confie une nouvelle mission.</h2>
@@ -448,20 +459,22 @@ document.documentElement.classList.add('js');
           <li data-t=".38"><span>Il prépare la checklist du brief</span></li>
           <li data-t=".66"><span>Il crée la mission dans votre ATS</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent nouvelle mission</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".38">
+          <div class="ph" data-va="0" data-vb=".38">
             <div class="ask pop"><span class="wave"><i style="height:8px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:9px"></i></span>« Valmont Logistique me confie un responsable d'exploitation. Le brief est jeudi à 10 h. »</div>
-            <div class="srcs grp" data-a=".08">
+            <div class="srcs grp" data-va=".08">
               <div class="src"><div class="h"><svg><use href="#b-memoire"/></svg>La mémoire du cabinet</div><p>Deux missions passées chez ce client</p></div>
               <div class="src"><div class="h"><svg><use href="#b-outlook"/></svg>Vos échanges par mail</div><p>Dernier échange avec la DRH le 14 octobre</p></div>
               <div class="src"><div class="h"><svg><use href="#b-chrome"/></svg>Le web</div><p>Un nouvel entrepôt annoncé pour 2027</p></div>
               <div class="src"><div class="h"><svg><use href="#r-ats"/></svg>Votre ATS</div><p>3 candidats déjà rencontrés pour un poste proche</p></div>
             </div>
           </div>
-          <div class="ph" data-a=".38" data-b=".66">
+          <div class="ph" data-va=".38" data-vb=".66">
             <div class="doc pop">
               <div class="top"><svg><use href="#r-doc"/></svg>Valmont Logistique · brief du jeudi 10 h<span class="tg">Prête</span></div>
               <h4>Checklist du brief · Responsable d'exploitation</h4>
@@ -480,7 +493,7 @@ document.documentElement.classList.add('js');
               </ul>
             </div>
           </div>
-          <div class="ph" data-a=".66">
+          <div class="ph" data-va=".66">
             <div class="win pop">
               <div class="bar"><svg><use href="#r-ats"/></svg>Votre ATS · Nouvelle mission<span class="tg v">Attend votre accord</span></div>
               <div class="body">
@@ -500,7 +513,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 2. Kit de démarrage -->
-  <section class="stack etape" id="e2" data-scene style="height:380vh;--ga:#db2777;--gb:#ea580c" aria-label="Kit de démarrage">
+  <section class="stack etape" id="e2" data-scene style="height:200vh;--ga:#db2777;--gb:#ea580c" aria-label="Kit de démarrage">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
         <h2>Le brief est fini. Le kit de démarrage est prêt.</h2>
@@ -512,13 +526,15 @@ document.documentElement.classList.add('js');
           <li data-t=".63"><span>Il prépare les recherches booléennes</span></li>
           <li data-t=".77"><span>Il adapte la trame d'entretien</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent kit de démarrage</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".21">
+          <div class="ph" data-va="0" data-vb=".21">
             <div class="ask auto pop"><svg><use href="#b-teams"/></svg><span><b>Automatique</b>Transcription du brief Valmont Logistique · 38 min</span></div>
-            <div class="grp" data-a=".06" style="display:flex;flex-direction:column;gap:12px">
+            <div class="grp" data-va=".06" style="display:flex;flex-direction:column;gap:12px">
               <div class="doc trans">
                 <p><b>DRH :</b> Le poste s'ouvre avec le nouvel entrepôt. Il sera rattaché au <mark>directeur de site</mark>.</p>
                 <p><b>DRH :</b> Il encadrera <mark>25 personnes</mark> sur le quai et en préparation.</p>
@@ -536,7 +552,7 @@ document.documentElement.classList.add('js');
               </div>
             </div>
           </div>
-          <div class="ph" data-a=".21" data-b=".49">
+          <div class="ph" data-va=".21" data-vb=".49">
             <div class="lay">
               <div class="doc layer pop" data-back=".35">
                 <div class="top"><svg><use href="#r-doc"/></svg>Sur le modèle du cabinet<span class="tg">Prête</span></div>
@@ -548,7 +564,7 @@ document.documentElement.classList.add('js');
                 <div class="lab">Honoraires</div>
                 <div class="fee"><b>20 %</b><span>du salaire annuel brut, dont 30 % d'acompte à la signature</span></div>
               </div>
-              <div class="win mail front pop" data-a=".35">
+              <div class="win mail front pop" data-va=".35">
                 <div class="bar"><svg><use href="#b-outlook"/></svg>Brouillon<span class="tg b">À relire</span></div>
                 <div class="body">
                   <div class="hd">À : <b>DRH · Valmont Logistique</b></div>
@@ -559,7 +575,7 @@ document.documentElement.classList.add('js');
               </div>
             </div>
           </div>
-          <div class="ph" data-a=".49" data-b=".63">
+          <div class="ph" data-va=".49" data-vb=".63">
             <div class="doc pop">
               <div class="top"><svg><use href="#r-job"/></svg>Annonce<span class="tg v">À relire</span></div>
               <h4 class="xl">Responsable d'exploitation logistique (H/F)</h4>
@@ -571,14 +587,14 @@ document.documentElement.classList.add('js');
               <p class="note" style="text-align:left;margin-top:10px">Prête à publier sur vos sites d'emploi.</p>
             </div>
           </div>
-          <div class="ph" data-a=".63">
+          <div class="ph" data-va=".63">
             <div class="lay">
               <div class="code layer pop" data-back=".77">
                 <div><small>Le poste exact</small>("responsable d'exploitation" OR "responsable de site") AND (entrepôt OR logistique)</div>
                 <div><small>Les ouvertures de site</small>("ouverture de site" OR "démarrage de site") AND logistique AND (responsable OR manager)</div>
                 <div class="hide-m"><small>Les chefs d'équipe prêts à monter</small>"chef d'équipe" AND (quai OR préparation) AND (management OR encadrement)</div>
               </div>
-              <div class="doc front pop" data-a=".77" style="top:4%;bottom:4%;left:4%;right:4%">
+              <div class="doc front pop" data-va=".77" style="top:4%;bottom:4%;left:4%;right:4%">
                 <div class="top"><svg><use href="#r-doc"/></svg>À partir de votre trame et du brief<span class="tg">Prête</span></div>
                 <h4 class="xl">Trame d'entretien · Responsable d'exploitation</h4>
                 <ul style="margin-top:8px;gap:9px">
@@ -598,7 +614,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 3. Sourcing -->
-  <section class="stack etape" id="e3" data-scene style="height:260vh;--ga:#0284c7;--gb:#059669" aria-label="Sourcing">
+  <section class="stack etape" id="e3" data-scene style="height:200vh;--ga:#0284c7;--gb:#059669" aria-label="Sourcing">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
         <h2>Le sourcing des meilleurs profils. Un message personnalisé pour chacun.</h2>
@@ -607,25 +624,27 @@ document.documentElement.classList.add('js');
           <li data-t=".38"><span>Il vous explique chaque profil</span></li>
           <li data-t=".66"><span>Il écrit un message personnalisé</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent sourcing</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".38">
+          <div class="ph" data-va="0" data-vb=".38">
             <div class="ask pop">« Qui je peux appeler pour Valmont ? Je pense à quelqu'un qui a déjà ouvert un site. »</div>
-            <div class="srcs grp" data-a=".08">
+            <div class="srcs grp" data-va=".08">
               <div class="src"><div class="h"><svg><use href="#r-ats"/></svg>Votre ATS</div><p>Les candidats vus ces deux dernières années</p></div>
               <div class="src"><div class="h"><svg><use href="#b-memoire"/></svg>Vos anciennes missions</div><p>Les finalistes non retenus</p></div>
               <div class="src"><div class="h"><svg><use href="#r-cv"/></svg>Vos CV enregistrés</div><p>Les profils du secteur logistique</p></div>
               <div class="src"><div class="h"><svg><use href="#r-job"/></svg>Vos annonces</div><p>Les candidatures reçues récemment</p></div>
             </div>
           </div>
-          <div class="ph grp" data-a=".38" data-b=".66">
+          <div class="ph grp" data-va=".38" data-vb=".66">
             <div class="prof"><span class="av2" style="background:#0a7cff">SA</span><span><b>Sophie Arnaud</b><small>Responsable de quai</small><p>Vue en entretien en mars. Elle a participé à l'ouverture d'un site en 2023.</p></span><span class="tg b">ATS</span></div>
             <div class="prof"><span class="av2" style="background:#6a4cff">ML</span><span><b>Mehdi Laurent</b><small>Chef d'équipe préparation</small><p>Finaliste d'une de vos missions l'an dernier. Écarté de peu sur l'expérience.</p></span><span class="tg b">Ancien finaliste</span></div>
             <div class="prof"><span class="av2" style="background:#ec5fa8">CD</span><span><b>Claire Dumont</b><small>Responsable d'entrepôt</small><p>Dans vos CV enregistrés. Le contact date de 2023 et il est à vérifier.</p></span><span class="tg b">CV</span></div>
           </div>
-          <div class="ph grp" data-a=".66">
+          <div class="ph grp" data-va=".66">
             <div class="msgc"><div class="to"><span>À Sophie Arnaud</span><span class="tg">Prêt</span></div>Bonjour Sophie, on s'était parlé en mars. <mark>Vous aviez participé à l'ouverture d'un nouveau site.</mark> J'ai un poste qui vous ressemble. Seriez-vous disponible cette semaine pour en parler ?</div>
             <div class="msgc"><div class="to"><span>À Mehdi Laurent</span><span class="tg">Prêt</span></div>Bonjour Mehdi, <mark>vous étiez allé au bout du process l'an dernier et ça s'était joué à peu de chose.</mark> Un nouveau poste de responsable vient de s'ouvrir. Il pourrait être le bon cette fois. Avez-vous un moment cette semaine ?</div>
             <p class="note">Il écrit dans votre style. Vous copiez et vous envoyez.</p>
@@ -637,7 +656,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 4. Dossier candidat -->
-  <section class="stack etape" id="e4" data-scene style="height:320vh;--ga:#6366f1;--gb:#ec4899" aria-label="Dossier candidat">
+  <section class="stack etape" id="e4" data-scene style="height:200vh;--ga:#6366f1;--gb:#ec4899" aria-label="Dossier candidat">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
         <h2>L'entretien est fini. Le dossier candidat est prêt.</h2>
@@ -647,20 +667,22 @@ document.documentElement.classList.add('js');
           <li data-t=".53"><span>Il prépare le mail au client</span></li>
           <li data-t=".74"><span>Il met à jour votre ATS</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent dossier candidat</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".3">
+          <div class="ph" data-va="0" data-vb=".3">
             <div class="ask auto pop"><svg><use href="#b-teams"/></svg><span><b>Automatique</b>Entretien Teams terminé · Sophie Arnaud · 52 min</span></div>
-            <div class="srcs grp" data-a=".07">
+            <div class="srcs grp" data-va=".07">
               <div class="src"><div class="h"><svg><use href="#b-teams"/></svg>La transcription</div><p>Son parcours et ses motivations</p></div>
               <div class="src"><div class="h"><svg><use href="#r-cv"/></svg>Le CV le plus récent</div><p>Reçu par mail mardi</p></div>
               <div class="src"><div class="h"><svg><use href="#r-doc"/></svg>La fiche de poste</div><p>Les critères du brief de Valmont</p></div>
               <div class="src"><div class="h"><svg><use href="#r-doc"/></svg>La trame d'entretien</div><p>Celle qui est propre à ce client</p></div>
             </div>
           </div>
-          <div class="ph" data-a=".3" data-b=".53">
+          <div class="ph" data-va=".3" data-vb=".53">
             <div class="doc pop">
               <div class="top"><span class="logo-cl"><i></i>VALMONT</span><span class="tg">Word et PDF</span></div>
               <h4 class="xl">Dossier candidat · Sophie Arnaud</h4>
@@ -671,7 +693,7 @@ document.documentElement.classList.add('js');
               <div class="lab">Recommandation</div><p class="t">Nous vous recommandons de la rencontrer.</p>
             </div>
           </div>
-          <div class="ph" data-a=".53">
+          <div class="ph" data-va=".53">
             <div class="lay">
               <div class="win mail layer pop" data-back=".74">
                 <div class="bar"><svg><use href="#b-outlook"/></svg>Brouillon<span class="tg b">À relire</span></div>
@@ -682,7 +704,7 @@ document.documentElement.classList.add('js');
                   <span class="pj"><svg><use href="#b-pdf"/></svg>Dossier Sophie Arnaud.pdf</span>
                 </div>
               </div>
-              <div class="win front pop" data-a=".74">
+              <div class="win front pop" data-va=".74">
                 <div class="bar"><svg><use href="#r-ats"/></svg>Votre ATS · Sophie Arnaud<span class="tg v">À valider</span></div>
                 <div class="body">
                   <div class="fld"><span>Étape</span><b class="new">Présentée au client</b></div>
@@ -701,7 +723,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 5. Relances clients -->
-  <section class="stack etape" id="e5" data-scene style="height:260vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Relances clients">
+  <section class="stack etape" id="e5" data-scene style="height:200vh;--ga:#0090ff;--gb:#7a5cff" aria-label="Relances clients">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
         <h2>Un client ne répond plus.</h2>
@@ -710,19 +733,21 @@ document.documentElement.classList.add('js');
           <li data-t=".38"><span>Il prépare une relance pour chacun</span></li>
           <li data-t=".66"><span>Il crée un rappel dans votre ATS</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent relances</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".38">
+          <div class="ph" data-va="0" data-vb=".38">
             <div class="ask auto pop"><svg><use href="#b-outlook"/></svg><span><b>Chaque matin</b>Les clients sans retour depuis 5 jours ouvrés</span></div>
-            <div class="grp" data-a=".08" style="display:grid;gap:10px">
+            <div class="grp" data-va=".08" style="display:grid;gap:10px">
               <div class="prof"><span class="av2" style="background:#0284c7">VL</span><span><b>Valmont Logistique</b><small>Dossier de Sophie Arnaud envoyé il y a 6 jours</small></span><span class="tg v">Sans réponse</span></div>
               <div class="prof"><span class="av2" style="background:#6a4cff">GD</span><span><b>Groupe Dalbert</b><small>Proposition commerciale envoyée il y a 8 jours</small></span><span class="tg v">Sans réponse</span></div>
               <div class="prof"><span class="av2" style="background:#ec5fa8">SM</span><span><b>Sotrima</b><small>Deux candidats présentés il y a 5 jours</small></span><span class="tg v">Sans réponse</span></div>
             </div>
           </div>
-          <div class="ph" data-a=".38" data-b=".66">
+          <div class="ph" data-va=".38" data-vb=".66">
             <div class="win mail pop">
               <div class="bar"><svg><use href="#b-outlook"/></svg>Brouillon · relance<span class="tg b">À relire</span></div>
               <div class="body">
@@ -733,7 +758,7 @@ document.documentElement.classList.add('js');
             </div>
             <p class="note pop" style="--i:2">Une relance par client, avec le contexte de la mission.</p>
           </div>
-          <div class="ph" data-a=".66">
+          <div class="ph" data-va=".66">
             <div class="win pop">
               <div class="bar"><svg><use href="#r-bell"/></svg>Votre ATS · Rappels<span class="tg v">À valider</span></div>
               <div class="body">
@@ -751,7 +776,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 6. Point avec le client -->
-  <section class="stack etape" id="e6" data-scene style="height:260vh;--ga:#db2777;--gb:#ea580c" aria-label="Point avec le client">
+  <section class="stack etape" id="e6" data-scene style="height:200vh;--ga:#db2777;--gb:#ea580c" aria-label="Point avec le client">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
         <h2>Le point de la semaine avec le client est prêt.</h2>
@@ -760,13 +786,15 @@ document.documentElement.classList.add('js');
           <li data-t=".38"><span>Il analyse ce qui attire et ce qui bloque</span></li>
           <li data-t=".66"><span>Il propose des pistes à discuter</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent point client</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".38">
+          <div class="ph" data-va="0" data-vb=".38">
             <div class="ask auto pop"><svg><use href="#r-ats"/></svg><span><b>Chaque vendredi</b>Mission Valmont ouverte depuis trois semaines</span></div>
-            <div class="doc pop" data-a=".08">
+            <div class="doc pop" data-va=".08">
               <h4>Ce que la mission a produit</h4>
               <div class="bars" style="margin-top:8px">
                 <div class="bar2"><span>Approchés</span><span class="tr"><i style="width:100%"></i></span><em>72</em></div>
@@ -777,14 +805,14 @@ document.documentElement.classList.add('js');
               </div>
             </div>
           </div>
-          <div class="ph" data-a=".38" data-b=".66">
+          <div class="ph" data-va=".38" data-vb=".66">
             <div class="cols grp">
               <div class="doc"><div class="lab" style="margin-top:0">Ce qui attire</div><ul><li><span class="ck"></span>Le nouvel entrepôt · 9</li><li><span class="ck"></span>Un poste à responsabilité large · 7</li><li><span class="ck"></span>Le travail en journée · 5</li></ul></div>
               <div class="doc"><div class="lab" style="margin-top:0;color:#b45309">Ce qui bloque</div><ul><li><span class="bx" style="border-color:#f5c58a"></span>La localisation · 6</li><li><span class="bx" style="border-color:#f5c58a"></span>Le salaire sous le poste actuel · 4</li><li><span class="bx" style="border-color:#f5c58a"></span>Pas d'expérience d'ouverture · 3</li></ul></div>
             </div>
             <p class="note pop" style="--i:2">Sur 16 préqualifications. Aucun nom de candidat.</p>
           </div>
-          <div class="ph" data-a=".66">
+          <div class="ph" data-va=".66">
             <div class="doc pop">
               <div class="top"><svg><use href="#r-doc"/></svg>Point du vendredi · Valmont Logistique<span class="tg b">À envoyer ou non</span></div>
               <div class="lab">Notre lecture</div>
@@ -800,7 +828,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 7. Réponses aux candidats -->
-  <section class="stack etape" id="e7" data-scene style="height:220vh;--ga:#0284c7;--gb:#059669" aria-label="Réponses aux candidats">
+  <section class="stack etape" id="e7" data-scene style="height:200vh;--ga:#0284c7;--gb:#059669" aria-label="Réponses aux candidats">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid">
       <div class="et-txt">
         <h2>Chaque candidat rencontré reçoit une réponse.</h2>
@@ -808,18 +837,20 @@ document.documentElement.classList.add('js');
           <li data-t=".1"><span>Il liste les refus de la semaine</span></li>
           <li data-t=".52"><span>Il prépare une réponse adaptée à chacun</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent réponses aux candidats</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".52">
+          <div class="ph" data-va="0" data-vb=".52">
             <div class="ask auto pop"><svg><use href="#r-ats"/></svg><span><b>Chaque semaine</b>Les candidats refusés cette semaine</span></div>
-            <div class="grp" data-a=".1" style="display:grid;gap:10px">
+            <div class="grp" data-va=".1" style="display:grid;gap:10px">
               <div class="prof"><span class="av2" style="background:#0284c7">JM</span><span><b>Julien Morel</b><small>Refus après un entretien Teams</small></span><span class="tg b">Entretien</span></div>
               <div class="prof"><span class="av2" style="background:#059669">NB</span><span><b>Nadia Benali</b><small>Refus après présentation au client</small></span><span class="tg b">Client</span></div>
             </div>
           </div>
-          <div class="ph grp" data-a=".52">
+          <div class="ph grp" data-va=".52">
             <div class="msgc"><div class="to"><span>À Julien Morel · après l'entretien</span><span class="tg">Brouillon</span></div>Bonjour Julien, merci encore pour notre échange. <mark>Notre client a choisi d'avancer avec un profil qui a déjà ouvert un site.</mark> Votre expérience en préparation reste un vrai atout et je garde votre dossier pour la suite.</div>
             <div class="msgc"><div class="to"><span>À Nadia Benali · après le client</span><span class="tg">Brouillon</span></div>Bonjour Nadia, je reviens vers vous après le retour de notre client. <mark>Il a retenu une autre candidature, plus proche du site.</mark> Je vous appelle demain pour en parler.</div>
             <p class="note">Un seul mail par personne, même si elle est sur deux missions.</p>
@@ -831,7 +862,8 @@ document.documentElement.classList.add('js');
   </section>
 
   <!-- 8. Placement -->
-  <section class="stack etape last" id="e8" data-scene style="height:320vh;--ga:#6366f1;--gb:#ec4899" aria-label="Placement">
+  <section class="stack etape last" id="e8" data-scene style="height:200vh;--ga:#6366f1;--gb:#ec4899" aria-label="Placement">
+    <i class="snap" aria-hidden="true"></i>
     <div class="pin"><div class="wrap et-grid rev">
       <div class="et-txt">
         <h2>Le candidat est recruté.</h2>
@@ -841,13 +873,15 @@ document.documentElement.classList.add('js');
           <li data-t=".53"><span>Il liste les non retenus à rappeler</span></li>
           <li data-t=".74"><span>Il programme les appels de suivi</span></li>
         </ol>
+        <p class="et-hint">Cliquez sur un geste, ou sur la carte pour passer au suivant.</p>
+        <button type="button" class="tnext">Geste suivant <span aria-hidden="true">›</span></button>
       </div>
       <div class="sc-col">
         <span class="sec-pill"><svg><use href="#logo"/></svg>Votre Second · <em>agent placement</em></span>
         <div class="scene">
-          <div class="ph" data-a="0" data-b=".3">
+          <div class="ph" data-va="0" data-vb=".3">
             <div class="ask pop">« Valmont prend Sophie Arnaud. Elle arrive le 2 mars. »</div>
-            <div class="doc pop" data-a=".07">
+            <div class="doc pop" data-va=".07">
               <div class="top"><svg><use href="#r-doc"/></svg>Placement · Sophie Arnaud chez Valmont<span class="tg">Prête</span></div>
               <ul style="margin-top:10px">
                 <li><span class="ck"></span>Promesse d'embauche retrouvée dans vos mails : 58 k€ + prime</li>
@@ -857,7 +891,7 @@ document.documentElement.classList.add('js');
               </ul>
             </div>
           </div>
-          <div class="ph" data-a=".3" data-b=".53">
+          <div class="ph" data-va=".3" data-vb=".53">
             <div class="facture pop">
               <div class="fh">
                 <span class="cab"><i></i>Votre cabinet</span>
@@ -879,12 +913,12 @@ document.documentElement.classList.add('js');
             </div>
             <p class="note pop" style="--i:2">Prêt dans votre outil de facturation. Vous vérifiez et vous finalisez.</p>
           </div>
-          <div class="ph grp" data-a=".53" data-b=".74">
+          <div class="ph grp" data-va=".53" data-vb=".74">
             <div class="prof"><span class="av2" style="background:#6a4cff">ML</span><span><b>Mehdi Laurent</b><small>Finaliste</small><p>Écarté sur l'expérience. À rappeler en priorité pour un poste de chef de quai.</p></span><span class="tg v">Appeler</span></div>
             <div class="prof"><span class="av2" style="background:#ec5fa8">CD</span><span><b>Claire Dumont</b><small>Présentée au client</small><p>Le client a hésité sur la distance. À garder pour la prochaine mission de la région.</p></span><span class="tg v">Appeler</span></div>
             <p class="note">Chacun avec le motif à lui donner.</p>
           </div>
-          <div class="ph" data-a=".74">
+          <div class="ph" data-va=".74">
             <div class="win pop">
               <div class="bar"><svg><use href="#r-bell"/></svg>Votre ATS · Rappels de suivi<span class="tg v">À valider</span></div>
               <div class="body">
@@ -1007,32 +1041,65 @@ document.documentElement.classList.add('js');
   document.querySelectorAll('.grp').forEach(function(g){ [].forEach.call(g.children, function(c, i){ c.style.setProperty('--i', i); }); });
 
   function topOf(el){ return el.getBoundingClientRect().top + scrollY; }
-  // Étapes : fondu d'entrée et de sortie, geste en cours à gauche, cartes qui reculent
+  // Étapes : un écran chacune. Le défilement fait passer d'un agent à l'autre, les gestes se choisissent au clic.
   var etapes = [].slice.call(document.querySelectorAll('.etape'));
   etapes.forEach(function(sec){
     var grid = sec.querySelector('.et-grid'), last = sec.classList.contains('last');
-    var lis = [].slice.call(sec.querySelectorAll('.temps li')), backs = sec.querySelectorAll('[data-back]');
-    HailpScenes.on(sec, function(p){
-      var fin = reduce ? 1 : clamp(p / 0.04, 0, 1), fout = (last || reduce) ? 0 : clamp((p - 0.94) / 0.06, 0, 1);
-      grid.style.opacity = (fin * (1 - fout)).toFixed(3);
-      grid.classList.toggle('off', fin * (1 - fout) < 0.5);
-      grid.style.transform = fout > 0 ? 'scale(' + (1 - 0.1 * fout).toFixed(3) + ')' : '';
+    var lis = [].slice.call(sec.querySelectorAll('.temps li')), vis = [].slice.call(sec.querySelectorAll('[data-va]')),
+        backs = [].slice.call(sec.querySelectorAll('[data-back]')), next = sec.querySelector('.tnext'), scene = sec.querySelector('.scene');
+    var k = -1, active = false, timer = 0;
+    function apply(vp){
+      vis.forEach(function(el){ var a = +el.getAttribute('data-va'), b = el.hasAttribute('data-vb') ? +el.getAttribute('data-vb') : 9; el.classList.toggle('on', vp >= a && vp < b); });
       lis.forEach(function(li, i){
-        if (!li._c) { li._c = 1; li.addEventListener('click', function(){ scrollTo(0, Math.round(topOf(sec) + (sec.offsetHeight - innerHeight) * (+li.getAttribute('data-t') + 0.02))); }); }
         var a = +li.getAttribute('data-t'), b = i + 1 < lis.length ? +lis[i + 1].getAttribute('data-t') : 9;
-        var st = p < a ? 'fut' : (p < b ? 'cur' : 'past');
-        if (li.className !== st) li.className = st;
+        var st = vp < a ? 'fut' : (vp < b ? 'cur' : 'past'); if (li.className !== st) li.className = st;
       });
-      backs.forEach(function(el){ el.classList.toggle('back', p >= +el.getAttribute('data-back')); });
+      backs.forEach(function(el){ el.classList.toggle('back', vp >= +el.getAttribute('data-back')); });
+      if (next) next.hidden = k >= lis.length - 1;
+    }
+    function setK(i){ clearTimeout(timer); k = clamp(i, 0, lis.length - 1); apply(+lis[k].getAttribute('data-t') + 0.001); }
+    function enter(){ k = -1; apply(0); timer = setTimeout(function(){ if (k < 0) setK(0); }, reduce ? 0 : 650); }
+    lis.forEach(function(li, i){ li.addEventListener('click', function(){ setK(i); }); });
+    if (next) next.addEventListener('click', function(){ setK(k + 1); });
+    scene.addEventListener('click', function(){ if (k < lis.length - 1) setK(k + 1); });
+    apply(0);
+    HailpScenes.on(sec, function(p){
+      var fin = reduce ? 1 : clamp(p / 0.06, 0, 1), fout = (last || reduce) ? 0 : clamp((p - 0.94) / 0.06, 0, 1), o = fin * (1 - fout);
+      grid.style.opacity = o.toFixed(3);
+      grid.style.transform = fout > 0 ? 'scale(' + (1 - 0.1 * fout).toFixed(3) + ')' : '';
+      grid.classList.toggle('off', o < 0.5);
+      if (o >= 0.5 && !active) { active = true; enter(); }
+      if (p <= 0 && active) { active = false; clearTimeout(timer); }
+      if (p >= 1 && !last && active) { active = false; clearTimeout(timer); }
     });
   });
+
+  // Aimant : un petit geste de défilement suffit pour passer à l'agent suivant ou revenir au précédent
+  var snapT = 0, snapping = false, lastY = scrollY;
+  function anchors(){ return etapes.map(function(sec){ return Math.round(topOf(sec.querySelector('.snap'))); }); }
+  addEventListener('scroll', function(){
+    if (snapping) return;
+    clearTimeout(snapT);
+    snapT = setTimeout(function(){
+      var a = anchors(), y = scrollY, n = 0;
+      if (y < a[0] - innerHeight * 0.7 || y > a[a.length - 1] + innerHeight * 0.5) { lastY = y; return; }
+      a.forEach(function(v, i){ if (Math.abs(v - y) < Math.abs(a[n] - y)) n = i; });
+      var d = y - a[n], dir = y - lastY;
+      if (Math.abs(d) > 50 && Math.abs(d) < innerHeight * 0.5) { if (d > 0 && dir > 0 && n < a.length - 1) n++; else if (d < 0 && dir < 0 && n > 0) n--; }
+      var best = a[n];
+      if (Math.abs(best - y) < 4) { lastY = y; return; }
+      snapping = true;
+      scrollTo({ top: best, behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(function(){ snapping = false; lastY = scrollY; }, 700);
+    }, 120);
+  }, { passive: true });
 
   // Navigation : la pastille de l'étape en cours, et des liens qui atterrissent au bon endroit
   var rail = document.getElementById('rail'), railLinks = rail.querySelectorAll('a[data-go^="e"]'), agents = document.getElementById('agents');
   function go(id){
     var el = document.getElementById(id); if (!el) return;
     var y = topOf(el);
-    if (el.classList.contains('etape')) y += (el.offsetHeight - innerHeight) * 0.05;
+    if (el.classList.contains('etape')) y += (el.offsetHeight - innerHeight) * 0.45;
     else if (id === 'agents') y += 2;
     scrollTo(0, Math.round(y));
   }
@@ -1047,7 +1114,7 @@ document.documentElement.classList.add('js');
   addEventListener('scroll', railUpdate, { passive: true }); addEventListener('resize', railUpdate); railUpdate();
 
   // Sans animation : tout est affiché d'emblée
-  if (reduce) { openHero(); document.querySelectorAll('.pop[data-a], .grp[data-a]').forEach(function(el){ el.classList.add('on'); }); }
+  if (reduce) { openHero(); }
 })();
 </script>
 </body>
