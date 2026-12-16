@@ -161,7 +161,8 @@ def page(c, tpl, active):
 PAGES = [("template.html", "index.html", "/"),
          ("template-cas.html", "cas-usage.html", "/cas-usage.html"),
          ("template-memoire.html", "memoire.html", "/memoire.html"),
-         ("template-recrutement.html", "cabinet-recrutement/index.html", "")]  # exemple complet, lié depuis Cas d'usage (noindex)
+         ("template-recrutement.html", "cabinet-recrutement/index.html", ""),
+         ("template-habitat.html", "artisans-habitat/index.html", "")]  # exemple complet, lié depuis Cas d'usage (noindex)
 
 
 def qr(c):
@@ -173,6 +174,7 @@ def qr(c):
 
 
 if __name__ == "__main__":
+    (ROOT / "artisans-habitat").mkdir(exist_ok=True)
     for tpl, out, active in PAGES:
         (ROOT / out).write_text(page(CONFIG, tpl, active), encoding="utf-8")
     (ROOT / "contact.vcf").write_text(vcard(CONFIG), encoding="utf-8")
